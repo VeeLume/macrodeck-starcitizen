@@ -1,0 +1,35 @@
+<ActionMaps>
+ <ActionProfiles version="1" optionsVersion="2" rebindVersion="2" profileName="default">
+  <deviceoptions name="Mouse">
+   <option input="@pause_OptionsMouseSmoothing" saturation="0"/>
+   <option input="@pause_OptionsMouseSmoothing" saturation="0"/>
+  </deviceoptions>
+  <options type="keyboard" instance="1" Product="Tastatur  {6F1D2B61-D5A0-11CF-BFC7-444553540000}"/>
+  <options type="gamepad" instance="1" Product="Controller (Gamepad)"/>
+  <options type="joystick" instance="1"/>
+  <options type="joystick" instance="2"/>
+  <options type="joystick" instance="3"/>
+  <options type="joystick" instance="4"/>
+  <options type="joystick" instance="5"/>
+  <options type="joystick" instance="6"/>
+  <options type="joystick" instance="7"/>
+  <options type="joystick" instance="8"/>
+  <modifiers />
+  <actionmap name="seat_general">
+   <action name="v_emergency_exit">
+    <rebind input="kb1_ "/>
+   </action>
+  </actionmap>
+  <actionmap name="spaceship_view">
+   <action name="v_ads_hold">
+    <rebind input="kb1_s"/>
+   </action>
+   <action name="v_view_dynamic_zoom_rel">
+    <rebind input="mo1_maxis_y"/>
+   </action>
+   <action name="v_view_pitch_mouse">
+    <rebind input="mo1_ "/>
+   </action>
+  </actionmap>
+ </ActionProfiles>
+</ActionMaps>

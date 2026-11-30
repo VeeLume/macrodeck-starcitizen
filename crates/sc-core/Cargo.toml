@@ -1,0 +1,19 @@
+[package]
+name = "sc-core"
+description = "Star Citizen keybindings for deck plugins: parse, overlay, labels and input simulation."
+version = "0.1.0"
+edition = "2024"
+authors = ["Veelume"]
+license = "MIT"
+publish = false
+
+[dependencies]
+deck-input = { git = "https://github.com/veelume/deck-kit", tag = "v0.7.0" }
+sc-discovery = { git = "https://github.com/VeeLume/sc-holotable", tag = "sc-holotable/v0.62.1" }
+sc-extract = { git = "https://github.com/VeeLume/sc-holotable", tag = "sc-holotable/v0.62.1" }
+# Same source and revision as sc-holotable pins, so the crate is built once.
+svarog-cryxml = { git = "https://github.com/19h/Svarog.git", rev = "7f06225" }
+
+anyhow = "1"
+roxmltree = "0.20"
+tracing = "0.1"

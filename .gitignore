@@ -1,0 +1,5 @@
+/target
+/dist
+/bundle/out
+/CLAUDE.local.md
+/.firefly.toml

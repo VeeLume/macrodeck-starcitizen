@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "targets": {
+    "win-x64": {
+      "executable": "pwsh",
+      "arguments": ["-NoProfile", "-File", "build.ps1", "-Rid", "win-x64"],
+      "output": "out/win-x64"
+    }
+  }
+}

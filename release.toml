@@ -1,0 +1,13 @@
+# `cargo release patch|minor|major`: one commit, one tag, pushed; the tag starts the
+# release workflow.
+# don't publish to crates.io
+publish = false
+# create tags like v1.2.3
+tag-name = "v{{version}}"
+# push commits and tags by default
+push = true
+pre-release-commit-message = "chore(release): {{version}}"
+# Macro Deck compares the manifest's version with the one the plugin reports (Cargo's).
+pre-release-replacements = [
+  { file = "bundle/manifest.json", search = '"version": "[^"]*"', replace = '"version": "{{version}}"', exactly = 1 },
+]

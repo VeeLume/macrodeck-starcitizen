@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The Macro Deck plugin CLI that builds and tests the package. Keep it equal to release.yml.
+  MACRODECK_CLI_VERSION: 3.1.0-beta.5
+
+jobs:
+  check:
+    name: Check, build and conformance
+    # Windows only for now: deck-kit does not build for other platforms.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace --locked
+
+      - name: Install the Macro Deck plugin CLI
+        run: dotnet tool install --global MacroDeck.Plugin.Cli --version ${{ env.MACRODECK_CLI_VERSION }}
+
+      # The same build the release makes: bundle/macrodeck-build.json runs bundle/build.ps1.
+      - name: Build the package
+        run: macrodeck-plugin build --source bundle --output dist
+
+      - name: Validate for publication
+        shell: pwsh
+        run: macrodeck-plugin validate --level publication --artifact (Get-Item dist\*.macroDeckPlugin).FullName
+
+      - name: Conformance suite
+        shell: pwsh
+        run: macrodeck-plugin test --artifact (Get-Item dist\*.macroDeckPlugin).FullName
