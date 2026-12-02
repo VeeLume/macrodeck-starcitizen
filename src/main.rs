@@ -39,6 +39,7 @@ fn main() -> anyhow::Result<()> {
         .identity("Star Citizen", env!("CARGO_PKG_VERSION"))
         .add_action(actions::execute_binding::ExecuteBinding)
         .add_action(actions::switch_installation::SwitchInstallation)
+        .add_action(actions::generate_binds::GenerateBinds)
         .add_variables(variables::ScVariables)
         .add_adapter(adapters::game_watch::GameWatch)
         .add_adapter(adapters::telemetry::TelemetryReader)

@@ -3,6 +3,7 @@
 //! `actionmaps.xml` applied on top.
 
 use std::path::PathBuf;
+use std::time::SystemTime;
 
 use anyhow::{Context, Result};
 use sc_discovery::Installation;
@@ -27,6 +28,31 @@ pub struct LoadedBindings {
     pub user_overrides: Vec<UserOverride>,
     /// The texts the labels resolve against.
     pub locale: LocaleMap,
+    /// The user's file as it was when it was read.
+    pub overlay_stamp: Option<OverlayStamp>,
+}
+
+/// Tells two versions of the user's `actionmaps.xml` apart: when it was
+/// written, and its size. `None` in its place: there is no file.
+pub type OverlayStamp = (SystemTime, u64);
+
+/// The stamp of the user's file right now.
+pub fn overlay_stamp(install: &Installation) -> Option<OverlayStamp> {
+    let meta = std::fs::metadata(user_overlay_path(install)).ok()?;
+    Some((meta.modified().ok()?, meta.len()))
+}
+
+/// The user's changes as they are on disk; empty without a file. An error
+/// also means "being written right now".
+pub fn read_user_overlay(install: &Installation) -> Result<Vec<UserOverride>> {
+    let overlay = user_overlay_path(install);
+    if !overlay.exists() {
+        debug!(path = %overlay.display(), "no user overrides");
+        return Ok(Vec::new());
+    }
+    let xml =
+        std::fs::read_to_string(&overlay).with_context(|| format!("read {}", overlay.display()))?;
+    parse_user_overlay(&xml)
 }
 
 /// Where the game keeps the user's binding changes.
@@ -38,6 +64,23 @@ pub fn user_overlay_path(install: &Installation) -> PathBuf {
 
 /// Load the bindings of `install`. Opens `Data.p4k` once.
 pub fn load(install: &Installation) -> Result<LoadedBindings> {
+    let (mut bindings, locale) = load_defaults(install)?;
+    // The stamp first: a change during the read is then seen as one.
+    let overlay_stamp = overlay_stamp(install);
+    let user_overrides = read_user_overlay(install)?;
+    debug!(count = user_overrides.len(), "applying user overrides");
+    apply_overlay(&mut bindings, &user_overrides);
+
+    Ok(LoadedBindings {
+        bindings,
+        user_overrides,
+        locale,
+        overlay_stamp,
+    })
+}
+
+/// The bindings of `install` as shipped, without the user's changes.
+pub fn load_defaults(install: &Installation) -> Result<(ParsedBindings, LocaleMap)> {
     let p4k = install.data_p4k();
     info!(path = %p4k.display(), "loading bindings");
 
@@ -50,32 +93,14 @@ pub fn load(install: &Installation) -> Result<LoadedBindings> {
     drop(assets);
 
     let locale = LocaleMap::parse(&ini).context("parse global.ini")?;
-    let mut bindings = parse_default_profile(&profile)?;
+    let bindings = parse_default_profile(&profile)?;
     info!(
         maps = bindings.map_count(),
         actions = bindings.action_count(),
         texts = locale.len(),
         "parsed defaults"
     );
-
-    let overlay = user_overlay_path(install);
-    let user_overrides = if overlay.exists() {
-        let xml = std::fs::read_to_string(&overlay)
-            .with_context(|| format!("read {}", overlay.display()))?;
-        let overrides = parse_user_overlay(&xml)?;
-        debug!(count = overrides.len(), "applying user overrides");
-        apply_overlay(&mut bindings, &overrides);
-        overrides
-    } else {
-        debug!(path = %overlay.display(), "no user overrides");
-        Vec::new()
-    };
-
-    Ok(LoadedBindings {
-        bindings,
-        user_overrides,
-        locale,
-    })
+    Ok((bindings, locale))
 }
 
 /// Text XML from bytes that may be CryXmlB.
@@ -91,6 +116,26 @@ fn to_text_xml(bytes: &[u8]) -> Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_changed_user_file_has_another_stamp() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("build_manifest.id"), r#"{"Data":{}}"#).unwrap();
+        let install = Installation::from_parts(sc_discovery::Channel::Live, dir.path()).unwrap();
+        assert_eq!(overlay_stamp(&install), None);
+        assert!(read_user_overlay(&install).unwrap().is_empty());
+
+        let path = user_overlay_path(&install);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(&path, "<ActionMaps>").unwrap();
+        let half = overlay_stamp(&install);
+        assert!(half.is_some());
+        assert!(read_user_overlay(&install).is_err(), "half written");
+
+        std::fs::write(&path, "<ActionMaps></ActionMaps>").unwrap();
+        assert_ne!(overlay_stamp(&install), half);
+        assert!(read_user_overlay(&install).unwrap().is_empty());
+    }
 
     /// Against the installed LIVE build, when there is one.
     #[test]

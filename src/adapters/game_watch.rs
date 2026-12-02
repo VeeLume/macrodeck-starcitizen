@@ -1,5 +1,6 @@
-//! Watches what the plugin is not told about: whether the game runs, and
-//! whether the launcher is patching the selected installation.
+//! Watches what the plugin is not told about: whether the game runs, whether
+//! the user changed bindings in it, and whether the launcher is patching the
+//! selected installation.
 
 use std::ffi::OsString;
 use std::sync::Arc;
@@ -13,7 +14,7 @@ use tracing::info;
 use crate::loader;
 use crate::state::{Bindings, BindingsStatus, Game, InstallState, Installs};
 
-/// How often the process list is read.
+/// How often the process list and the user's binding file are looked at.
 const TICK: Duration = Duration::from_secs(5);
 /// Every how many ticks the launcher's log and store are read.
 const INSTALL_TICKS: u32 = 6;
@@ -51,6 +52,9 @@ impl Adapter for GameWatch {
                 let mut ticks = 0;
                 loop {
                     check_game(&cx);
+                    if loader::user_binds_changed(&cx) {
+                        loader::reload_user_binds(&cx);
+                    }
                     // The loader looks at the installation when it starts.
                     ticks += 1;
                     if ticks == INSTALL_TICKS {

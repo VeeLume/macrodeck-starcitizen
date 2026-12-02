@@ -12,6 +12,28 @@ pub struct UserOverride {
     pub bindings: Vec<Binding>,
     /// Devices whose binding the user explicitly cleared (SC writes `kb1_ ` / `mo1_ `).
     pub cleared_devices: Vec<Device>,
+    /// The `<rebind>` elements as written, for handing them back unchanged:
+    /// the device instance (`js2`) and the activation mode are not in
+    /// `bindings`.
+    pub rebinds: Vec<RawRebind>,
+}
+
+/// The attributes of one `<rebind>`, in order.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RawRebind(pub Vec<(String, String)>);
+
+impl RawRebind {
+    /// The `input` attribute.
+    pub fn input(&self) -> &str {
+        self.0
+            .iter()
+            .find(|(name, _)| name == "input")
+            .map_or("", |(_, value)| value)
+    }
+
+    pub fn device(&self) -> Device {
+        detect_device_from_input(self.input())
+    }
 }
 
 /// Parse the user's actionmaps.xml overlay file.
@@ -52,8 +74,15 @@ pub fn parse_user_overlay(xml: &str) -> Result<Vec<UserOverride>> {
 
             let mut bindings = Vec::new();
             let mut cleared_devices = Vec::new();
+            let mut rebinds = Vec::new();
             for rebind in action_node.children().filter(|n| n.has_tag_name("rebind")) {
                 if let Some(input) = rebind.attribute("input") {
+                    rebinds.push(RawRebind(
+                        rebind
+                            .attributes()
+                            .map(|a| (a.name().to_string(), a.value().to_string()))
+                            .collect(),
+                    ));
                     // SC writes "kb1_ " (space as key) to clear a binding
                     let key_part = strip_device_prefix(input).trim();
                     if key_part.is_empty() {
@@ -70,6 +99,7 @@ pub fn parse_user_overlay(xml: &str) -> Result<Vec<UserOverride>> {
                     action_name,
                     bindings,
                     cleared_devices,
+                    rebinds,
                 });
             }
         }
@@ -334,6 +364,7 @@ mod tests {
                 modifiers: vec!["ralt".to_string()],
             }],
             cleared_devices: vec![],
+            rebinds: vec![],
         }];
 
         apply_overlay(&mut bindings, &overrides);
@@ -395,6 +426,7 @@ mod tests {
             action_name: "v_emergency_exit".to_string(),
             bindings: vec![],
             cleared_devices: vec![Device::Keyboard],
+            rebinds: vec![],
         }];
 
         apply_overlay(&mut bindings, &overrides);

@@ -15,6 +15,10 @@ A [Macro Deck 3](https://macro-deck.app) plugin built on
   matches listed first) or the action's name, rendered. The plugin's setup in Macro Deck asks
   for the icon folder, style and label mode; your own fonts, styles, label modes and
   abbreviations go into `%APPDATA%\icu.veelume.starcitizen`.
+- **Generate binds** writes a profile that gives every action without a keyboard binding a free
+  key, for you to import in the game's keybinding settings. Your own rebinds are in it
+  unchanged. `generator.toml` in `%APPDATA%\icu.veelume.starcitizen` changes which keys it
+  may use. A previous profile of the same name is kept as `.bak`.
 - **Switch installation** selects LIVE, PTU, … (or the next one) and reloads its bindings.
 - **Variables:**
 
@@ -29,6 +33,7 @@ A [Macro Deck 3](https://macro-deck.app) plugin built on
   | `sc_actions_total`, `sc_actions_unbound` | Actions that can be picked, and those without a keyboard or mouse binding |
 
 While the launcher updates an installation, its bindings wait and load when it is done.
+Bindings you change in the game are loaded within a few seconds of the game saving them.
 
 - **Telemetry variables**, from the game's own local stream (read-only, `127.0.0.1:2942`).
   The game serves it when the RSI Launcher was started with
@@ -102,11 +107,14 @@ Build the installable package into `dist\`:
 .\scripts\pack.ps1
 ```
 
-Run the conformance suite against it:
+Run the conformance suite against it. It executes the plugin's actions for real, so point
+`APPDATA` at an empty folder: the plugin then finds no installation to act on.
 
 ```powershell
-macrodeck-plugin test --artifact (Get-Item dist\*.macroDeckPlugin).FullName
+$env:APPDATA = (New-Item -ItemType Directory -Force target/no-appdata).FullName; macrodeck-plugin test --artifact (Get-Item dist\*.macroDeckPlugin).FullName
 ```
+
+Use a shell of its own for that: the variable stays set.
 
 Release (version bump, tag and push; GitHub Actions publishes the package):
 

@@ -5,7 +5,8 @@ use std::sync::Mutex;
 
 use macrodeck_lib::prelude::*;
 use sc_core::Installation;
-use tracing::{info, warn};
+use sc_core::load::{overlay_stamp, read_user_overlay};
+use tracing::{debug, info, warn};
 
 use crate::state::{Bindings, BindingsStatus, Game, InstallState, Installs};
 
@@ -70,6 +71,66 @@ fn reload(cx: &Context, rediscover: bool) {
     };
     bindings.set(status);
     refresh(cx);
+}
+
+/// Whether the user's `actionmaps.xml` is not the one the loaded bindings were
+/// read with.
+pub fn user_binds_changed(cx: &Context) -> bool {
+    let (Some(installs), Some(bindings)) = (cx.try_ext::<Installs>(), cx.try_ext::<Bindings>())
+    else {
+        return false;
+    };
+    let (installs, bindings) = (installs.snapshot(), bindings.snapshot());
+    match (installs.current(), bindings.loaded()) {
+        (Some(install), Some(loaded)) => overlay_stamp(install) != loaded.overlay_stamp,
+        _ => false,
+    }
+}
+
+/// Load again after the user changed bindings in the game. What is loaded
+/// stays in use until the new bindings are ready, and when they cannot be
+/// read (the game may still be writing): the next look tries again. Blocks.
+pub fn reload_user_binds(cx: &Context) {
+    let _one_at_a_time = LOADING.lock().unwrap_or_else(|e| e.into_inner());
+    // A load that just finished may have read them already.
+    if !user_binds_changed(cx) {
+        return;
+    }
+    let (Some(installs), Some(bindings)) = (cx.try_ext::<Installs>(), cx.try_ext::<Bindings>())
+    else {
+        return;
+    };
+    let snapshot = installs.snapshot();
+    let Some(install) = snapshot.current() else {
+        return;
+    };
+    // Cheap, and fails on a half-written file before the archive is opened.
+    if let Err(e) = read_user_overlay(install) {
+        debug!("changed bindings not readable yet: {e:#}");
+        return;
+    }
+    if held_back(cx, install).is_some() {
+        return;
+    }
+    match sc_core::load(install) {
+        Ok(loaded) => {
+            info!(
+                overrides = loaded.user_overrides.len(),
+                "bindings changed in the game, loaded again"
+            );
+            bindings.set(BindingsStatus::Loaded(loaded.into()));
+            refresh(cx);
+        }
+        Err(e) => warn!("changed bindings not loaded: {e:#}"),
+    }
+}
+
+/// Why the installation's files must not be read now, if so.
+pub fn why_not_readable(cx: &Context, install: &Installation) -> Option<String> {
+    match held_back(cx, install)? {
+        BindingsStatus::Waiting(why) => Some(why),
+        _ => None,
+    }
 }
 
 /// Note what the launcher says about `install`; the status to set when its

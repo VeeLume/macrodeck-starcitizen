@@ -6,13 +6,14 @@
 
 pub mod executor;
 pub mod face;
+pub mod generate;
 pub mod labels;
 pub mod load;
 pub mod model;
 pub mod overlay;
 pub mod parser;
 
-pub use load::{LoadedBindings, load};
+pub use load::{LoadedBindings, load, load_defaults};
 pub use sc_discovery::{self, Channel, Installation};
 
 /// Action maps hidden from pickers: not implemented in-game, debug-only, or
