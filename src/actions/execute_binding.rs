@@ -9,7 +9,7 @@ use sc_core::executor::Phase;
 use serde_json::{Map, Value};
 
 use crate::binding::{self, binding_options, category_options};
-use crate::faces::{FaceSource, Faces, icon_options};
+use crate::faces::{FaceOverrides, FaceSource, Faces, icon_options, look_options};
 use crate::state::Bindings;
 
 #[derive(Default)]
@@ -61,9 +61,17 @@ impl Action for ExecuteBinding {
                     .placeholder("Rendered label")
                     .description(
                         "An image from the icon folder set up for the plugin, best matches first. \
-                         Empty shows the action's name. Shown when the button uses this action as its icon.",
+                         Empty renders the title. Shown when the button uses this action as its icon.",
                     ),
             )
+            .param(
+                Param::text("title", "Title")
+                    .placeholder("Auto from the action's name")
+                    .description("Rendered when no icon is picked; \\n breaks the line"),
+            )
+            .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
+            .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))
+            .param(Param::dynamic_choice("font", "Font").placeholder("Style default"))
             .provides_icon()
     }
 
@@ -80,6 +88,9 @@ impl Action for ExecuteBinding {
     }
 
     fn options(&self, cx: &Context, req: &OptionsRequest) -> OptionsResult {
+        if matches!(req.parameter.as_str(), "style" | "labelMode" | "font") {
+            return look_options(cx, &req.parameter);
+        }
         let Some(state) = cx.try_ext::<Bindings>().map(|b| b.snapshot()) else {
             return OptionsResult::default();
         };
@@ -101,33 +112,19 @@ impl Action for ExecuteBinding {
         }
     }
 
-    /// The selected action's face: its icon from the icon folder, else its
-    /// label rendered in the default style. Only identifies it: cheap.
+    /// The selected action's face: the picked icon, else its title rendered.
+    /// Only identifies it: cheap.
     fn icon(&self, cx: &Context, parameters: &Map<String, Value>) -> Option<IconSnapshot> {
-        let source = face_source(cx, parameters)?;
-        Some(IconSnapshot::content(source.tile_version(), "image/png"))
+        Some(face_source(cx, parameters)?.snapshot())
     }
 
-    /// The face padded for a tile: the Action Button draws it as its whole
-    /// background, where the rounded corners would clip it.
     fn icon_content(
         &self,
         cx: &Context,
         parameters: &Map<String, Value>,
         version: &str,
     ) -> Option<IconContent> {
-        let source = face_source(cx, parameters)?;
-        if source.tile_version() != version {
-            return None;
-        }
-        let kit = cx.try_ext::<Faces>()?.snapshot().kit.clone();
-        match source.render_for_tile(&kit) {
-            Ok(bytes) => Some(IconContent::png(bytes)),
-            Err(e) => {
-                tracing::warn!("face not rendered: {e:#}");
-                None
-            }
-        }
+        face_source(cx, parameters)?.content(cx, version)
     }
 }
 
@@ -138,6 +135,13 @@ fn face_source(cx: &Context, parameters: &Map<String, Value>) -> Option<FaceSour
     let loaded = bindings.loaded()?;
     let action = binding::find(loaded, value)?;
     let faces = cx.try_ext::<Faces>()?.snapshot();
-    let icon = parameters.get("icon").and_then(Value::as_str);
-    Some(FaceSource::for_action(&faces, loaded, action, icon))
+    let text = |name: &str| parameters.get(name).and_then(Value::as_str).unwrap_or("");
+    let overrides = FaceOverrides {
+        icon: text("icon"),
+        title: text("title"),
+        style: text("style"),
+        label_mode: text("labelMode"),
+        font: text("font"),
+    };
+    Some(FaceSource::for_action(&faces, loaded, action, &overrides))
 }

@@ -25,6 +25,7 @@ use std::path::Path;
 
 use anyhow::{Context, Result};
 use serde::de::DeserializeOwned;
+pub use streamdeck_render::Color;
 use streamdeck_render::{
     Canvas, FontHandle, FontRegistry, TextLine, TextOptions, VAlign, WrapOptions, measure_line,
     wrap_text,
@@ -269,14 +270,23 @@ pub fn icon_face(path: &Path) -> Result<Vec<u8>> {
 /// only needs the corner cleared, and 10 % made the SCK3 icons look small.
 pub const TILE_SAFE_AREA: f32 = 22.0 * (1.0 - std::f32::consts::FRAC_1_SQRT_2) / 120.0;
 
-/// `face` (PNG, JPEG, WebP or GIF) shrunk into a transparent margin of
-/// `margin` of its edge on every side, as a PNG of the same size.
+/// The margin for a text rendered in `style`. The SCK3 icons keep their frame 4
+/// of 288 px off the edge, the SCK3 style draws it on the edge: a little more
+/// margin makes a text's frame as large as an icon's next to it.
+pub fn text_margin(style: &KeyStyle) -> f32 {
+    let inset = if style.id == "sck3" { 4.0 / 288.0 } else { 0.0 };
+    TILE_SAFE_AREA + (1.0 - 2.0 * TILE_SAFE_AREA) * inset
+}
+
+/// `face` (PNG, JPEG, WebP or GIF) shrunk by `margin` of its edge on every
+/// side, on `background` (`None`: transparent) up to the edge, as a PNG of the
+/// same size.
 ///
 /// For a face Macro Deck draws as a tile's whole background (an action's
 /// icon on its Action Button): the tile's rounded corners clip anything drawn
 /// near the edge. A tile drawn by the plugin pads its own tree instead.
-pub fn pad_for_tile(face: &[u8], margin: f32) -> Result<Vec<u8>> {
-    use image::{GenericImageView, ImageFormat, RgbaImage, imageops};
+pub fn pad_for_tile(face: &[u8], margin: f32, background: Option<Color>) -> Result<Vec<u8>> {
+    use image::{GenericImageView, ImageFormat, Rgba, RgbaImage, imageops};
 
     let img = image::load_from_memory(face).context("decode face")?;
     let (w, h) = img.dimensions();
@@ -284,13 +294,18 @@ pub fn pad_for_tile(face: &[u8], margin: f32) -> Result<Vec<u8>> {
     let inner = ((side as f32) * (1.0 - 2.0 * margin.clamp(0.0, 0.4))).round() as u32;
     let scaled = img.resize(inner, inner, imageops::FilterType::Lanczos3);
     let (sw, sh) = scaled.dimensions();
-    let mut canvas = RgbaImage::new(side, side);
+    let fill = background.map_or([0; 4], |c| [c.r, c.g, c.b, c.a]);
+    let mut canvas = RgbaImage::from_pixel(side, side, Rgba(fill));
     imageops::overlay(
         &mut canvas,
         &scaled.to_rgba8(),
         i64::from((side - sw) / 2),
         i64::from((side - sh) / 2),
     );
+    if background.is_some_and(|c| c.a == 255) {
+        // Blending rounds some pixels down to 254.
+        canvas.pixels_mut().for_each(|p| p.0[3] = 255);
+    }
     let mut out = std::io::Cursor::new(Vec::new());
     canvas.write_to(&mut out, ImageFormat::Png)?;
     Ok(out.into_inner())
@@ -426,7 +441,7 @@ mod tests {
         let face = kit
             .render_label("Power", kit.style("sck3"), kit.mode("smart"), "")
             .unwrap();
-        let padded = pad_for_tile(&face, TILE_SAFE_AREA).unwrap();
+        let padded = pad_for_tile(&face, TILE_SAFE_AREA, None).unwrap();
         let img = image::load_from_memory(&padded).unwrap().to_rgba8();
         assert_eq!(img.dimensions(), (FACE_SIZE, FACE_SIZE));
         let margin = (FACE_SIZE as f32 * TILE_SAFE_AREA) as u32 - 1;
@@ -437,6 +452,18 @@ mod tests {
                 assert_eq!(px.0[3], 0, "pixel {x},{y} in the margin is drawn");
             }
         }
+    }
+
+    #[test]
+    fn a_background_fills_the_tile_to_its_edge() {
+        let kit = FaceKit::builtin();
+        let face = kit
+            .render_label("Power", kit.style("sck3"), kit.mode("smart"), "")
+            .unwrap();
+        let padded = pad_for_tile(&face, TILE_SAFE_AREA, Some(Color::BLACK)).unwrap();
+        let img = image::load_from_memory(&padded).unwrap().to_rgba8();
+        assert!(img.pixels().all(|p| p.0[3] == 255), "nothing shows through");
+        assert_eq!(img.get_pixel(0, 0).0, [0, 0, 0, 255]);
     }
 
     #[test]

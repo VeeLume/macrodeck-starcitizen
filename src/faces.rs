@@ -1,8 +1,9 @@
 //! Button faces: the plugin-wide face settings (from the setup flow), the
-//! loaded fonts/styles/label modes, and choosing a game action's face.
+//! loaded fonts/styles/label modes, and choosing an action's face.
 //!
-//! A face is the action's icon from the user's icon folder when one matches,
-//! else its label rendered in the default style and label mode.
+//! A face is an icon from the user's icon folder or a rendered text, on one
+//! background that fills the tile, so both kinds look alike on a deck and no
+//! button needs a background of its own.
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
@@ -12,12 +13,15 @@ use std::sync::Arc;
 use arc_swap::ArcSwap;
 use macrodeck_lib::prelude::*;
 use sc_core::LoadedBindings;
-use sc_core::face::{FaceKit, TILE_SAFE_AREA, icon_face, icons, pad_for_tile};
+use sc_core::face::{Color, FaceKit, TILE_SAFE_AREA, icon_face, icons, pad_for_tile, text_margin};
 use sc_core::labels::action_label;
 use sc_core::model::GameAction;
 use tracing::{info, warn};
 
 use crate::actions::execute_binding::ExecuteBinding;
+use crate::actions::generate_binds::GenerateBinds;
+use crate::actions::switch_installation::SwitchInstallation;
+use crate::state::{Bindings, BindingsStatus, Installs};
 
 /// The folder the Stream Deck plugin used for fonts, styles, label modes and
 /// abbreviations; shared, so a user's additions work in both.
@@ -26,16 +30,35 @@ pub fn user_dir() -> Option<PathBuf> {
 }
 
 /// What the setup flow stores. Keys are the flow's field names.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FaceSettings {
     pub icon_folder: Option<PathBuf>,
     pub style: String,
     pub label_mode: String,
+    /// `#rrggbb`; empty lets the button's own background show.
+    pub background: String,
 }
+
+impl Default for FaceSettings {
+    fn default() -> Self {
+        Self {
+            icon_folder: None,
+            style: DEFAULT_STYLE.into(),
+            label_mode: DEFAULT_LABEL_MODE.into(),
+            background: DEFAULT_BACKGROUND.into(),
+        }
+    }
+}
+
+pub const DEFAULT_STYLE: &str = "sck3";
+pub const DEFAULT_LABEL_MODE: &str = "smart";
+/// What a Stream Deck key shows behind a transparent image.
+pub const DEFAULT_BACKGROUND: &str = "#000000";
 
 pub const ICON_FOLDER: &str = "icon_folder";
 pub const STYLE: &str = "style";
 pub const LABEL_MODE: &str = "label_mode";
+pub const BACKGROUND: &str = "background";
 
 pub struct FacesData {
     pub kit: Arc<FaceKit>,
@@ -123,14 +146,17 @@ fn read_settings(cx: &Context) -> anyhow::Result<FaceSettings> {
     let Some(entry) = md.config_entries()?.into_iter().next() else {
         return Ok(FaceSettings::default());
     };
-    let get = |key| -> anyhow::Result<String> {
-        Ok(md.config_string(&entry.id, key)?.unwrap_or_default())
+    // A key an older setup did not ask for is its default, not empty.
+    let get = |key, default: &str| -> anyhow::Result<String> {
+        let stored = md.config_string(&entry.id, key)?;
+        Ok(stored.unwrap_or_else(|| default.to_string()))
     };
-    let folder = get(ICON_FOLDER)?;
+    let folder = get(ICON_FOLDER, "")?;
     Ok(FaceSettings {
         icon_folder: (!folder.trim().is_empty()).then(|| PathBuf::from(folder.trim())),
-        style: get(STYLE)?,
-        label_mode: get(LABEL_MODE)?,
+        style: get(STYLE, DEFAULT_STYLE)?,
+        label_mode: get(LABEL_MODE, DEFAULT_LABEL_MODE)?,
+        background: get(BACKGROUND, DEFAULT_BACKGROUND)?,
     })
 }
 
@@ -138,9 +164,13 @@ fn read_settings(cx: &Context) -> anyhow::Result<FaceSettings> {
 /// action icons again. Fails harmlessly while no session is open: the host
 /// asks for icons when one opens.
 pub fn invalidate(cx: &Context) {
-    let _ = cx
-        .md()
-        .invalidate_icon(<ExecuteBinding as ActionStatic>::ID);
+    for action in [
+        ExecuteBinding::ID,
+        GenerateBinds::ID,
+        SwitchInstallation::ID,
+    ] {
+        let _ = cx.md().invalidate_icon(action);
+    }
 }
 
 fn spawn(cx: &Context, name: &str, f: impl FnOnce(&Context) + Send + 'static) {
@@ -155,39 +185,90 @@ fn spawn(cx: &Context, name: &str, f: impl FnOnce(&Context) + Send + 'static) {
 
 // ── Choosing a face ─────────────────────────────────────────────────────────
 
-/// What a game action's face is made from.
+/// A button's own choices over the plugin-wide ones. Empty means the default.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct FaceOverrides<'a> {
+    /// A file name in the icon folder.
+    pub icon: &'a str,
+    /// Text instead of the action's name.
+    pub title: &'a str,
+    pub style: &'a str,
+    pub label_mode: &'a str,
+    pub font: &'a str,
+}
+
+/// The first text that is not blank.
+fn first<'a>(own: &'a str, default: &'a str) -> &'a str {
+    Some(own.trim())
+        .filter(|t| !t.is_empty())
+        .unwrap_or(default)
+}
+
+/// What a face is made from.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum FaceSource {
+pub enum FacePicture {
     /// An image file from the icon folder.
     Icon(PathBuf),
-    /// A label, rendered.
+    /// A text, rendered.
     Label {
         text: String,
         style: String,
         mode: String,
+        font: String,
     },
 }
 
+/// A picture and the background it is put on.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct FaceSource {
+    picture: FacePicture,
+    /// `#rrggbb`, or empty.
+    background: String,
+}
+
 impl FaceSource {
-    /// The face of `action`: the icon the user picked (`icon`, a file name in
-    /// the icon folder), else its rendered label. Icons are never applied by
-    /// matching alone: the best match is often wrong, so matching only orders
-    /// the picker ([`icon_options`]), as on Stream Deck.
+    /// The face of `action`: the icon the user picked, else the title or the
+    /// action's name, rendered. Icons are never applied by matching alone: the
+    /// best match is often wrong, so matching only orders the picker
+    /// ([`icon_options`]), as on Stream Deck.
     pub fn for_action(
         faces: &FacesData,
         bindings: &LoadedBindings,
         action: &GameAction,
-        icon: Option<&str>,
+        overrides: &FaceOverrides,
     ) -> Self {
         if let Some(folder) = &faces.settings.icon_folder
-            && let Some(name) = icon.filter(|n| faces.icon_files.iter().any(|f| f == n))
+            && faces.icon_files.iter().any(|f| f == overrides.icon)
         {
-            return Self::Icon(folder.join(name));
+            return Self {
+                picture: FacePicture::Icon(folder.join(overrides.icon)),
+                background: faces.settings.background.clone(),
+            };
         }
-        Self::Label {
-            text: action_label(action, &bindings.locale),
-            style: faces.kit.style(&faces.settings.style).id.clone(),
-            mode: faces.kit.mode(&faces.settings.label_mode).id.clone(),
+        let name = action_label(action, &bindings.locale);
+        Self::text(faces, first(overrides.title, &name), overrides)
+    }
+
+    /// `text`, rendered. A line break in it stays one.
+    pub fn text(faces: &FacesData, text: &str, overrides: &FaceOverrides) -> Self {
+        let style = first(overrides.style, &faces.settings.style);
+        let mode = first(overrides.label_mode, &faces.settings.label_mode);
+        let style = faces.kit.style(style);
+        // A style with a background of its own keeps it up to the edge.
+        let (fill, _) = style.fill_and_border();
+        let background = if fill.a == 255 {
+            format!("#{:02x}{:02x}{:02x}", fill.r, fill.g, fill.b)
+        } else {
+            faces.settings.background.clone()
+        };
+        Self {
+            picture: FacePicture::Label {
+                text: text.to_string(),
+                style: style.id.clone(),
+                mode: faces.kit.mode(mode).id.clone(),
+                font: overrides.font.trim().to_string(),
+            },
+            background,
         }
     }
 
@@ -210,18 +291,101 @@ impl FaceSource {
     /// The image bytes (any type Macro Deck takes). Reads the icon file or
     /// renders the label.
     pub fn render(&self, kit: &FaceKit) -> anyhow::Result<Vec<u8>> {
-        match self {
-            Self::Icon(path) => icon_face(path),
-            Self::Label { text, style, mode } => {
-                kit.render_label(text, kit.style(style), kit.mode(mode), "")
-            }
+        match &self.picture {
+            FacePicture::Icon(path) => icon_face(path),
+            FacePicture::Label {
+                text,
+                style,
+                mode,
+                font,
+            } => kit.render_label(text, kit.style(style), kit.mode(mode), font),
         }
     }
 
-    /// The face as a PNG with the tile's safe area around it, for a tile that
-    /// draws it as its whole background (whose rounded corner would clip it).
+    /// The face as a PNG inside the tile's safe area, on its background up to
+    /// the edge: a tile draws it as its whole background, whose rounded corner
+    /// would clip it.
     pub fn render_for_tile(&self, kit: &FaceKit) -> anyhow::Result<Vec<u8>> {
-        pad_for_tile(&self.render(kit)?, TILE_SAFE_AREA)
+        let background = Color::from_hex(&self.background);
+        let margin = match &self.picture {
+            FacePicture::Icon(_) => TILE_SAFE_AREA,
+            FacePicture::Label { style, .. } => text_margin(kit.style(style)),
+        };
+        pad_for_tile(&self.render(kit)?, margin, background)
+    }
+
+    /// The answer to `actions/icon`.
+    pub fn snapshot(&self) -> IconSnapshot {
+        IconSnapshot::content(self.tile_version(), "image/png")
+    }
+
+    /// The answer to `actions/icon.content` for `version`.
+    pub fn content(&self, cx: &Context, version: &str) -> Option<IconContent> {
+        if self.tile_version() != version {
+            return None;
+        }
+        let kit = cx.try_ext::<Faces>()?.snapshot().kit.clone();
+        match self.render_for_tile(&kit) {
+            Ok(bytes) => Some(IconContent::png(bytes)),
+            Err(e) => {
+                warn!("face not rendered: {e:#}");
+                None
+            }
+        }
+    }
+}
+
+/// The installation in use, as a face: channel, version and, when `counts`,
+/// how many actions there are.
+pub fn installation_face(cx: &Context, counts: bool) -> Option<FaceSource> {
+    let faces = cx.try_ext::<Faces>()?.snapshot();
+    let installs = cx.try_ext::<Installs>()?.snapshot();
+    let bindings = cx.try_ext::<Bindings>()?.snapshot();
+    let mut lines = Vec::new();
+    match installs.current() {
+        Some(install) => {
+            lines.push(install.channel.display_name().to_string());
+            let version = crate::variables::version(install);
+            lines.push(version.split('-').next().unwrap_or_default().to_string());
+        }
+        None => lines.push("No game".into()),
+    }
+    if counts {
+        match &bindings.status {
+            BindingsStatus::Loaded(loaded) => {
+                lines.push(format!("{} binds", crate::binding::counts(loaded).0));
+            }
+            BindingsStatus::Loading => lines.push("Loading".into()),
+            BindingsStatus::Waiting(_) => lines.push("Waiting".into()),
+            BindingsStatus::Failed(_) => lines.push("Failed".into()),
+            BindingsStatus::NotLoaded => {}
+        }
+    }
+    let overrides = FaceOverrides {
+        label_mode: "none",
+        ..FaceOverrides::default()
+    };
+    Some(FaceSource::text(
+        &faces,
+        &lines.join("\n").to_uppercase(),
+        &overrides,
+    ))
+}
+
+/// The loaded key styles, label modes or fonts, for a picker: what
+/// `parameter` asks for.
+pub fn look_options(cx: &Context, parameter: &str) -> OptionsResult {
+    let Some(faces) = cx.try_ext::<Faces>().map(|f| f.snapshot()) else {
+        return OptionsResult::default();
+    };
+    let kit = &faces.kit;
+    match parameter {
+        "style" => OptionsResult::new(kit.styles().iter().map(|s| (s.id.clone(), s.name.clone()))),
+        "labelMode" => {
+            OptionsResult::new(kit.modes().iter().map(|m| (m.id.clone(), m.name.clone())))
+        }
+        "font" => OptionsResult::new(kit.fonts().iter().cloned()),
+        _ => OptionsResult::default(),
     }
 }
 
@@ -272,4 +436,102 @@ pub fn icon_options(
             })
             .map(|name| (name.clone(), name)),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn faces() -> FacesData {
+        FacesData {
+            kit: Arc::new(FaceKit::builtin()),
+            settings: FaceSettings {
+                icon_folder: Some(PathBuf::from("icons")),
+                ..FaceSettings::default()
+            },
+            icon_files: Arc::new(vec!["doors.png".into()]),
+        }
+    }
+
+    fn action() -> GameAction {
+        GameAction {
+            name: "v_lock_doors".into(),
+            label_key: "@ui_v_lock_doors".into(),
+            bindings: vec![],
+            activation_mode: None,
+            states: vec![],
+        }
+    }
+
+    fn face(overrides: FaceOverrides) -> FaceSource {
+        FaceSource::for_action(&faces(), &LoadedBindings::default(), &action(), &overrides)
+    }
+
+    #[test]
+    fn an_icon_wins_over_a_title_and_a_missing_one_does_not() {
+        let icon = face(FaceOverrides {
+            icon: "doors.png",
+            title: "DOORS",
+            ..Default::default()
+        });
+        assert_eq!(
+            icon.picture,
+            FacePicture::Icon(PathBuf::from("icons").join("doors.png"))
+        );
+        let gone = face(FaceOverrides {
+            icon: "gone.png",
+            title: " DOORS ",
+            ..Default::default()
+        });
+        let FacePicture::Label {
+            text, style, mode, ..
+        } = gone.picture
+        else {
+            panic!("a text");
+        };
+        assert_eq!((&*text, &*style, &*mode), ("DOORS", "sck3", "smart"));
+    }
+
+    #[test]
+    fn icons_and_texts_share_one_background() {
+        let icon = face(FaceOverrides {
+            icon: "doors.png",
+            ..Default::default()
+        });
+        let text = face(FaceOverrides::default());
+        assert_eq!(icon.background, "#000000");
+        assert_eq!(text.background, icon.background);
+        // A style that brings its own background keeps it.
+        let own = face(FaceOverrides {
+            style: "default",
+            ..Default::default()
+        });
+        assert_eq!(own.background, "#141423");
+    }
+
+    #[test]
+    fn every_choice_changes_the_version() {
+        let plain = face(FaceOverrides::default()).tile_version();
+        let others = [
+            FaceOverrides {
+                title: "X",
+                ..Default::default()
+            },
+            FaceOverrides {
+                style: "default",
+                ..Default::default()
+            },
+            FaceOverrides {
+                label_mode: "compact",
+                ..Default::default()
+            },
+            FaceOverrides {
+                font: "Other",
+                ..Default::default()
+            },
+        ];
+        for other in others {
+            assert_ne!(face(other).tile_version(), plain);
+        }
+    }
 }

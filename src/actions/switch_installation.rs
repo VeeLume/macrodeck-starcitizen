@@ -3,7 +3,9 @@
 
 use macrodeck_lib::prelude::*;
 use sc_core::Channel;
+use serde_json::{Map, Value};
 
+use crate::faces::installation_face;
 use crate::loader::spawn_reload;
 use crate::state::Installs;
 
@@ -32,6 +34,21 @@ impl Action for SwitchInstallation {
                     .required()
                     .default_value(NEXT),
             )
+            .provides_icon()
+    }
+
+    /// Channel and version of the installation in use.
+    fn icon(&self, cx: &Context, _parameters: &Map<String, Value>) -> Option<IconSnapshot> {
+        Some(installation_face(cx, false)?.snapshot())
+    }
+
+    fn icon_content(
+        &self,
+        cx: &Context,
+        _parameters: &Map<String, Value>,
+        version: &str,
+    ) -> Option<IconContent> {
+        installation_face(cx, false)?.content(cx, version)
     }
 
     fn execute(&self, cx: &Context, req: &ExecuteRequest) -> ActionResult {

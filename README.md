@@ -12,9 +12,11 @@ A [Macro Deck 3](https://macro-deck.app) plugin built on
   chooses a tap, or key down / key up for actions that act while held (put Key down on the
   button's press and Key up on its release).
 - **Faces:** Execute binding can be a button's icon: an image from your icon folder (best
-  matches listed first) or the action's name, rendered. The plugin's setup in Macro Deck asks
-  for the icon folder, style and label mode; your own fonts, styles, label modes and
-  abbreviations go into `%APPDATA%\icu.veelume.starcitizen`.
+  matches listed first), or a title or the action's name, rendered. Both kinds share one
+  background, so they can be mixed. The plugin's setup in Macro Deck asks for the icon folder,
+  style, label mode and background; a button can override style, label mode and font.
+  Generate binds and Switch installation show the channel, version and number of binds. Your
+  own fonts, styles, label modes and abbreviations go into `%APPDATA%\icu.veelume.starcitizen`.
 - **Generate binds** writes a profile that gives every action without a keyboard binding a free
   key, for you to import in the game's keybinding settings. Your own rebinds are in it
   unchanged. `generator.toml` in `%APPDATA%\icu.veelume.starcitizen` changes which keys it

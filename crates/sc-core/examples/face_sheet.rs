@@ -7,12 +7,16 @@
 //! ```
 //!
 //! Each cell is the label rendered in the SCK3 style with the Smart label
-//! mode (the face of a button without a chosen icon).
+//! mode (the face of a button without a chosen icon), as a tile shows it.
+//! `icon=<file>` in place of an action shows that file of the icon folder,
+//! `text=<text>` renders a text.
 
 use std::path::{Path, PathBuf};
 
 use image::{GenericImage, ImageReader, Rgba, RgbaImage, imageops};
-use sc_core::face::{FACE_SIZE, FaceKit, icons};
+use sc_core::face::{
+    Color, FACE_SIZE, FaceKit, TILE_SAFE_AREA, icon_face, icons, pad_for_tile, text_margin,
+};
 use sc_core::labels::action_label;
 
 const DEFAULT_ACTIONS: &[&str] = &[
@@ -60,6 +64,21 @@ fn main() -> anyhow::Result<()> {
 
     let mut cells = Vec::new();
     for id in wanted {
+        let pad = |face: &[u8], margin| pad_for_tile(face, margin, Some(Color::BLACK));
+        let tile = |face: &[u8]| pad(face, text_margin(kit.style("sck3")));
+        if let Some((dir, file)) = folder.as_deref().zip(id.strip_prefix("icon=")) {
+            cells.push(pad(&icon_face(&dir.join(file))?, TILE_SAFE_AREA)?);
+            continue;
+        }
+        if let Some(text) = id.strip_prefix("text=") {
+            cells.push(tile(&kit.render_label(
+                text,
+                kit.style("sck3"),
+                kit.mode("none"),
+                "",
+            )?)?);
+            continue;
+        }
         let Some((map, action)) = id
             .split_once("::")
             .and_then(|(m, a)| loaded.bindings.find(m, a))
@@ -80,7 +99,7 @@ fn main() -> anyhow::Result<()> {
             kit.label_text(&label, style, mode, "").replace('\n', " "),
             suggestions.join(", ")
         );
-        cells.push(kit.render_label(&label, style, mode, "")?);
+        cells.push(tile(&kit.render_label(&label, style, mode, "")?)?);
     }
 
     write_sheet(&cells, &out)?;

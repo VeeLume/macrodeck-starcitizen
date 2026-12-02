@@ -1,12 +1,15 @@
 //! The plugin-wide settings, asked once in a setup flow: the icon folder and
-//! the default key style and label mode for rendered faces.
+//! the default key style, label mode and background of faces.
 
 use std::path::Path;
 
 use macrodeck_lib::prelude::*;
 use sc_core::face::icons::list_icon_files;
 
-use crate::faces::{Faces, ICON_FOLDER, LABEL_MODE, STYLE};
+use crate::faces::{
+    BACKGROUND, DEFAULT_BACKGROUND, DEFAULT_LABEL_MODE, DEFAULT_STYLE, Faces, ICON_FOLDER,
+    LABEL_MODE, STYLE,
+};
 
 const STEP: &str = "faces";
 
@@ -66,16 +69,23 @@ fn step(cx: &Context) -> FlowStep {
     FlowStep::new(STEP)
         .title("Star Citizen button faces")
         .description(
-            "Buttons show the matching icon from your icon folder, or their action's name rendered \
-             in the default style. Fonts, styles and label modes of your own go into \
+            "Buttons show the icon you pick for them, or their action's name rendered in the \
+             default style. Fonts, styles and label modes of your own go into \
              %APPDATA%\\icu.veelume.starcitizen (fonts, styles, labels).",
         )
         .field(
             Param::folder(ICON_FOLDER, "Icon folder")
                 .description("Images named after actions, e.g. one colour folder of the SCK3 icon pack. Leave empty for rendered labels only."),
         )
-        .field(choice(STYLE, "Default style", &styles, "sck3"))
-        .field(choice(LABEL_MODE, "Default label mode", &modes, "smart"))
+        .field(choice(STYLE, "Default style", &styles, DEFAULT_STYLE))
+        .field(choice(LABEL_MODE, "Default label mode", &modes, DEFAULT_LABEL_MODE))
+        .field(
+            Param::color(BACKGROUND, "Background")
+                .default_value(DEFAULT_BACKGROUND)
+                .description(
+                    "Behind icons and rendered names alike. Empty lets each button's own background show.",
+                ),
+        )
 }
 
 fn choice(name: &str, label: &str, options: &[(String, String)], default: &str) -> Param {

@@ -7,8 +7,10 @@ use anyhow::{Context as _, Result};
 use macrodeck_lib::prelude::*;
 use sc_core::generate::{AutofillConfig, config, generate_bindings, render_xml};
 use sc_core::{Installation, LoadedBindings};
+use serde_json::{Map, Value};
 use tracing::{info, warn};
 
+use crate::faces::installation_face;
 use crate::loader;
 use crate::state::{Bindings, Installs};
 
@@ -55,6 +57,21 @@ impl Action for GenerateBinds {
             )
             .risk(RiskCategory::Files)
             .params::<GenerateSettings>()
+            .provides_icon()
+    }
+
+    /// Channel, version and how many actions there are.
+    fn icon(&self, cx: &Context, _parameters: &Map<String, Value>) -> Option<IconSnapshot> {
+        Some(installation_face(cx, true)?.snapshot())
+    }
+
+    fn icon_content(
+        &self,
+        cx: &Context,
+        _parameters: &Map<String, Value>,
+        version: &str,
+    ) -> Option<IconContent> {
+        installation_face(cx, true)?.content(cx, version)
     }
 
     fn execute(&self, cx: &Context, req: &ExecuteRequest) -> ActionResult {
