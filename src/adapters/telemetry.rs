@@ -1,0 +1,107 @@
+//! Reads the game's telemetry stream and tells the host which variables
+//! changed. The stream sends about 15 frames a second; the host is told at
+//! most every [`LOOK`], about gauges every second look.
+
+use std::ops::ControlFlow;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
+
+use crossbeam_channel::{Receiver, RecvTimeoutError, bounded};
+use macrodeck_lib::prelude::*;
+use sc_dossier::telemetry::{self, Status};
+use tracing::info;
+
+use crate::telemetry::{Changes, Link, Telemetry};
+
+/// The host polls its refresh requests four times a second.
+const LOOK: Duration = Duration::from_millis(250);
+
+pub struct TelemetryReader;
+
+impl AdapterStatic for TelemetryReader {
+    const NAME: &'static str = "starcitizen.telemetry";
+}
+
+impl Adapter for TelemetryReader {
+    fn name(&self) -> &'static str {
+        Self::NAME
+    }
+
+    fn policy(&self) -> StartPolicy {
+        StartPolicy::Eager
+    }
+
+    fn topics(&self) -> &'static [&'static str] {
+        &[]
+    }
+
+    fn start(
+        &self,
+        cx: &Context,
+        _bus: Arc<dyn Bus>,
+        _inbox: Receiver<Arc<ErasedTopic>>,
+    ) -> AdapterResult {
+        let stopped = Arc::new(AtomicBool::new(false));
+        // Not joined: it notices a stop within five seconds, by itself.
+        let (reader_cx, reader_stopped) = (cx.clone(), stopped.clone());
+        telemetry::spawn(telemetry::DEFAULT_ADDR, move |status| {
+            if reader_stopped.load(Ordering::Relaxed) {
+                return ControlFlow::Break(());
+            }
+            take(&reader_cx, status);
+            ControlFlow::Continue(())
+        })
+        .map_err(|e| AdapterError::Init(format!("telemetry thread: {e}")))?;
+
+        let (stop_tx, stop_rx) = bounded::<()>(1);
+        let cx = cx.clone();
+        let join = std::thread::Builder::new()
+            .name("sc-telemetry-vars".into())
+            .spawn(move || {
+                announce_changes(&cx, &stop_rx);
+                stopped.store(true, Ordering::Relaxed);
+            })
+            .map_err(|e| AdapterError::Init(format!("telemetry variables thread: {e}")))?;
+        Ok(AdapterHandle::from_crossbeam(join, stop_tx))
+    }
+}
+
+/// Keep what the stream reports.
+fn take(cx: &Context, status: Status) {
+    let Some(telemetry) = cx.try_ext::<Telemetry>() else {
+        return;
+    };
+    let (link, frame) = match status {
+        Status::Frame(frame) => (Link::Live, Some(frame)),
+        Status::Connected | Status::Idle => (Link::Idle, None),
+        _ => (Link::Off, None),
+    };
+    if telemetry.set(link, frame) != link {
+        info!(link = link.id(), "telemetry");
+    }
+}
+
+fn announce_changes(cx: &Context, stop: &Receiver<()>) {
+    let mut changes = Changes::new();
+    let mut gauges = false;
+    let mut last = None;
+    while let Err(RecvTimeoutError::Timeout) = stop.recv_timeout(LOOK) {
+        let Some(telemetry) = cx.try_ext::<Telemetry>() else {
+            continue;
+        };
+        let data = telemetry.snapshot();
+        gauges = !gauges;
+        // A gauge left out of one look is caught by the next.
+        if last.as_ref().is_some_and(|l| Arc::ptr_eq(l, &data)) && !gauges {
+            continue;
+        }
+        last = Some(data);
+        let changed = changes.since_last(cx, gauges);
+        if !changed.is_empty() {
+            // Fails harmlessly without a session: the host reads every
+            // variable when one opens.
+            let _ = cx.md().refresh_variables(&changed);
+        }
+    }
+}

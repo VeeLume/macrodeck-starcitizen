@@ -30,6 +30,14 @@ pub fn action_label(action: &GameAction, locale: &LocaleMap) -> String {
     }
 }
 
+/// A vehicle's name by its class (`ANVL_Arrow` → "Anvil Arrow"), else the class
+/// with spaces.
+pub fn vehicle_name(class: &str, locale: &LocaleMap) -> String {
+    resolve(locale, &format!("vehicle_Name{class}"))
+        .map(str::to_string)
+        .unwrap_or_else(|| class.replace('_', " "))
+}
+
 /// The state's label: its key resolved, else the state name.
 pub fn state_label(state: &ActionState, locale: &LocaleMap) -> String {
     resolve(locale, &state.label_key)

@@ -4,9 +4,10 @@
 use std::sync::Mutex;
 
 use macrodeck_lib::prelude::*;
+use sc_core::Installation;
 use tracing::{info, warn};
 
-use crate::state::{Bindings, BindingsStatus, Installs};
+use crate::state::{Bindings, BindingsStatus, Game, InstallState, Installs};
 
 /// One load at a time; a request made meanwhile runs after it.
 static LOADING: Mutex<()> = Mutex::new(());
@@ -49,12 +50,20 @@ fn reload(cx: &Context, rediscover: bool) {
         refresh(cx);
         return;
     };
+    if let Some(waiting) = held_back(cx, install) {
+        bindings.set(waiting);
+        refresh(cx);
+        return;
+    }
     bindings.set(BindingsStatus::Loading);
     refresh(cx);
 
-    let status = match sc_core::load(install) {
-        Ok(loaded) => BindingsStatus::Loaded(loaded.into()),
-        Err(e) => {
+    let loaded = sc_core::load(install);
+    // A patch can start during the read, which is then worth nothing.
+    let status = match (held_back(cx, install), loaded) {
+        (Some(waiting), _) => waiting,
+        (None, Ok(loaded)) => BindingsStatus::Loaded(loaded.into()),
+        (None, Err(e)) => {
             warn!("loading bindings failed: {e:#}");
             BindingsStatus::Failed(format!("{e:#}"))
         }
@@ -63,8 +72,21 @@ fn reload(cx: &Context, rediscover: bool) {
     refresh(cx);
 }
 
-/// Ask the host to read the variables again. Fails harmlessly while no
-/// session is open: the host reads them when one opens.
+/// Note what the launcher says about `install`; the status to set when its
+/// files must not be read now. Without a readable launcher log they are read.
+fn held_back(cx: &Context, install: &Installation) -> Option<BindingsStatus> {
+    let state = InstallState::of(install);
+    if let Some(game) = cx.try_ext::<Game>() {
+        game.set_install_state(state.clone());
+    }
+    let state = state.filter(InstallState::blocks_reading)?;
+    info!(state = state.id(), "bindings wait for the launcher");
+    Some(BindingsStatus::Waiting(state.waiting_reason().into()))
+}
+
+/// Ask the host to read the variables and fetch the icons again. Fails
+/// harmlessly while no session is open: the host reads them when one opens.
 fn refresh(cx: &Context) {
     let _ = cx.md().refresh_variables(&[]);
+    crate::faces::invalidate(cx);
 }

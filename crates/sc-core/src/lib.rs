@@ -5,6 +5,7 @@
 //! a Stream Deck plugin could use it as well.
 
 pub mod executor;
+pub mod face;
 pub mod labels;
 pub mod load;
 pub mod model;

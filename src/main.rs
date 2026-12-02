@@ -1,8 +1,14 @@
-//! Star Citizen for Macro Deck 3: execute keybindings, choose the installation.
+//! Star Citizen for Macro Deck 3: execute keybindings, show each action's
+//! face, choose the installation.
 
 mod actions;
+mod adapters;
+mod binding;
+mod faces;
 mod loader;
+mod setup;
 mod state;
+mod telemetry;
 mod variables;
 
 use std::sync::Arc;
@@ -15,12 +21,18 @@ const PLUGIN_ID: &str = "icu.veelume.starcitizen";
 fn main() -> anyhow::Result<()> {
     let _guard = init(PLUGIN_ID);
 
-    // Find the installations and load bindings once at start; the session
-    // reads the variables when it opens, so nothing waits on the host.
-    let hooks = AppHooks::new().append(|cx, ev| {
-        if let HookEvent::Init = ev {
+    // Load bindings and faces once at start, and the face settings whenever
+    // a session opens or the user changes them. All on threads of their own:
+    // hooks run on the runtime thread.
+    let hooks = AppHooks::new().append(|cx, ev| match ev {
+        HookEvent::Init => {
             loader::spawn_reload(cx, true);
+            faces::spawn_load_kit(cx);
         }
+        HookEvent::SessionOpened { .. } | HookEvent::ConfigChanged => {
+            faces::spawn_load_settings(cx);
+        }
+        _ => {}
     });
 
     let plugin = Plugin::new()
@@ -28,8 +40,18 @@ fn main() -> anyhow::Result<()> {
         .add_action(actions::execute_binding::ExecuteBinding)
         .add_action(actions::switch_installation::SwitchInstallation)
         .add_variables(variables::ScVariables)
+        .add_adapter(adapters::game_watch::GameWatch)
+        .add_adapter(adapters::telemetry::TelemetryReader)
+        .setup_flow(
+            SetupFlowProvider::new(setup::FaceSetup::default)
+                .single_entry()
+                .optional(),
+        )
         .add_extension(Arc::new(state::Installs::default()))
         .add_extension(Arc::new(state::Bindings::default()))
+        .add_extension(Arc::new(state::Game::default()))
+        .add_extension(Arc::new(telemetry::Telemetry::default()))
+        .add_extension(Arc::new(faces::Faces::default()))
         .set_hooks(hooks);
 
     run_plugin(plugin)
