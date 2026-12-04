@@ -1,0 +1,392 @@
+//! Switch a system on and off with one button.
+//!
+//! A press sends the action for the other state. Where the telemetry shows the
+//! system, that is the state; elsewhere it is what the plugin last set, which
+//! the game may know better: *Correct the shown state* fixes that.
+
+use macrodeck_lib::prelude::*;
+use sc_core::executor::Phase;
+use sc_core::labels::map_label;
+use sc_core::toggles::{self, ToggleGroup};
+use serde_json::{Map, Value};
+
+use crate::binding::{self, SEPARATOR};
+use crate::faces::{self, FaceOverrides, FaceSource, Faces, icon_options, look_options};
+use crate::state::{Bindings, Remembered};
+use crate::systems::{self, Position};
+
+#[derive(Default)]
+pub struct Toggle;
+
+impl ActionStatic for Toggle {
+    const ID: &'static str = "toggle";
+}
+
+impl Action for Toggle {
+    fn id(&self) -> &str {
+        Self::ID
+    }
+
+    fn definition(&self) -> ActionDefinition {
+        ActionDefinition::new("Toggle")
+            .description("Switches a Star Citizen system on and off and shows which it is")
+            .risk(RiskCategory::Input)
+            .param(
+                Param::dynamic_choice("group", "System")
+                    .searchable()
+                    .required()
+                    .placeholder("Search systems")
+                    .description(
+                        "· game state: the button shows what the game reports. Others show what the \n                         button last set, which can drift: correct it with a long press.",
+                    ),
+            )
+            .param(
+                Param::choice(
+                    "press",
+                    "Press",
+                    &[
+                        ("toggle", "Switch the system"),
+                        ("correct", "Correct the shown state"),
+                    ],
+                )
+                .default_value("toggle")
+                .description(
+                    "Correct sends nothing: for a long press, when the button shows the wrong state",
+                ),
+            )
+            .param(
+                Param::dynamic_choice("icon", "Icon")
+                    .searchable()
+                    .placeholder("Rendered label")
+                    .description("An image from the icon folder set up for the plugin"),
+            )
+            .param(
+                Param::dynamic_choice("iconOn", "Icon when on")
+                    .searchable()
+                    .placeholder("Matching on icon")
+                    .description(
+                        "Empty uses the picked icon's on version if the folder has one, else the same icon.",
+                    ),
+            )
+            .param(
+                Param::text("title", "Title")
+                    .placeholder("Auto from the system's state")
+                    .description("Rendered when no icon is picked; \\n breaks the line"),
+            )
+            .param(Param::text("titleOn", "Title when on").placeholder("Same as Title"))
+            .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
+            .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))
+            .param(Param::dynamic_choice("font", "Font").placeholder("Style default"))
+            .provides_icon()
+            .provides_state()
+    }
+
+    fn execute(&self, cx: &Context, req: &ExecuteRequest) -> ActionResult {
+        let Some(group) = req.str_param("group").and_then(toggles::find) else {
+            return ActionResult::failed_with(ActionError::InvalidParameter, "No system selected.");
+        };
+        let known = telemetry(cx, group);
+        if req.str_param("press") == Some("correct") {
+            if known.is_some() {
+                return ActionResult::failed("The game's telemetry sets this state.");
+            }
+            return remember(cx, group, !heading_on(cx, group));
+        }
+        let want = !heading_on(cx, group);
+        let action = match action_for(cx, group, want) {
+            Ok(action) => action,
+            Err(result) => return result,
+        };
+        let fired = binding::fire(cx, &action, Phase::Tap);
+        tracing::info!(
+            group = group.id,
+            ?known,
+            want,
+            action,
+            ok = fired.is_ok(),
+            "toggle pressed"
+        );
+        if let Err(e) = fired {
+            return e.into();
+        }
+        let result = remember(cx, group, want);
+        match known {
+            // The telemetry confirms it. What moves reports that first.
+            Some(_) if !moves(group) => ActionResult::SuccessExpecting(
+                state_id(if want { Position::On } else { Position::Off }).into(),
+            ),
+            _ => result,
+        }
+    }
+
+    fn options(&self, cx: &Context, req: &OptionsRequest) -> OptionsResult {
+        if matches!(req.parameter.as_str(), "style" | "labelMode" | "font") {
+            return look_options(cx, &req.parameter);
+        }
+        let Some(state) = cx.try_ext::<Bindings>().map(|b| b.snapshot()) else {
+            return OptionsResult::default();
+        };
+        let Some(loaded) = state.loaded() else {
+            return OptionsResult::error(state.unavailable_reason());
+        };
+        let filter = req.filter.as_deref();
+        match req.parameter.as_str() {
+            "group" => {
+                let words = binding::search_words(filter);
+                let options = toggles::groups()
+                    .iter()
+                    .filter(|g| g.exists(&loaded.bindings))
+                    .map(|g| {
+                        let map = loaded.bindings.action_maps.iter();
+                        let category = map
+                            .into_iter()
+                            .find(|m| *m.name == *g.map)
+                            .map(|m| map_label(m, &loaded.locale))
+                            .unwrap_or_default();
+                        let live = if shown_by_game(g) {
+                            " · game state"
+                        } else {
+                            ""
+                        };
+                        (g.id.clone(), format!("{} — {category}{live}", g.name))
+                    })
+                    .filter(|(_, label)| {
+                        let label = label.to_lowercase();
+                        words.iter().all(|w| label.contains(w))
+                    });
+                OptionsResult::new(options)
+            }
+            "icon" | "iconOn" => {
+                let action = req
+                    .str_param("group")
+                    .and_then(toggles::find)
+                    .and_then(|g| {
+                        g.actions()
+                            .find_map(|a| binding::find(loaded, &value(g, a)))
+                    });
+                icon_options(cx, action.map(|a| (&**loaded, a)), filter)
+            }
+            _ => OptionsResult::default(),
+        }
+    }
+
+    fn state(&self, cx: &Context, parameters: &Map<String, Value>) -> Option<StateSnapshot> {
+        let group = selected(parameters)?;
+        let (off, on) = group.state_names();
+        let mut states = vec![systems::state_def(state_id(Position::Off), off)];
+        if moves(group) {
+            states.push(systems::state_def(state_id(Position::Deploying), "Moving"));
+        }
+        let settings = &cx.try_ext::<Faces>()?.snapshot().settings;
+        let lit = match settings.toggle_look.as_str() {
+            faces::TOGGLE_LIT => settings.background_on.clone(),
+            _ => String::new(),
+        };
+        let on = systems::state_def(state_id(Position::On), on);
+        states.push(if lit.is_empty() {
+            on
+        } else {
+            on.background(lit)
+        });
+        Some(StateSnapshot::new(
+            states,
+            Some(state_id(position(cx, group))),
+        ))
+    }
+
+    fn icon(&self, cx: &Context, parameters: &Map<String, Value>) -> Option<IconSnapshot> {
+        Some(face_source(cx, parameters)?.snapshot())
+    }
+
+    fn icon_content(
+        &self,
+        cx: &Context,
+        parameters: &Map<String, Value>,
+        version: &str,
+    ) -> Option<IconContent> {
+        face_source(cx, parameters)?.content(cx, version)
+    }
+}
+
+fn selected(parameters: &Map<String, Value>) -> Option<&'static ToggleGroup> {
+    toggles::find(parameters.get("group").and_then(Value::as_str)?)
+}
+
+/// The stored form of one of the group's actions.
+fn value(group: &ToggleGroup, action: &str) -> String {
+    format!("{}{SEPARATOR}{action}", group.map)
+}
+
+fn state_id(position: Position) -> &'static str {
+    systems::state_id(position)
+}
+
+/// Whether the telemetry shows the group's state.
+fn shown_by_game(group: &ToggleGroup) -> bool {
+    group.actions().any(|a| systems::is_shown(&value(group, a)))
+}
+
+/// Whether the telemetry shows the system moving from one state to the other.
+fn moves(group: &ToggleGroup) -> bool {
+    group.actions().any(|a| systems::moves(&value(group, a)))
+}
+
+/// Where the telemetry shows the group, if it does.
+fn telemetry(cx: &Context, group: &ToggleGroup) -> Option<Position> {
+    let position = group
+        .actions()
+        .find_map(|a| systems::position_of(cx, &value(group, a)))?;
+    Some(if inverted(group) {
+        position.inverted()
+    } else {
+        position
+    })
+}
+
+/// Whether the group calls on what the telemetry calls off (gimbals: the group
+/// says unlocked, the telemetry locked).
+fn inverted(group: &ToggleGroup) -> bool {
+    group
+        .on
+        .as_deref()
+        .is_some_and(|on| systems::switches_off(&value(group, on)))
+}
+
+/// Where the group stands: the telemetry, else what was last set.
+fn position(cx: &Context, group: &ToggleGroup) -> Position {
+    telemetry(cx, group).unwrap_or_else(|| {
+        let remembered = cx.try_ext::<Remembered>().and_then(|r| r.get(&group.id));
+        if remembered.unwrap_or(group.start_on) {
+            Position::On
+        } else {
+            Position::Off
+        }
+    })
+}
+
+/// Whether it is on or on the way there: a press does the opposite.
+fn heading_on(cx: &Context, group: &ToggleGroup) -> bool {
+    matches!(position(cx, group), Position::On | Position::Deploying)
+}
+
+/// The action that brings the group to `on`, in its stored form.
+fn action_for(cx: &Context, group: &ToggleGroup, on: bool) -> Result<String, ActionResult> {
+    let Some(state) = cx.try_ext::<Bindings>().map(|b| b.snapshot()) else {
+        return Err(ActionResult::failed("The plugin is not set up."));
+    };
+    let Some(loaded) = state.loaded() else {
+        return Err(ActionResult::failed_with(
+            ActionError::NotConnected,
+            state.unavailable_reason(),
+        ));
+    };
+    match group.action_for(on, &loaded.bindings) {
+        Some(action) => Ok(value(group, action)),
+        None => Err(ActionResult::failed_with(
+            ActionError::NotFound,
+            format!("{} is not in this build's bindings.", group.name),
+        )),
+    }
+}
+
+/// Keep the state for where the telemetry does not show it, and redraw.
+fn remember(cx: &Context, group: &ToggleGroup, on: bool) -> ActionResult {
+    if let Some(remembered) = cx.try_ext::<Remembered>() {
+        remembered.set(&group.id, on);
+    }
+    faces::refresh_states(cx, &[Toggle::ID]);
+    ActionResult::Success
+}
+
+fn face_source(cx: &Context, parameters: &Map<String, Value>) -> Option<FaceSource> {
+    let group = selected(parameters)?;
+    let faces = cx.try_ext::<Faces>()?.snapshot();
+    let on = position(cx, group) == Position::On;
+    let text = |name: &str| parameters.get(name).and_then(Value::as_str).unwrap_or("");
+    let mut overrides = FaceOverrides::from_parameters(parameters);
+    if on {
+        overrides.icon = faces.icon_when_on(overrides.icon, text("iconOn"));
+        if !text("titleOn").trim().is_empty() {
+            overrides.title = text("titleOn");
+        }
+    }
+    let face = FaceSource::chosen(&faces, &overrides)
+        .unwrap_or_else(|| FaceSource::text(&faces, group.label(on), &overrides));
+    Some(match (faces.settings.toggle_look.as_str(), on) {
+        (faces::TOGGLE_LIT, true) => face.lit(&faces),
+        (faces::TOGGLE_LIT, false) => face,
+        (_, true) => face,
+        (_, false) => face.dimmed(),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_the_gimbals_are_the_other_way_round() {
+        let inverted: Vec<&str> = toggles::groups()
+            .iter()
+            .filter(|g| inverted(g))
+            .map(|g| g.id.as_str())
+            .collect();
+        assert_eq!(inverted, ["spaceship_weapons.gimbal_lock"]);
+    }
+
+    #[test]
+    fn nine_systems_show_the_game_state() {
+        let shown: Vec<&str> = toggles::groups()
+            .iter()
+            .filter(|g| shown_by_game(g))
+            .map(|g| g.id.as_str())
+            .collect();
+        assert_eq!(
+            shown,
+            [
+                "spaceship_movement.esp",
+                "spaceship_movement.landing_system",
+                "spaceship_movement.vtol",
+                "spaceship_weapons.gimbal_lock",
+                "spaceship_power.all",
+                "spaceship_power.thrusters",
+                "spaceship_power.shields",
+                "spaceship_power.weapons",
+                "lights_controller.headlights",
+            ]
+        );
+    }
+
+    #[test]
+    fn gear_and_vtol_move() {
+        let moving: Vec<&str> = toggles::groups()
+            .iter()
+            .filter(|g| moves(g))
+            .map(|g| g.id.as_str())
+            .collect();
+        assert_eq!(
+            moving,
+            [
+                "spaceship_movement.landing_system",
+                "spaceship_movement.vtol"
+            ]
+        );
+    }
+
+    /// Skips itself without the game.
+    #[test]
+    fn the_installed_build_has_the_groups() {
+        let Ok(installs) = sc_core::sc_discovery::discover() else {
+            return;
+        };
+        let Some(loaded) = installs.first().and_then(|i| sc_core::load(i).ok()) else {
+            return;
+        };
+        for group in toggles::groups() {
+            for on in [true, false] {
+                let action = group.action_for(on, &loaded.bindings);
+                assert!(action.is_some(), "{} {on}", group.id);
+            }
+        }
+    }
+}

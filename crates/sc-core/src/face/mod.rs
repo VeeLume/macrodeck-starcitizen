@@ -16,6 +16,7 @@
 //! | `abbreviations.toml` | additions to the abbreviation table |
 
 pub mod abbreviations;
+pub mod decor;
 pub mod icons;
 pub mod label_mode;
 pub mod style;
@@ -24,6 +25,7 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use anyhow::{Context, Result};
+use image::{Rgba, RgbaImage};
 use serde::de::DeserializeOwned;
 pub use streamdeck_render::Color;
 use streamdeck_render::{
@@ -33,6 +35,9 @@ use streamdeck_render::{
 use tracing::{debug, info, warn};
 
 use self::abbreviations::AbbreviationTable;
+use self::decor::{
+    BOX_MIN_HALF, BOX_PAD, Decor, PACK, PACK_ADVANCE, PACK_CAP, PACK_PITCH, Painter, overlay,
+};
 use self::label_mode::{LabelContext, LabelMode};
 use self::style::KeyStyle;
 
@@ -238,6 +243,77 @@ impl FaceKit {
         Ok(canvas.finish().to_png_bytes()?)
     }
 
+    /// Render `text` in the look the SCK3 pack draws: `decor` adds the frame,
+    /// an ornament and the on or highlight look, and a word in square
+    /// brackets gets a box (`SET\n[SLV]\nMODE`). A literal `\n` breaks the
+    /// line. The frame sits where the pack's icons have it, so the face is
+    /// padded like an icon, not like a label.
+    pub fn render_decorated(
+        &self,
+        text: &str,
+        style: &KeyStyle,
+        mode: &LabelMode,
+        font: &str,
+        decor: &Decor,
+    ) -> Result<Vec<u8>> {
+        let font = self.font(if font.is_empty() { &style.font } else { font });
+        let lctx = self.label_context(style, &font);
+        let text = label_mode::apply(mode, &text.replace("\\n", "\n"), &lctx);
+        let raw: Vec<String> = if text.contains('\n') {
+            text.split('\n').map(str::to_string).collect()
+        } else {
+            fit_wrapped(&font, &text, style)
+                .1
+                .into_iter()
+                .map(|l| l.text)
+                .collect()
+        };
+        let lines: Vec<BoxedLine> = raw.iter().map(|l| BoxedLine::parse(l)).collect();
+        let grid = PackGrid::fit(&font, &lines, style);
+        let baselines = grid.baselines(&lines);
+
+        let mut img = RgbaImage::from_pixel(FACE_SIZE, FACE_SIZE, rgba(style.bg));
+        let mut canvas = Canvas::new(FACE_SIZE, FACE_SIZE);
+        {
+            let mut painter = Painter::new(&mut img, style.text_color);
+            painter.look(decor);
+            painter.lines(decor);
+            let size = grid.size;
+            for (line, &baseline) in lines.iter().zip(&baselines) {
+                let width = measure_line(&font, size, &line.text);
+                let start = (FACE_SIZE as f32 - width) / 2.0;
+                for &(a, b) in &line.boxes {
+                    let x0 = start + measure_line(&font, size, &line.text[..a]);
+                    let x1 = start + measure_line(&font, size, &line.text[..b]);
+                    let centre = (x0 + x1) / 2.0;
+                    let half = ((x1 - x0) / 2.0 + grid.pad).max(grid.min_half);
+                    painter.word_box(
+                        centre - half,
+                        baseline - grid.cap - grid.pad,
+                        centre + half,
+                        baseline + grid.pad,
+                    );
+                }
+                if !line.text.trim().is_empty() {
+                    canvas.draw_text(
+                        &[TextLine {
+                            text: line.text.clone(),
+                            width_px: width,
+                        }],
+                        &TextOptions::new(font.clone(), size)
+                            .color(style.text_color)
+                            .v_align(VAlign::Baseline(baseline)),
+                    )?;
+                }
+            }
+        }
+        let text_layer = image::load_from_memory(&canvas.finish().to_png_bytes()?)
+            .context("decode text")?
+            .to_rgba8();
+        overlay(&mut img, &text_layer);
+        encode_png(&img)
+    }
+
     fn label_context<'a>(&'a self, style: &KeyStyle, font: &'a FontHandle) -> LabelContext<'a> {
         LabelContext {
             abbrevs: &self.abbreviations,
@@ -262,6 +338,43 @@ pub fn icon_face(path: &Path) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
+/// A picture from the pack (any image type) on what `decor` draws: the on
+/// fill or glow under it, the frame and ornament with it, in `color`. The
+/// picture is scaled to the face; it should carry no frame of its own.
+pub fn decorate_image(picture: &[u8], color: Color, decor: &Decor) -> Result<Vec<u8>> {
+    let picture = image::load_from_memory(picture)
+        .context("decode picture")?
+        .resize_exact(FACE_SIZE, FACE_SIZE, image::imageops::FilterType::Lanczos3)
+        .to_rgba8();
+    let mut img = decor_image(FACE_SIZE, color, decor);
+    overlay(&mut img, &picture);
+    encode_png(&img)
+}
+
+/// Only what `decor` adds, on a transparent `size`×`size` PNG: what the pack builder takes
+/// out of a picture, so the plugin's own frame, glow and ornaments are not drawn twice.
+pub fn decor_layer(size: u32, color: Color, decor: &Decor) -> Result<Vec<u8>> {
+    encode_png(&decor_image(size, color, decor))
+}
+
+fn decor_image(size: u32, color: Color, decor: &Decor) -> RgbaImage {
+    let mut img = RgbaImage::new(size, size);
+    let mut painter = Painter::new(&mut img, color);
+    painter.look(decor);
+    painter.lines(decor);
+    img
+}
+
+fn rgba(c: Color) -> Rgba<u8> {
+    Rgba([c.r, c.g, c.b, c.a])
+}
+
+fn encode_png(img: &RgbaImage) -> Result<Vec<u8>> {
+    let mut out = std::io::Cursor::new(Vec::new());
+    img.write_to(&mut out, image::ImageFormat::Png)?;
+    Ok(out.into_inner())
+}
+
 /// What the rounded corner of a tile with Macro Deck's default radius (22 of
 /// a 120-unit tile) cuts off along the diagonal: `r * (1 - 1/√2) / 120`.
 ///
@@ -276,6 +389,21 @@ pub const TILE_SAFE_AREA: f32 = 22.0 * (1.0 - std::f32::consts::FRAC_1_SQRT_2) /
 pub fn text_margin(style: &KeyStyle) -> f32 {
     let inset = if style.id == "sck3" { 4.0 / 288.0 } else { 0.0 };
     TILE_SAFE_AREA + (1.0 - 2.0 * TILE_SAFE_AREA) * inset
+}
+
+/// `face` (any image type) as a PNG drawn at `opacity` (0 to 1): the look of
+/// something switched off.
+pub fn dim_face(face: &[u8], opacity: f32) -> Result<Vec<u8>> {
+    let mut img = image::load_from_memory(face)
+        .context("decode face")?
+        .to_rgba8();
+    let opacity = opacity.clamp(0.0, 1.0);
+    for pixel in img.pixels_mut() {
+        pixel.0[3] = (f32::from(pixel.0[3]) * opacity).round() as u8;
+    }
+    let mut out = std::io::Cursor::new(Vec::new());
+    img.write_to(&mut out, image::ImageFormat::Png)?;
+    Ok(out.into_inner())
 }
 
 /// `face` (PNG, JPEG, WebP or GIF) shrunk by `margin` of its edge on every
@@ -344,6 +472,100 @@ fn fit_all_lines(font: &FontHandle, lines: &[&str], style: &KeyStyle) -> f32 {
             return size;
         }
         size = (size - style.font_size_step).max(style.font_size_min);
+    }
+}
+
+/// The pack's text grid at the size a face's text fits in, in face pixels.
+struct PackGrid {
+    size: f32,
+    cap: f32,
+    pitch: f32,
+    pad: f32,
+    min_half: f32,
+}
+
+impl PackGrid {
+    /// The pack's text size, shrunk until every line fits (a boxed line with
+    /// its box) in the style's width.
+    fn fit(font: &FontHandle, lines: &[BoxedLine], style: &KeyStyle) -> Self {
+        let k = FACE_SIZE as f32 / PACK;
+        // Advance of one character per unit of size: the font is monospaced.
+        let advance = measure_line(font, 100.0, "0") / 100.0;
+        let pack_size = PACK_ADVANCE * k / advance;
+        let width = style.max_width - WIDTH_MARGIN;
+        let mut size = pack_size;
+        loop {
+            let grid = Self::at(size, pack_size, k);
+            let fits = lines.iter().all(|l| {
+                let text = measure_line(font, size, &l.text);
+                let boxed = if l.boxes.is_empty() {
+                    text
+                } else {
+                    (text + 2.0 * grid.pad).max(2.0 * grid.min_half)
+                };
+                boxed <= width
+            });
+            if fits || size <= style.font_size_min {
+                return grid;
+            }
+            size = (size - style.font_size_step).max(style.font_size_min);
+        }
+    }
+
+    fn at(size: f32, pack_size: f32, k: f32) -> Self {
+        let s = k * size / pack_size;
+        Self {
+            size,
+            cap: PACK_CAP * s,
+            pitch: PACK_PITCH * s,
+            pad: BOX_PAD * s,
+            min_half: BOX_MIN_HALF * s,
+        }
+    }
+
+    /// Each line's baseline: the pack's pitch, a box's padding added to the
+    /// gap on each side of a boxed line, and the block centred with the boxes
+    /// in it (a box on the first line moves the text down, as in the pack).
+    fn baselines(&self, lines: &[BoxedLine]) -> Vec<f32> {
+        let mut out = vec![0.0_f32];
+        for pair in lines.windows(2) {
+            let boxed = !pair[0].boxes.is_empty() || !pair[1].boxes.is_empty();
+            let gap = self.pitch + if boxed { self.pad } else { 0.0 };
+            out.push(out.last().copied().unwrap_or(0.0) + gap);
+        }
+        let boxed = |l: Option<&BoxedLine>| l.is_some_and(|l| !l.boxes.is_empty());
+        let above = self.cap + if boxed(lines.first()) { self.pad } else { 0.0 };
+        let below = if boxed(lines.last()) { self.pad } else { 0.0 };
+        let block = above + out.last().copied().unwrap_or(0.0) + below;
+        let first = (FACE_SIZE as f32 - block) / 2.0 + above;
+        out.iter().map(|b| b + first).collect()
+    }
+}
+
+/// A line with the square brackets taken out: `boxes` are the byte ranges of
+/// `text` that were in brackets. An unclosed `[` stays text.
+struct BoxedLine {
+    text: String,
+    boxes: Vec<(usize, usize)>,
+}
+
+impl BoxedLine {
+    fn parse(line: &str) -> Self {
+        let mut text = String::with_capacity(line.len());
+        let mut boxes = Vec::new();
+        let mut rest = line;
+        while let Some(open) = rest.find('[') {
+            let Some(close) = rest[open..].find(']') else {
+                break;
+            };
+            text.push_str(&rest[..open]);
+            let start = text.len();
+            text.push_str(&rest[open + 1..open + close]);
+            boxes.push((start, text.len()));
+            rest = &rest[open + close + 1..];
+        }
+        text.push_str(rest);
+        Self { text, boxes }
     }
 }
 
@@ -464,6 +686,35 @@ mod tests {
         let img = image::load_from_memory(&padded).unwrap().to_rgba8();
         assert!(img.pixels().all(|p| p.0[3] == 255), "nothing shows through");
         assert_eq!(img.get_pixel(0, 0).0, [0, 0, 0, 255]);
+    }
+
+    #[test]
+    fn brackets_mark_boxed_words() {
+        let line = BoxedLine::parse("SET [SLV] [MODE");
+        assert_eq!(line.text, "SET SLV [MODE");
+        assert_eq!(line.boxes, vec![(4, 7)]);
+        assert_eq!(&line.text[4..7], "SLV");
+    }
+
+    #[test]
+    fn a_decorated_face_draws_frame_box_and_fill() {
+        let kit = FaceKit::builtin();
+        let decor = Decor {
+            look: decor::Look::On,
+            ..Decor::default()
+        };
+        let png = kit
+            .render_decorated("[CPLD]", kit.style("sck3"), kit.mode("none"), "", &decor)
+            .unwrap();
+        let img = image::load_from_memory(&png).unwrap().to_rgba8();
+        assert_eq!(img.dimensions(), (FACE_SIZE, FACE_SIZE));
+        // The frame at the pack's place, the on fill inside, nothing outside.
+        assert_eq!(img.get_pixel(3, 72).0, [255, 255, 255, 255]);
+        assert_eq!(img.get_pixel(12, 72).0, [127, 127, 127, 255]);
+        assert_eq!(img.get_pixel(0, 0).0[3], 0);
+        // The pack's box for CPLD spans 49 to 238 of 288: its left edge.
+        let row: Vec<u8> = (20..30).map(|x| img.get_pixel(x, 72).0[0]).collect();
+        assert!(row.contains(&255), "box edge near x 25: {row:?}");
     }
 
     #[test]

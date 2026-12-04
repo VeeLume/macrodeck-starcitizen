@@ -12,6 +12,7 @@ pub mod load;
 pub mod model;
 pub mod overlay;
 pub mod parser;
+pub mod toggles;
 
 pub use load::{LoadedBindings, load, load_defaults};
 pub use sc_discovery::{self, Channel, Installation};

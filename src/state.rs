@@ -2,7 +2,8 @@
 //! bindings of the selected one, and what the game watch saw. Actions and
 //! variables answer from here; the loader and the game watch write.
 
-use std::sync::Arc;
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex, PoisonError};
 
 use arc_swap::ArcSwap;
 use sc_core::sc_discovery::{PatchState, Unsettled};
@@ -68,6 +69,22 @@ impl Installs {
         let channel = data.current().map(|i| i.channel);
         self.0.store(Arc::new(data));
         channel
+    }
+}
+
+/// What toggles last set, by group id: where no telemetry tells.
+#[derive(Default)]
+pub struct Remembered(Mutex<HashMap<String, bool>>);
+
+impl Remembered {
+    pub fn get(&self, group: &str) -> Option<bool> {
+        let states = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        states.get(group).copied()
+    }
+
+    pub fn set(&self, group: &str, on: bool) {
+        let mut states = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        states.insert(group.to_string(), on);
     }
 }
 

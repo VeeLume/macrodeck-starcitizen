@@ -52,6 +52,34 @@ pub fn list_icon_files(dir: &std::path::Path) -> Vec<String> {
     names
 }
 
+/// The file that is `icon` with the system on: its name with `on` after one
+/// of its words, as the SCK3 pack does (`esp-icon` and `esp-on-icon`, `engine`
+/// and `engineon`).
+pub fn on_variant<'a>(icon: &str, icon_files: &'a [String]) -> Option<&'a str> {
+    let words = |name: &str| -> Vec<String> {
+        let stem = name.rsplit_once('.').map_or(name, |(stem, _)| stem);
+        stem.split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .map(str::to_lowercase)
+            .collect()
+    };
+    let base = words(icon);
+    let is_on_of_base = |name: &String| {
+        let words = words(name);
+        (0..base.len()).any(|i| {
+            let mut separate = base.clone();
+            separate.insert(i + 1, "on".into());
+            let mut glued = base.clone();
+            glued[i].push_str("on");
+            words == separate || words == glued
+        })
+    };
+    icon_files
+        .iter()
+        .find(|name| is_on_of_base(name))
+        .map(String::as_str)
+}
+
 /// The path of the best-matching icon in `dir` for an action.
 pub fn auto_icon(
     dir: &std::path::Path,
@@ -160,6 +188,37 @@ mod tests {
         assert!(!results.is_empty());
         // power-toggle should score highest (matches both id and label tokens)
         assert_eq!(results[0].0, "power-toggle.svg");
+    }
+
+    #[test]
+    fn on_variants_follow_the_pack() {
+        let files: Vec<String> = [
+            "flight-movement_esp-icon.png",
+            "flight-movement_esp-on-icon.png",
+            "flight-power_engine-icon.png",
+            "flight-power_engine.png",
+            "flight-power_engineon.png",
+            "vehicles-cockpit_light-on-text.png",
+        ]
+        .map(String::from)
+        .into();
+        let on = |icon| on_variant(icon, &files);
+        assert_eq!(
+            on("flight-movement_esp-icon.png"),
+            Some("flight-movement_esp-on-icon.png")
+        );
+        assert_eq!(
+            on("flight-power_engine.png"),
+            Some("flight-power_engineon.png")
+        );
+        assert_eq!(
+            on("vehicles-cockpit_light-text.png"),
+            Some("vehicles-cockpit_light-on-text.png")
+        );
+        // No such file, and one that is on already.
+        assert_eq!(on("flight-power_engine-icon.png"), None);
+        assert_eq!(on("flight-movement_esp-on-icon.png"), None);
+        assert_eq!(on(""), None);
     }
 
     #[test]

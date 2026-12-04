@@ -464,8 +464,8 @@ checksum = "4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06"
 
 [[package]]
 name = "deck-core"
-version = "0.8.0"
-source = "git+https://github.com/veelume/deck-kit?tag=v0.8.0#5c397abce4781a78512cd0dd4db9b5028b22a401"
+version = "0.10.0"
+source = "git+https://github.com/veelume/deck-kit?tag=v0.10.0#5cc5a0ec8e2afdad6e872aab7e2365e482dc63ff"
 dependencies = [
  "chrono",
  "crossbeam-channel",
@@ -480,8 +480,8 @@ dependencies = [
 
 [[package]]
 name = "deck-input"
-version = "0.8.0"
-source = "git+https://github.com/veelume/deck-kit?tag=v0.8.0#5c397abce4781a78512cd0dd4db9b5028b22a401"
+version = "0.10.0"
+source = "git+https://github.com/veelume/deck-kit?tag=v0.10.0#5cc5a0ec8e2afdad6e872aab7e2365e482dc63ff"
 dependencies = [
  "bitflags",
  "crossbeam-channel",
@@ -493,8 +493,8 @@ dependencies = [
 
 [[package]]
 name = "deck-macros"
-version = "0.8.0"
-source = "git+https://github.com/veelume/deck-kit?tag=v0.8.0#5c397abce4781a78512cd0dd4db9b5028b22a401"
+version = "0.10.0"
+source = "git+https://github.com/veelume/deck-kit?tag=v0.10.0#5cc5a0ec8e2afdad6e872aab7e2365e482dc63ff"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -1150,8 +1150,8 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "macrodeck-lib"
-version = "0.8.0"
-source = "git+https://github.com/veelume/deck-kit?tag=v0.8.0#5c397abce4781a78512cd0dd4db9b5028b22a401"
+version = "0.10.0"
+source = "git+https://github.com/veelume/deck-kit?tag=v0.10.0#5cc5a0ec8e2afdad6e872aab7e2365e482dc63ff"
 dependencies = [
  "anyhow",
  "base64",
@@ -1176,8 +1176,8 @@ dependencies = [
 
 [[package]]
 name = "macrodeck-macros"
-version = "0.8.0"
-source = "git+https://github.com/veelume/deck-kit?tag=v0.8.0#5c397abce4781a78512cd0dd4db9b5028b22a401"
+version = "0.10.0"
+source = "git+https://github.com/veelume/deck-kit?tag=v0.10.0#5cc5a0ec8e2afdad6e872aab7e2365e482dc63ff"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",

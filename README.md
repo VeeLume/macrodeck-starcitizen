@@ -11,12 +11,24 @@ A [Macro Deck 3](https://macro-deck.app) plugin built on
   picked by category and action in the order of the game's keybinding settings. *Send*
   chooses a tap, or key down / key up for actions that act while held (put Key down on the
   button's press and Key up on its release).
-- **Faces:** Execute binding can be a button's icon: an image from your icon folder (best
+- **Toggle** switches one of 65 prepared systems (gear, lights, doors, power, modes, ...): a
+  press sends the action for the other state, or the toggle action where that has no key. The
+  state is the game's where telemetry shows it, else what the plugin last set; put *Correct the
+  shown state* on a long press to fix that without sending anything. The button gets the state, is
+  drawn dimmed while off (or, with *Toggle look* in the setup, gets *Background when on* while
+  on), and the picked icon's *on*
+  version if the folder has one (`esp-icon` and `esp-on-icon`), or the one picked as *Icon when
+  on*. Telemetry shows landing gear, VTOL, headlights, ESP, gimbals, and the power of all,
+  thrusters, shields and weapons; the System list marks these with *· game state*.
+- **Faces:** Execute binding and Toggle can be a button's icon: an image from your icon folder (best
   matches listed first), or a title or the action's name, rendered. Both kinds share one
   background, so they can be mixed. The plugin's setup in Macro Deck asks for the icon folder,
   style, label mode and background; a button can override style, label mode and font.
   Generate binds and Switch installation show the channel, version and number of binds. Your
   own fonts, styles, label modes and abbreviations go into `%APPDATA%\icu.veelume.starcitizen`.
+- **Show icon or text** gives a button the same look without pressing anything: pick an icon
+  or write a text, and use the action as the button's icon. The text is fixed; Macro Deck does
+  not fill in variables there.
 - **Generate binds** writes a profile that gives every action without a keyboard binding a free
   key, for you to import in the game's keybinding settings. Your own rebinds are in it
   unchanged. `generator.toml` in `%APPDATA%\icu.veelume.starcitizen` changes which keys it
@@ -47,7 +59,7 @@ Bindings you change in the game are loaded within a few seconds of the game savi
   | `sc_telemetry` | `off`, `idle` (no data, e.g. loading) or `live` |
   | `sc_locomotion`, `sc_role`, `sc_ship`, `sc_ship_class`, `sc_vehicle_kind` | Where you are |
   | `sc_speed`, `sc_vertical_speed`, `sc_altitude`, `sc_radar_altitude`, `sc_heading`, `sc_g_force`, `sc_g_limit`, `sc_hydrogen`, `sc_boost`, `sc_boosting`, `sc_landed`, `sc_gear`, `sc_vtol`, `sc_g_safe`, `sc_esp` | Flight |
-  | `sc_lights`, `sc_power_plants`, `sc_power_engines`, `sc_power_weapons`, `sc_power_shields`, `sc_power_coolers`, `sc_power_sensors`, `sc_power_life_support`, `sc_gimbals_locked`, `sc_decoys`, `sc_noise` | Systems |
+  | `sc_lights`, `sc_power_plants`, `sc_power_engines`, `sc_power_weapons`, `sc_power_shields`, `sc_power_coolers`, `sc_power_sensors`, `sc_power_life_support`, `sc_weapons_powered`, `sc_weapons_total`, `sc_gimbals_locked`, `sc_decoys`, `sc_noise` | Systems |
   | `sc_health`, `sc_oxygen`, `sc_hunger`, `sc_thirst`, `sc_heart_rate`, `sc_body_temperature`, `sc_auec` | You |
   | `sc_atmosphere_density`, `sc_pressure`, `sc_breathable`, `sc_gravity`, `sc_radiation`, `sc_external_temperature` | Environment |
 
@@ -66,7 +78,8 @@ elevated: run Macro Deck as administrator too.
 |------|---------|
 | `crates/sc-core/` | Star Citizen keybindings without any deck platform: parse `defaultProfile.xml`, apply `actionmaps.xml`, labels, and turning a binding into input. Uses [sc-holotable](https://github.com/VeeLume/sc-holotable) for installations, `Data.p4k` and `global.ini`. |
 | `src/` | The Macro Deck plugin: actions, variables, the loader and the state they answer from |
-| `bundle/` | Package source: manifest, icon, build recipe |
+| `bundle/` | Package source: manifest, icon, build recipe, the bundled SCK3 icon pack (`icon-packs/`) |
+| `tools/sck3-icons/` | How the SCK3 icons were classified and named, and the script that builds the icon pack |
 
 ## Building another action
 
@@ -124,6 +137,21 @@ Release (version bump, tag and push; GitHub Actions publishes the package):
 cargo release patch --execute
 ```
 
+Print the game's raw telemetry fields as they change while it runs (stop with Ctrl-C);
+`SC_PROBE` narrows it to paths containing one of its words:
+
+```powershell
+$env:SC_PROBE = 'power,weapons'; cargo test probe_live -- --ignored --nocapture
+```
+
+Rebuild the bundled icon pack from the SCK3 download (Python with Pillow, e.g. through `uv`).
+`SCK3_ICONS` is the pack's white icon folder; `merge2.py` turns the reviewed sheets in
+`out2/` into `styled.json` and the action table `table2.json`:
+
+```powershell
+$env:SCK3_ICONS = '<SCK3 folder>\Icons\SCK3_4-0-1_Icons_byKVT_V2_ffffff_white'; cd tools\sck3-icons; uv run --with pillow python merge2.py; uv run --with pillow python build_pack.py ..\..\bundle\icon-packs\sck3.macroDeckIconPack
+```
+
 Replay a telemetry capture of sc-grpc's `probe-game-telemetry` through the variables:
 
 ```powershell
@@ -135,3 +163,13 @@ $env:SC_CAPTURE = 'frames.bin'; cargo test replay_a_capture -- --ignored --nocap
 Rendered faces use **UAV OSD Sans Mono** by [Nicholas Kruse](https://nicholaskruse.com)
 ([font page](https://nicholaskruse.com/work/uavosd)), free for personal and commercial use
 per the author.
+
+The bundled icon pack is made from the **StarCitizen Kommand Kontrol Kit (SCK3)** by
+Kommander Kornelius Von Tastik, KVT KORP, under the MIT license, Copyright (c) 2024 KVT KORP /
+Hyper Ultra ([license](bundle/icon-packs/LICENSE-SCK3.txt), [Discord](https://discord.com/invite/krWnxzWGfp)).
+The icons are renamed and sorted by game action. The plugin draws their frames, glow and corner
+lines itself, so the pack holds the pictures without them.
+
+Star Citizen®, Roberts Space Industries® and Cloud Imperium® are registered trademarks of Cloud
+Imperium Rights LLC. This plugin is unofficial fan-made content, not affiliated with the Cloud
+Imperium group of companies.

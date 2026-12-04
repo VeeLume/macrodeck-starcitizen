@@ -13,14 +13,19 @@ use std::sync::Arc;
 use arc_swap::ArcSwap;
 use macrodeck_lib::prelude::*;
 use sc_core::LoadedBindings;
-use sc_core::face::{Color, FaceKit, TILE_SAFE_AREA, icon_face, icons, pad_for_tile, text_margin};
+use sc_core::face::{
+    Color, FaceKit, TILE_SAFE_AREA, dim_face, icon_face, icons, pad_for_tile, text_margin,
+};
 use sc_core::labels::action_label;
 use sc_core::model::GameAction;
+use serde_json::{Map, Value};
 use tracing::{info, warn};
 
 use crate::actions::execute_binding::ExecuteBinding;
 use crate::actions::generate_binds::GenerateBinds;
+use crate::actions::show_face::ShowFace;
 use crate::actions::switch_installation::SwitchInstallation;
+use crate::actions::toggle::Toggle;
 use crate::state::{Bindings, BindingsStatus, Installs};
 
 /// The folder the Stream Deck plugin used for fonts, styles, label modes and
@@ -37,6 +42,10 @@ pub struct FaceSettings {
     pub label_mode: String,
     /// `#rrggbb`; empty lets the button's own background show.
     pub background: String,
+    /// The background of a lit face, `#rrggbb`; empty lights nothing.
+    pub background_on: String,
+    /// How a Toggle shows its state: [`TOGGLE_DIM`] or [`TOGGLE_LIT`].
+    pub toggle_look: String,
 }
 
 impl Default for FaceSettings {
@@ -46,6 +55,8 @@ impl Default for FaceSettings {
             style: DEFAULT_STYLE.into(),
             label_mode: DEFAULT_LABEL_MODE.into(),
             background: DEFAULT_BACKGROUND.into(),
+            background_on: DEFAULT_BACKGROUND_ON.into(),
+            toggle_look: TOGGLE_DIM.into(),
         }
     }
 }
@@ -54,17 +65,38 @@ pub const DEFAULT_STYLE: &str = "sck3";
 pub const DEFAULT_LABEL_MODE: &str = "smart";
 /// What a Stream Deck key shows behind a transparent image.
 pub const DEFAULT_BACKGROUND: &str = "#000000";
+/// Behind the face of a system that is on.
+pub const DEFAULT_BACKGROUND_ON: &str = "#14532d";
 
 pub const ICON_FOLDER: &str = "icon_folder";
 pub const STYLE: &str = "style";
 pub const LABEL_MODE: &str = "label_mode";
 pub const BACKGROUND: &str = "background";
+pub const BACKGROUND_ON: &str = "background_on";
+pub const TOGGLE_LOOK: &str = "toggle_look";
+/// Off is drawn dimmed, on as usual.
+pub const TOGGLE_DIM: &str = "dim";
+/// On gets [`FaceSettings::background_on`], off is drawn as usual.
+pub const TOGGLE_LIT: &str = "lit";
+/// How much of a dimmed face shows.
+const DIM_OPACITY: f32 = 0.35;
 
 pub struct FacesData {
     pub kit: Arc<FaceKit>,
     pub settings: FaceSettings,
     /// The image files in `settings.icon_folder`, listed when it was set.
     pub icon_files: Arc<Vec<String>>,
+}
+
+impl FacesData {
+    /// The icon to show instead of `icon` while a system is on: `picked`, else
+    /// the version of `icon` for it, else `icon`.
+    pub fn icon_when_on<'a>(&'a self, icon: &'a str, picked: &'a str) -> &'a str {
+        if self.icon_files.iter().any(|f| f == picked) {
+            return picked;
+        }
+        icons::on_variant(icon, &self.icon_files).unwrap_or(icon)
+    }
 }
 
 pub struct Faces(ArcSwap<FacesData>);
@@ -157,6 +189,8 @@ fn read_settings(cx: &Context) -> anyhow::Result<FaceSettings> {
         style: get(STYLE, DEFAULT_STYLE)?,
         label_mode: get(LABEL_MODE, DEFAULT_LABEL_MODE)?,
         background: get(BACKGROUND, DEFAULT_BACKGROUND)?,
+        background_on: get(BACKGROUND_ON, DEFAULT_BACKGROUND_ON)?,
+        toggle_look: get(TOGGLE_LOOK, TOGGLE_DIM)?,
     })
 }
 
@@ -167,10 +201,24 @@ pub fn invalidate(cx: &Context) {
     for action in [
         ExecuteBinding::ID,
         GenerateBinds::ID,
+        ShowFace::ID,
+        Toggle::ID,
         SwitchInstallation::ID,
     ] {
         let _ = cx.md().invalidate_icon(action);
     }
+}
+
+/// The states of `actions` changed: ask the host for them and their icons. On
+/// a thread of its own, so an action may call it.
+pub fn refresh_states(cx: &Context, actions: &[&'static str]) {
+    let actions = actions.to_vec();
+    spawn(cx, "sc-refresh-states", move |cx| {
+        for action in actions {
+            let _ = cx.md().invalidate_icon(action);
+            cx.md().state_changed(action);
+        }
+    });
 }
 
 fn spawn(cx: &Context, name: &str, f: impl FnOnce(&Context) + Send + 'static) {
@@ -195,6 +243,20 @@ pub struct FaceOverrides<'a> {
     pub style: &'a str,
     pub label_mode: &'a str,
     pub font: &'a str,
+}
+
+impl<'a> FaceOverrides<'a> {
+    /// The choices in an action's parameters.
+    pub fn from_parameters(parameters: &'a Map<String, Value>) -> Self {
+        let text = |name: &str| parameters.get(name).and_then(Value::as_str).unwrap_or("");
+        Self {
+            icon: text("icon"),
+            title: text("title"),
+            style: text("style"),
+            label_mode: text("labelMode"),
+            font: text("font"),
+        }
+    }
 }
 
 /// The first text that is not blank.
@@ -224,6 +286,8 @@ pub struct FaceSource {
     picture: FacePicture,
     /// `#rrggbb`, or empty.
     background: String,
+    /// Drawn faint, as switched off.
+    dimmed: bool,
 }
 
 impl FaceSource {
@@ -237,16 +301,26 @@ impl FaceSource {
         action: &GameAction,
         overrides: &FaceOverrides,
     ) -> Self {
+        Self::chosen(faces, overrides).unwrap_or_else(|| {
+            let name = action_label(action, &bindings.locale);
+            Self::text(faces, &name, overrides)
+        })
+    }
+
+    /// What the user chose: the icon, else the title, rendered. `None` without
+    /// either.
+    pub fn chosen(faces: &FacesData, overrides: &FaceOverrides) -> Option<Self> {
         if let Some(folder) = &faces.settings.icon_folder
             && faces.icon_files.iter().any(|f| f == overrides.icon)
         {
-            return Self {
+            return Some(Self {
                 picture: FacePicture::Icon(folder.join(overrides.icon)),
                 background: faces.settings.background.clone(),
-            };
+                dimmed: false,
+            });
         }
-        let name = action_label(action, &bindings.locale);
-        Self::text(faces, first(overrides.title, &name), overrides)
+        let title = overrides.title.trim();
+        (!title.is_empty()).then(|| Self::text(faces, title, overrides))
     }
 
     /// `text`, rendered. A line break in it stays one.
@@ -269,7 +343,23 @@ impl FaceSource {
                 font: overrides.font.trim().to_string(),
             },
             background,
+            dimmed: false,
         }
+    }
+
+    /// The face of something switched off: drawn faint.
+    pub fn dimmed(mut self) -> Self {
+        self.dimmed = true;
+        self
+    }
+
+    /// The face of a system that is on: on the background set up for that.
+    pub fn lit(mut self, faces: &FacesData) -> Self {
+        let on = &faces.settings.background_on;
+        if !on.is_empty() {
+            self.background = on.clone();
+        }
+        self
     }
 
     /// Changes whenever the picture would.
@@ -311,7 +401,11 @@ impl FaceSource {
             FacePicture::Icon(_) => TILE_SAFE_AREA,
             FacePicture::Label { style, .. } => text_margin(kit.style(style)),
         };
-        pad_for_tile(&self.render(kit)?, margin, background)
+        let mut face = self.render(kit)?;
+        if self.dimmed {
+            face = dim_face(&face, DIM_OPACITY)?;
+        }
+        pad_for_tile(&face, margin, background)
     }
 
     /// The answer to `actions/icon`.
@@ -394,8 +488,7 @@ pub fn look_options(cx: &Context, parameter: &str) -> OptionsResult {
 /// icon folder is set up.
 pub fn icon_options(
     cx: &Context,
-    bindings: &LoadedBindings,
-    action: Option<&GameAction>,
+    action: Option<(&LoadedBindings, &GameAction)>,
     filter: Option<&str>,
 ) -> OptionsResult {
     let Some(faces) = cx.try_ext::<Faces>().map(|f| f.snapshot()) else {
@@ -407,7 +500,7 @@ pub fn icon_options(
         );
     }
     let matched: Vec<String> = action
-        .map(|a| {
+        .map(|(bindings, a)| {
             let label = action_label(a, &bindings.locale);
             icons::match_icons(&a.name, &label, &faces.icon_files)
                 .into_iter()
@@ -493,6 +586,25 @@ mod tests {
     }
 
     #[test]
+    fn without_an_action_only_a_choice_makes_a_face() {
+        let chosen = |icon, title| {
+            let overrides = FaceOverrides {
+                icon,
+                title,
+                ..Default::default()
+            };
+            FaceSource::chosen(&faces(), &overrides).map(|f| f.picture)
+        };
+        assert_eq!(chosen("", " "), None);
+        assert_eq!(chosen("gone.png", ""), None);
+        assert!(matches!(
+            chosen("doors.png", "X"),
+            Some(FacePicture::Icon(_))
+        ));
+        assert!(matches!(chosen("", "X"), Some(FacePicture::Label { .. })));
+    }
+
+    #[test]
     fn icons_and_texts_share_one_background() {
         let icon = face(FaceOverrides {
             icon: "doors.png",
@@ -507,6 +619,39 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(own.background, "#141423");
+    }
+
+    #[test]
+    fn the_icon_when_on_is_the_picked_then_the_matching_one() {
+        let mut data = faces();
+        data.icon_files = Arc::new(
+            ["esp-icon.png", "esp-on-icon.png", "doors.png"]
+                .map(String::from)
+                .into(),
+        );
+        let on = |icon, picked| data.icon_when_on(icon, picked).to_string();
+        assert_eq!(on("esp-icon.png", ""), "esp-on-icon.png");
+        assert_eq!(on("esp-icon.png", "doors.png"), "doors.png");
+        assert_eq!(on("esp-icon.png", "gone.png"), "esp-on-icon.png");
+        assert_eq!(on("doors.png", ""), "doors.png");
+        assert_eq!(on("", ""), "");
+    }
+
+    #[test]
+    fn a_dimmed_face_has_its_own_version() {
+        let plain = face(FaceOverrides::default());
+        assert_ne!(plain.clone().dimmed().tile_version(), plain.tile_version());
+    }
+
+    #[test]
+    fn a_lit_face_has_its_own_background_and_version() {
+        let plain = face(FaceOverrides::default());
+        let lit = plain.clone().lit(&faces());
+        assert_eq!(lit.background, DEFAULT_BACKGROUND_ON);
+        assert_ne!(lit.tile_version(), plain.tile_version());
+        let mut off = faces();
+        off.settings.background_on = String::new();
+        assert_eq!(plain.clone().lit(&off), plain);
     }
 
     #[test]

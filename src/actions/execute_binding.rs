@@ -106,7 +106,7 @@ impl Action for ExecuteBinding {
             }
             "icon" => {
                 let action = binding::find(loaded, req.str_param("binding").unwrap_or_default());
-                icon_options(cx, loaded, action, filter)
+                icon_options(cx, action.map(|a| (&**loaded, a)), filter)
             }
             _ => OptionsResult::default(),
         }
@@ -135,13 +135,6 @@ fn face_source(cx: &Context, parameters: &Map<String, Value>) -> Option<FaceSour
     let loaded = bindings.loaded()?;
     let action = binding::find(loaded, value)?;
     let faces = cx.try_ext::<Faces>()?.snapshot();
-    let text = |name: &str| parameters.get(name).and_then(Value::as_str).unwrap_or("");
-    let overrides = FaceOverrides {
-        icon: text("icon"),
-        title: text("title"),
-        style: text("style"),
-        label_mode: text("labelMode"),
-        font: text("font"),
-    };
+    let overrides = FaceOverrides::from_parameters(parameters);
     Some(FaceSource::for_action(&faces, loaded, action, &overrides))
 }

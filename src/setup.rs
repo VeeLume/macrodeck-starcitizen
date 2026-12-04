@@ -7,8 +7,8 @@ use macrodeck_lib::prelude::*;
 use sc_core::face::icons::list_icon_files;
 
 use crate::faces::{
-    BACKGROUND, DEFAULT_BACKGROUND, DEFAULT_LABEL_MODE, DEFAULT_STYLE, Faces, ICON_FOLDER,
-    LABEL_MODE, STYLE,
+    BACKGROUND, BACKGROUND_ON, DEFAULT_BACKGROUND, DEFAULT_BACKGROUND_ON, DEFAULT_LABEL_MODE,
+    DEFAULT_STYLE, Faces, ICON_FOLDER, LABEL_MODE, STYLE, TOGGLE_DIM, TOGGLE_LIT, TOGGLE_LOOK,
 };
 
 const STEP: &str = "faces";
@@ -84,6 +84,24 @@ fn step(cx: &Context) -> FlowStep {
                 .default_value(DEFAULT_BACKGROUND)
                 .description(
                     "Behind icons and rendered names alike. Empty lets each button's own background show.",
+                ),
+        )
+        .field(
+            Param::choice(
+                TOGGLE_LOOK,
+                "Toggle look",
+                &[
+                    (TOGGLE_DIM, "Off dimmed, on as usual"),
+                    (TOGGLE_LIT, "On with its own background"),
+                ],
+            )
+            .default_value(TOGGLE_DIM),
+        )
+        .field(
+            Param::color(BACKGROUND_ON, "Background when on")
+                .default_value(DEFAULT_BACKGROUND_ON)
+                .description(
+                    "For the look On with its own background: behind a Toggle button while its system is on.",
                 ),
         )
 }

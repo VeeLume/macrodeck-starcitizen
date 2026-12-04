@@ -1,0 +1,3807 @@
+{
+ "default::cam_toggle_cinematic": {
+  "default": "icon",
+  "icons": [
+   "camera.cinema-mode"
+  ],
+  "on": [],
+  "text": null
+ },
+ "default::cycle_chat_lobby": {
+  "default": "icon",
+  "icons": [
+   "social.chat-channel-cycle"
+  ],
+  "on": [],
+  "text": null
+ },
+ "default::focus_on_chat_textinput": {
+  "default": "text",
+  "icons": [
+   "social.chat"
+  ],
+  "on": [],
+  "text": "CHAT\nFOCUS"
+ },
+ "default::notification_accept": {
+  "default": "icon",
+  "icons": [
+   "misc.yes",
+   "social.accept"
+  ],
+  "on": [],
+  "text": "ACCEPT"
+ },
+ "default::notification_decline": {
+  "default": "icon",
+  "icons": [
+   "social.reject"
+  ],
+  "on": [],
+  "text": "REJECT"
+ },
+ "default::pl_exit": {
+  "default": "icon",
+  "icons": [
+   "seat.exit",
+   "seat.exit-seat",
+   "seat.exit-seat.alt"
+  ],
+  "on": [],
+  "text": "EXIT\nSEAT"
+ },
+ "default::respawn": {
+  "default": "icon",
+  "icons": [
+   "onfoot.respawn.alt",
+   "onfoot.respawn"
+  ],
+  "on": [],
+  "text": "RSPWN"
+ },
+ "default::toggle_chat": {
+  "default": "icon",
+  "icons": [
+   "social.chat"
+  ],
+  "on": [],
+  "text": "CHAT"
+ },
+ "default::toggle_contact": {
+  "default": "icon",
+  "icons": [
+   "social.comms",
+   "mobiglas.commlink",
+   "social.comm-link"
+  ],
+  "on": [],
+  "text": "COMM\nLINK"
+ },
+ "default::ui_toggle_pause": {
+  "default": "icon",
+  "icons": [
+   "ui.pause"
+  ],
+  "on": [],
+  "text": null
+ },
+ "incapacitated::incapacitatedRespawn": {
+  "default": "icon",
+  "icons": [
+   "onfoot.regenerate"
+  ],
+  "on": [],
+  "text": "REGEN"
+ },
+ "lights_controller::v_lights": {
+  "default": "icon",
+  "icons": [
+   "cockpit.lights",
+   "cockpit.lights-off"
+  ],
+  "on": [
+   "cockpit.lights-on"
+  ],
+  "text": "LIGHT"
+ },
+ "lights_controller::v_lights_off": {
+  "default": "icon",
+  "icons": [
+   "cockpit.lights-off",
+   "cockpit.lights"
+  ],
+  "on": [],
+  "text": "LIGHT"
+ },
+ "lights_controller::v_lights_on": {
+  "default": "text",
+  "icons": [
+   "cockpit.lights"
+  ],
+  "on": [
+   "cockpit.lights-on"
+  ],
+  "text": "LIGHT"
+ },
+ "player::combathealtarget": {
+  "default": "icon",
+  "icons": [
+   "onfoot.medpen-inject-other"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player::customize": {
+  "default": "icon",
+  "icons": [
+   "onfoot.weapon-customize"
+  ],
+  "on": [],
+  "text": "CUSTM\nWEAPN"
+ },
+ "player::downedRevivalRequest": {
+  "default": "icon",
+  "icons": [
+   "onfoot.rescue-request"
+  ],
+  "on": [],
+  "text": "REQST\nRESCU"
+ },
+ "player::drop": {
+  "default": "icon",
+  "icons": [
+   "onfoot.item-drop"
+  ],
+  "on": [],
+  "text": "DROP\nITEM"
+ },
+ "player::force_respawn": {
+  "default": "icon",
+  "icons": [
+   "onfoot.respawn",
+   "onfoot.respawn.alt"
+  ],
+  "on": [],
+  "text": "RSPWN"
+ },
+ "player::free_thirdperson_camera": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FREE\nVIEW"
+ },
+ "player::holster": {
+  "default": "icon",
+  "icons": [
+   "onfoot.weapon-holster"
+  ],
+  "on": [],
+  "text": "HOLSTR"
+ },
+ "player::inspect": {
+  "default": "icon",
+  "icons": [
+   "onfoot.item-inspect"
+  ],
+  "on": [],
+  "text": "INSPC\nITEM"
+ },
+ "player::melee_AttackSyringeStab": {
+  "default": "icon",
+  "icons": [
+   "onfoot.medpen-inject-other"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player::mobiglas": {
+  "default": "icon",
+  "icons": [
+   "mobiglas.toggle"
+  ],
+  "on": [],
+  "text": "MOBI\nGLASS"
+ },
+ "player::pl_hud_open_scoreboard": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "SCORE"
+ },
+ "player::selectUnarmedCombat": {
+  "default": "icon",
+  "icons": [
+   "onfoot.unarmed"
+  ],
+  "on": [],
+  "text": "UNARM"
+ },
+ "player::select_gadget_pit": {
+  "default": "icon",
+  "icons": [
+   "onfoot.gadget",
+   "onfoot.multitool"
+  ],
+  "on": [],
+  "text": "GADGT"
+ },
+ "player::select_meleeweapon_pit": {
+  "default": "icon",
+  "icons": [
+   "onfoot.melee"
+  ],
+  "on": [],
+  "text": "MELEE"
+ },
+ "player::select_primary_pit": {
+  "default": "icon",
+  "icons": [
+   "onfoot.weapon-primary"
+  ],
+  "on": [],
+  "text": "MAIN\nWEAPN"
+ },
+ "player::select_secondary_pit": {
+  "default": "icon",
+  "icons": [
+   "onfoot.weapon-secondary"
+  ],
+  "on": [],
+  "text": "SECND\nWEAPN"
+ },
+ "player::select_sidearm_pit": {
+  "default": "icon",
+  "icons": [
+   "onfoot.weapon-sidearm"
+  ],
+  "on": [],
+  "text": "SIDE\nARM"
+ },
+ "player::ship_recall": {
+  "default": "icon",
+  "icons": [
+   "onfoot.ship-recall"
+  ],
+  "on": [],
+  "text": "SHIP\nRCALL"
+ },
+ "player::throw_overhand": {
+  "default": "icon",
+  "icons": [
+   "onfoot.grenade-throw"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player::throw_underhand": {
+  "default": "icon",
+  "icons": [
+   "onfoot.grenade-throw"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player::toggleAttachHelmet": {
+  "default": "icon",
+  "icons": [
+   "onfoot.helmet",
+   "onfoot.helmet-off"
+  ],
+  "on": [
+   "onfoot.helmet-on"
+  ],
+  "text": "HELMT\nOFF"
+ },
+ "player::toggleEquipHelmet": {
+  "default": "icon",
+  "icons": [
+   "onfoot.helmet",
+   "onfoot.helmet-off"
+  ],
+  "on": [
+   "onfoot.helmet-on"
+  ],
+  "text": "HELMT\nOFF"
+ },
+ "player::toggle_flashlight": {
+  "default": "icon",
+  "icons": [
+   "onfoot.flashlight"
+  ],
+  "on": [],
+  "text": "FLASH\nLIGHT"
+ },
+ "player::v_starmap": {
+  "default": "icon",
+  "icons": [
+   "mobiglas.starmap"
+  ],
+  "on": [],
+  "text": "MAP"
+ },
+ "player::visor_wipe": {
+  "default": "icon",
+  "icons": [
+   "onfoot.visor-wipe"
+  ],
+  "on": [],
+  "text": "WIPE\nVISOR"
+ },
+ "player::weapon_auxiliary_action": {
+  "default": "icon",
+  "icons": [
+   "onfoot.weapon-underbarrel"
+  ],
+  "on": [],
+  "text": "UNDER\nBAREL\nACTIO"
+ },
+ "player::weapon_change_firemode": {
+  "default": "icon",
+  "icons": [
+   "onfoot.weapon-fire-mode",
+   "weapons.fire-mode"
+  ],
+  "on": [],
+  "text": "WEAPN\nFIRE\nMODE"
+ },
+ "player::weapon_zeroing_decrease": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[ZERO]\nWEAPN\n-"
+ },
+ "player::weapon_zeroing_increase": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[ZERO]\nWEAPN\n+"
+ },
+ "player_choice::pc_item_secondary": {
+  "default": "icon",
+  "icons": [
+   "onfoot.item-store"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player_choice::pc_pit_emotes": {
+  "default": "icon",
+  "icons": [
+   "emote.menu"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player_choice::pc_pit_inventory": {
+  "default": "icon",
+  "icons": [
+   "mobiglas.inventory"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player_choice::pc_pit_item_drop": {
+  "default": "icon",
+  "icons": [
+   "onfoot.item-drop"
+  ],
+  "on": [],
+  "text": "DROP\nITEM"
+ },
+ "player_choice::pc_pit_remote_turrets": {
+  "default": "icon",
+  "icons": [
+   "turret.remote"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player_choice::pc_qs_grenades": {
+  "default": "icon",
+  "icons": [
+   "onfoot.grenade-throw"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player_emotes::emote_agree": {
+  "default": "icon",
+  "icons": [
+   "emote.agree"
+  ],
+  "on": [],
+  "text": "AGREE"
+ },
+ "player_emotes::emote_angry": {
+  "default": "icon",
+  "icons": [
+   "emote.angry"
+  ],
+  "on": [],
+  "text": "ANGRY"
+ },
+ "player_emotes::emote_atease": {
+  "default": "icon",
+  "icons": [
+   "emote.at-ease"
+  ],
+  "on": [],
+  "text": "AT\nEASE"
+ },
+ "player_emotes::emote_attention": {
+  "default": "icon",
+  "icons": [
+   "emote.attention"
+  ],
+  "on": [],
+  "text": "ATTEN-\nTION"
+ },
+ "player_emotes::emote_blah": {
+  "default": "icon",
+  "icons": [
+   "emote.blah"
+  ],
+  "on": [],
+  "text": "BLAH"
+ },
+ "player_emotes::emote_bored": {
+  "default": "icon",
+  "icons": [
+   "emote.bored"
+  ],
+  "on": [],
+  "text": "BORED"
+ },
+ "player_emotes::emote_bow": {
+  "default": "icon",
+  "icons": [
+   "emote.bow"
+  ],
+  "on": [],
+  "text": "BOW"
+ },
+ "player_emotes::emote_burp": {
+  "default": "icon",
+  "icons": [
+   "emote.burp"
+  ],
+  "on": [],
+  "text": "BURP"
+ },
+ "player_emotes::emote_cheer": {
+  "default": "icon",
+  "icons": [
+   "emote.cheer"
+  ],
+  "on": [],
+  "text": "CHEER"
+ },
+ "player_emotes::emote_chicken": {
+  "default": "icon",
+  "icons": [
+   "emote.chicken"
+  ],
+  "on": [],
+  "text": "CHICKEN"
+ },
+ "player_emotes::emote_clap": {
+  "default": "icon",
+  "icons": [
+   "emote.clap"
+  ],
+  "on": [],
+  "text": "CLAP"
+ },
+ "player_emotes::emote_come": {
+  "default": "icon",
+  "icons": [
+   "emote.come"
+  ],
+  "on": [],
+  "text": "COME"
+ },
+ "player_emotes::emote_cry": {
+  "default": "icon",
+  "icons": [
+   "emote.cry"
+  ],
+  "on": [],
+  "text": "CRY"
+ },
+ "player_emotes::emote_cs_no": {
+  "default": "icon",
+  "icons": [
+   "misc.no"
+  ],
+  "on": [],
+  "text": "NO"
+ },
+ "player_emotes::emote_cs_yes": {
+  "default": "icon",
+  "icons": [
+   "misc.yes"
+  ],
+  "on": [],
+  "text": "YES"
+ },
+ "player_emotes::emote_dance": {
+  "default": "icon",
+  "icons": [
+   "emote.dance"
+  ],
+  "on": [],
+  "text": "DANCE"
+ },
+ "player_emotes::emote_disagree": {
+  "default": "icon",
+  "icons": [
+   "emote.disagree",
+   "misc.no"
+  ],
+  "on": [],
+  "text": "DISA-\nGREE"
+ },
+ "player_emotes::emote_failure": {
+  "default": "icon",
+  "icons": [
+   "emote.failure"
+  ],
+  "on": [],
+  "text": "FAILURE"
+ },
+ "player_emotes::emote_flex": {
+  "default": "icon",
+  "icons": [
+   "emote.flex"
+  ],
+  "on": [],
+  "text": "FLEX"
+ },
+ "player_emotes::emote_flirt": {
+  "default": "icon",
+  "icons": [
+   "emote.flirt"
+  ],
+  "on": [],
+  "text": "FLIRT"
+ },
+ "player_emotes::emote_gasp": {
+  "default": "icon",
+  "icons": [
+   "emote.gasp"
+  ],
+  "on": [],
+  "text": "GASP"
+ },
+ "player_emotes::emote_gloat": {
+  "default": "icon",
+  "icons": [
+   "emote.gloat"
+  ],
+  "on": [],
+  "text": "GLOAT"
+ },
+ "player_emotes::emote_greet": {
+  "default": "icon",
+  "icons": [
+   "emote.greet"
+  ],
+  "on": [],
+  "text": "GREET"
+ },
+ "player_emotes::emote_laugh": {
+  "default": "icon",
+  "icons": [
+   "emote.laugh"
+  ],
+  "on": [],
+  "text": "LAUGH"
+ },
+ "player_emotes::emote_launch": {
+  "default": "icon",
+  "icons": [
+   "emote.launch"
+  ],
+  "on": [],
+  "text": "CONFIRM\nLAUNCH"
+ },
+ "player_emotes::emote_point": {
+  "default": "icon",
+  "icons": [
+   "emote.point"
+  ],
+  "on": [],
+  "text": "POINT"
+ },
+ "player_emotes::emote_rude": {
+  "default": "icon",
+  "icons": [
+   "emote.rude"
+  ],
+  "on": [],
+  "text": "RUDE"
+ },
+ "player_emotes::emote_salute": {
+  "default": "icon",
+  "icons": [
+   "emote.salute"
+  ],
+  "on": [],
+  "text": "SALUTE"
+ },
+ "player_emotes::emote_sit": {
+  "default": "icon",
+  "icons": [
+   "emote.sit"
+  ],
+  "on": [],
+  "text": "SIT"
+ },
+ "player_emotes::emote_sleep": {
+  "default": "icon",
+  "icons": [
+   "emote.sleep"
+  ],
+  "on": [],
+  "text": "SLEEP"
+ },
+ "player_emotes::emote_smell": {
+  "default": "icon",
+  "icons": [
+   "emote.smell"
+  ],
+  "on": [],
+  "text": "SMELL"
+ },
+ "player_emotes::emote_taunt": {
+  "default": "icon",
+  "icons": [
+   "emote.taunt"
+  ],
+  "on": [],
+  "text": "TAUNT"
+ },
+ "player_emotes::emote_threaten": {
+  "default": "icon",
+  "icons": [
+   "emote.threaten"
+  ],
+  "on": [],
+  "text": "THREAT-\nEN"
+ },
+ "player_emotes::emote_wait": {
+  "default": "icon",
+  "icons": [
+   "emote.wait"
+  ],
+  "on": [],
+  "text": "WAIT"
+ },
+ "player_emotes::emote_wave": {
+  "default": "icon",
+  "icons": [
+   "emote.wave"
+  ],
+  "on": [],
+  "text": "WAVE"
+ },
+ "player_emotes::emote_whistle": {
+  "default": "icon",
+  "icons": [
+   "emote.whistle"
+  ],
+  "on": [],
+  "text": "WHISTLE"
+ },
+ "player_input_optical_tracking::foip_cyclechannel": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "CYCLE\nAUDIO\nCHAN"
+ },
+ "player_input_optical_tracking::foip_pushtotalk": {
+  "default": "icon",
+  "icons": [
+   "voip.push-to-talk",
+   "voip.push-to-talk.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "player_input_optical_tracking::foip_pushtotalk_proximity": {
+  "default": "icon",
+  "icons": [
+   "voip.push-to-talk-proximity"
+  ],
+  "on": [],
+  "text": "VOIP\nPTT\nPROX"
+ },
+ "player_input_optical_tracking::foip_recalibrate": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FOIP\nRECAL"
+ },
+ "player_input_optical_tracking::foip_viewownplayer": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FOIP\nSELFI\nCAM"
+ },
+ "player_input_optical_tracking::headtrack_camera_enabled": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "HEAD\nTRACK\n3RDP"
+ },
+ "player_input_optical_tracking::headtrack_enabled": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "ENABL\nHEAD\nTRACK"
+ },
+ "player_input_optical_tracking::headtrack_hold": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "HEAD\nTRACK\nHOLD"
+ },
+ "player_input_optical_tracking::headtrack_recenter_device": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "HEAD\nTRACK\nRCNTR"
+ },
+ "seat_general::v_eject": {
+  "default": "icon",
+  "icons": [
+   "seat.eject.alt",
+   "seat.eject"
+  ],
+  "on": [],
+  "text": "EJECT"
+ },
+ "seat_general::v_emergency_exit": {
+  "default": "icon",
+  "icons": [
+   "seat.emergency-exit",
+   "seat.exit",
+   "seat.exit-seat",
+   "seat.exit-seat.alt"
+  ],
+  "on": [],
+  "text": "EMRCY\nEXIT"
+ },
+ "seat_general::v_enter_remote_turret_1": {
+  "default": "icon",
+  "icons": [
+   "turret.remote.highlight",
+   "turret.remote-01",
+   "turret.remote"
+  ],
+  "on": [],
+  "text": "ENTER\nREMOT\nTURET\n-1-"
+ },
+ "seat_general::v_enter_remote_turret_2": {
+  "default": "icon",
+  "icons": [
+   "turret.remote-02",
+   "turret.remote.highlight"
+  ],
+  "on": [],
+  "text": "ENTER\nREMOT\nTURET\n-2-"
+ },
+ "seat_general::v_enter_remote_turret_3": {
+  "default": "icon",
+  "icons": [
+   "turret.remote-03",
+   "turret.remote.highlight"
+  ],
+  "on": [],
+  "text": "ENTER\nREMOT\nTURET\n-3-"
+ },
+ "seat_general::v_operator_mode_cycle_back": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "CYCLE\nMODE"
+ },
+ "seat_general::v_operator_mode_cycle_forward": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "CYCLE\nMODE"
+ },
+ "seat_general::v_set_flight_mode": {
+  "default": "text",
+  "icons": [
+   "seat.flight-mode"
+  ],
+  "on": [],
+  "text": "SET\n[FLT]\nMODE"
+ },
+ "seat_general::v_set_guns_mode": {
+  "default": "text",
+  "icons": [
+   "seat.guns-mode"
+  ],
+  "on": [],
+  "text": "SET\n[GUNS]\nMODE"
+ },
+ "seat_general::v_set_mining_mode": {
+  "default": "text",
+  "icons": [
+   "seat.mining-mode"
+  ],
+  "on": [],
+  "text": "SET\n[MING]\nMODE"
+ },
+ "seat_general::v_set_missile_mode": {
+  "default": "text",
+  "icons": [
+   "seat.missile-mode"
+  ],
+  "on": [],
+  "text": "SET\n[MISL]\nMODE"
+ },
+ "seat_general::v_set_quantum_mode": {
+  "default": "text",
+  "icons": [
+   "seat.quantum-mode"
+  ],
+  "on": [],
+  "text": "SET\n[QT]\nMODE"
+ },
+ "seat_general::v_set_salvage_mode": {
+  "default": "icon",
+  "icons": [
+   "seat.salvage-mode",
+   "seat.salvage-mode.highlight"
+  ],
+  "on": [],
+  "text": "SET\n[SLV]\nMODE"
+ },
+ "seat_general::v_set_scan_mode": {
+  "default": "text",
+  "icons": [
+   "seat.scan-mode"
+  ],
+  "on": [],
+  "text": "SET\n[SCN]\nMODE"
+ },
+ "seat_general::v_toggle_flight_mode": {
+  "default": "icon",
+  "icons": [
+   "seat.flight-mode"
+  ],
+  "on": [],
+  "text": "FLGHT\nMODE"
+ },
+ "seat_general::v_toggle_guns_mode": {
+  "default": "icon",
+  "icons": [
+   "seat.guns-mode"
+  ],
+  "on": [],
+  "text": "GUNS\nMODE"
+ },
+ "seat_general::v_toggle_mining_mode": {
+  "default": "icon",
+  "icons": [
+   "seat.mining-mode"
+  ],
+  "on": [],
+  "text": "MINNG\nMODE"
+ },
+ "seat_general::v_toggle_missile_mode": {
+  "default": "icon",
+  "icons": [
+   "seat.missile-mode"
+  ],
+  "on": [],
+  "text": "MISSL\nMODE"
+ },
+ "seat_general::v_toggle_quantum_mode": {
+  "default": "icon",
+  "icons": [
+   "seat.quantum-mode"
+  ],
+  "on": [],
+  "text": "QT\nMODE"
+ },
+ "seat_general::v_toggle_salvage_mode": {
+  "default": "icon",
+  "icons": [
+   "seat.salvage-mode.highlight",
+   "seat.salvage-mode"
+  ],
+  "on": [],
+  "text": "SALVG\nMODE"
+ },
+ "seat_general::v_toggle_scan_mode": {
+  "default": "icon",
+  "icons": [
+   "seat.scan-mode",
+   "scanning.scan"
+  ],
+  "on": [],
+  "text": "SCAN\nMODE"
+ },
+ "seat_general::v_view_look_behind": {
+  "default": "icon",
+  "icons": [
+   "view.look-behind"
+  ],
+  "on": [],
+  "text": "REAR\nCAM"
+ },
+ "spaceship_defensive::v_weapon_countermeasure_decoy_burst_decrease": {
+  "default": "icon",
+  "icons": [
+   "defense.decoy-size-minus"
+  ],
+  "on": [],
+  "text": "DECOY\nSIZE\n-"
+ },
+ "spaceship_defensive::v_weapon_countermeasure_decoy_burst_increase": {
+  "default": "icon",
+  "icons": [
+   "defense.decoy-size-plus"
+  ],
+  "on": [],
+  "text": "DECOY\nSIZE\n+"
+ },
+ "spaceship_defensive::v_weapon_countermeasure_decoy_launch": {
+  "default": "icon",
+  "icons": [
+   "defense.decoy"
+  ],
+  "on": [],
+  "text": "DECOY"
+ },
+ "spaceship_defensive::v_weapon_countermeasure_decoy_launch_panic": {
+  "default": "icon",
+  "icons": [
+   "defense.decoy-panic",
+   "defense.decoy"
+  ],
+  "on": [],
+  "text": "DECOY\nPANIC\n!"
+ },
+ "spaceship_defensive::v_weapon_countermeasure_noise_launch": {
+  "default": "icon",
+  "icons": [
+   "defense.noise"
+  ],
+  "on": [],
+  "text": "NOISE"
+ },
+ "spaceship_docking::v_dock_toggle_view": {
+  "default": "icon",
+  "icons": [
+   "flight.docking-camera"
+  ],
+  "on": [],
+  "text": "DOCK\nCAM"
+ },
+ "spaceship_docking::v_toggle_docking_request": {
+  "default": "icon",
+  "icons": [
+   "flight.docking-request",
+   "flight.docking-request.alt",
+   "flight.docking-request.highlight"
+  ],
+  "on": [],
+  "text": "DOCK\nMODE"
+ },
+ "spaceship_general::v_close_all_doors": {
+  "default": "icon",
+  "icons": [
+   "cockpit.doors-close"
+  ],
+  "on": [],
+  "text": "CLOSE\nDOORS"
+ },
+ "spaceship_general::v_cooler_throttle_down": {
+  "default": "icon",
+  "icons": [
+   "cockpit.cooler-rate-minus"
+  ],
+  "on": [],
+  "text": "COOLR\nRATE\n-"
+ },
+ "spaceship_general::v_cooler_throttle_up": {
+  "default": "icon",
+  "icons": [
+   "cockpit.cooler-rate-plus"
+  ],
+  "on": [],
+  "text": "COOLR\nRATE\n+"
+ },
+ "spaceship_general::v_flightready": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FLGHT\nSYSTM\nREADY"
+ },
+ "spaceship_general::v_lock_all_doors": {
+  "default": "icon",
+  "icons": [
+   "cockpit.doors-lock"
+  ],
+  "on": [],
+  "text": "LOCK\nDOORS"
+ },
+ "spaceship_general::v_lock_all_ports": {
+  "default": "icon",
+  "icons": [
+   "cockpit.ports-lock"
+  ],
+  "on": [],
+  "text": "LOCK\nPORT"
+ },
+ "spaceship_general::v_open_all_doors": {
+  "default": "icon",
+  "icons": [
+   "cockpit.doors-open"
+  ],
+  "on": [],
+  "text": "OPEN\nDOORS"
+ },
+ "spaceship_general::v_self_destruct": {
+  "default": "icon",
+  "icons": [
+   "cockpit.self-destruct"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_general::v_toggle_all_doors": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "OPEN/\nCLOSE\nDOORS"
+ },
+ "spaceship_general::v_toggle_all_portlocks": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "LOCK/\nUNLCK\nPORT"
+ },
+ "spaceship_general::v_unlock_all_doors": {
+  "default": "icon",
+  "icons": [
+   "cockpit.doors-unlock"
+  ],
+  "on": [],
+  "text": "UNLCK\nDOORS"
+ },
+ "spaceship_general::v_unlock_all_ports": {
+  "default": "icon",
+  "icons": [
+   "cockpit.ports-unlock"
+  ],
+  "on": [],
+  "text": "UNLCK\nPORT"
+ },
+ "spaceship_hud::mobiglas": {
+  "default": "text",
+  "icons": [
+   "mobiglas.toggle"
+  ],
+  "on": [],
+  "text": "MOBI\nGLASS"
+ },
+ "spaceship_hud::v_comm_open_chat": {
+  "default": "icon",
+  "icons": [
+   "social.chat"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_hud::v_cycle_pitch_ladder_mode": {
+  "default": "icon",
+  "icons": [
+   "flight.pitch-ladder-mode"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_hud::v_hud_open_scoreboard": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "SCORE"
+ },
+ "spaceship_hud::v_starmap": {
+  "default": "text",
+  "icons": [
+   "mobiglas.starmap"
+  ],
+  "on": [],
+  "text": "MAP"
+ },
+ "spaceship_hud::visor_wipe": {
+  "default": "text",
+  "icons": [
+   "onfoot.visor-wipe"
+  ],
+  "on": [],
+  "text": "WIPE\nVISOR"
+ },
+ "spaceship_mining::v_decrease_mining_throttle": {
+  "default": "text",
+  "icons": [
+   "misc.minus"
+  ],
+  "on": [],
+  "text": "LASER\nPOWER\n-"
+ },
+ "spaceship_mining::v_increase_mining_throttle": {
+  "default": "text",
+  "icons": [
+   "misc.plus"
+  ],
+  "on": [],
+  "text": "LASER\nPOWER\n+"
+ },
+ "spaceship_mining::v_jettison_volatile_cargo": {
+  "default": "icon",
+  "icons": [
+   "mining.cargo-jettison"
+  ],
+  "on": [],
+  "text": "JTSON\nCARGO"
+ },
+ "spaceship_mining::v_mining_use_consumable1": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "MODUL\n-01-"
+ },
+ "spaceship_mining::v_mining_use_consumable2": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "MODUL\n-02-"
+ },
+ "spaceship_mining::v_mining_use_consumable3": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "MODUL\n-03-"
+ },
+ "spaceship_mining::v_toggle_mining_laser_fire": {
+  "default": "icon",
+  "icons": [
+   "mining.laser-fire"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_mining::v_toggle_mining_laser_type": {
+  "default": "icon",
+  "icons": [
+   "mining.laser-type-switch"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_missiles::v_weapon_bombing_hud_range_decrease": {
+  "default": "icon",
+  "icons": [
+   "missiles.hud-range-minus"
+  ],
+  "on": [],
+  "text": "HUD\nRANGE\n-"
+ },
+ "spaceship_missiles::v_weapon_bombing_hud_range_increase": {
+  "default": "icon",
+  "icons": [
+   "missiles.hud-range-plus"
+  ],
+  "on": [],
+  "text": "HUD\nRANGE\n+"
+ },
+ "spaceship_missiles::v_weapon_bombing_hud_range_reset": {
+  "default": "icon",
+  "icons": [
+   "missiles.hud-range-reset"
+  ],
+  "on": [],
+  "text": "HUD\nRSET"
+ },
+ "spaceship_missiles::v_weapon_bombing_toggle_desired_impact_point": {
+  "default": "icon",
+  "icons": [
+   "missiles.bomb-impact-point"
+  ],
+  "on": [],
+  "text": "BOMB\nIMPCT\nPOINT"
+ },
+ "spaceship_missiles::v_weapon_bombing_toggle_desired_impact_point_hold": {
+  "default": "icon",
+  "icons": [
+   "missiles.bomb-impact-point"
+  ],
+  "on": [],
+  "text": "BOMB\nIMPCT\nPOINT"
+ },
+ "spaceship_missiles::v_weapon_cycle_missile_back": {
+  "default": "icon",
+  "icons": [
+   "missiles.type-prev"
+  ],
+  "on": [],
+  "text": "MISSL\nTYPE\n\u25c4"
+ },
+ "spaceship_missiles::v_weapon_cycle_missile_fwd": {
+  "default": "icon",
+  "icons": [
+   "missiles.type-next"
+  ],
+  "on": [],
+  "text": "MISSL\nTYPE\n\u25ba"
+ },
+ "spaceship_missiles::v_weapon_decrease_max_missiles": {
+  "default": "icon",
+  "icons": [
+   "missiles.count-minus"
+  ],
+  "on": [],
+  "text": "MISSL\nNUMBR\n\u25bc"
+ },
+ "spaceship_missiles::v_weapon_increase_max_missiles": {
+  "default": "icon",
+  "icons": [
+   "missiles.count-plus"
+  ],
+  "on": [],
+  "text": "MISSL\nNUMBR\n\u25b2"
+ },
+ "spaceship_missiles::v_weapon_launch_missile": {
+  "default": "icon",
+  "icons": [
+   "missiles.launch"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_missiles::v_weapon_launch_missile_cinematic": {
+  "default": "icon",
+  "icons": [
+   "missiles.cinematic-camera"
+  ],
+  "on": [],
+  "text": "MISSL\nCAM"
+ },
+ "spaceship_missiles::v_weapon_launch_missile_cinematic_hold": {
+  "default": "icon",
+  "icons": [
+   "missiles.cinematic-camera"
+  ],
+  "on": [],
+  "text": "MISSL\nCAM"
+ },
+ "spaceship_missiles::v_weapon_reset_max_missiles": {
+  "default": "icon",
+  "icons": [
+   "missiles.count-reset"
+  ],
+  "on": [],
+  "text": "MISSL\nNUM\nRSET"
+ },
+ "spaceship_missiles::v_weapon_toggle_launch_missile": {
+  "default": "icon",
+  "icons": [
+   "missiles.launch"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_accel_range_decrement": {
+  "default": "icon",
+  "icons": [
+   "flight.acceleration-limit-minus"
+  ],
+  "on": [],
+  "text": "ACCEL\nLIMIT\n-"
+ },
+ "spaceship_movement::v_accel_range_down": {
+  "default": "icon",
+  "icons": [
+   "flight.acceleration-limit-minus"
+  ],
+  "on": [],
+  "text": "ACCEL\nLIMIT\n-"
+ },
+ "spaceship_movement::v_accel_range_increment": {
+  "default": "icon",
+  "icons": [
+   "flight.acceleration-limit-plus"
+  ],
+  "on": [],
+  "text": "ACCEL\nLIMIT\n+"
+ },
+ "spaceship_movement::v_accel_range_up": {
+  "default": "icon",
+  "icons": [
+   "flight.acceleration-limit-plus"
+  ],
+  "on": [],
+  "text": "ACCEL\nLIMIT\n+"
+ },
+ "spaceship_movement::v_atc_loading_area_request": {
+  "default": "icon",
+  "icons": [
+   "flight.loading-area-request"
+  ],
+  "on": [],
+  "text": "REQST\nLOAD"
+ },
+ "spaceship_movement::v_atc_request": {
+  "default": "icon",
+  "icons": [
+   "flight.atc-call",
+   "flight.landing-request"
+  ],
+  "on": [],
+  "text": "CALL\nATC"
+ },
+ "spaceship_movement::v_auto_precision_mode_off": {
+  "default": "icon",
+  "icons": [
+   "flight.precision-mode-auto"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_auto_precision_mode_on": {
+  "default": "icon",
+  "icons": [
+   "flight.precision-mode-auto"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_auto_precision_mode_toggle": {
+  "default": "icon",
+  "icons": [
+   "flight.precision-mode",
+   "flight.precision-mode-auto"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_autoland": {
+  "default": "icon",
+  "icons": [
+   "flight.autoland"
+  ],
+  "on": [],
+  "text": "AUTO\nLAND"
+ },
+ "spaceship_movement::v_deploy_landing_system": {
+  "default": "icon",
+  "icons": [
+   "flight.gear-down"
+  ],
+  "on": [],
+  "text": "GEAR\nDOWN"
+ },
+ "spaceship_movement::v_flight_advanced_hud_off": {
+  "default": "icon",
+  "icons": [
+   "flight.advanced-hud"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_flight_advanced_hud_on": {
+  "default": "icon",
+  "icons": [
+   "flight.advanced-hud"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_flight_advanced_hud_toggle": {
+  "default": "icon",
+  "icons": [
+   "flight.advanced-hud"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_ifcs_esp_hold": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[ESP]"
+ },
+ "spaceship_movement::v_ifcs_gravity_compensation_off": {
+  "default": "icon",
+  "icons": [
+   "flight.gravity-compensation"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_ifcs_gravity_compensation_on": {
+  "default": "icon",
+  "icons": [
+   "flight.gravity-compensation"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_ifcs_gravity_compensation_toggle": {
+  "default": "icon",
+  "icons": [
+   "flight.gravity-compensation"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_ifcs_gsafe_off": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[GSAF]"
+ },
+ "spaceship_movement::v_ifcs_gsafe_on": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[GSAF]"
+ },
+ "spaceship_movement::v_ifcs_proximity_assist_off": {
+  "default": "icon",
+  "icons": [
+   "flight.proximity-assist"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_ifcs_proximity_assist_on": {
+  "default": "icon",
+  "icons": [
+   "flight.proximity-assist"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_ifcs_proximity_assist_toggle": {
+  "default": "icon",
+  "icons": [
+   "flight.proximity-assist"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_movement::v_ifcs_speed_limiter_decrement": {
+  "default": "icon",
+  "icons": [
+   "flight.speed-limiter-minus"
+  ],
+  "on": [],
+  "text": "SPEED\nLIMIT\n-"
+ },
+ "spaceship_movement::v_ifcs_speed_limiter_down": {
+  "default": "icon",
+  "icons": [
+   "flight.speed-limiter-minus"
+  ],
+  "on": [],
+  "text": "SPEED\nLIMIT\n-"
+ },
+ "spaceship_movement::v_ifcs_speed_limiter_increment": {
+  "default": "icon",
+  "icons": [
+   "flight.speed-limiter-plus"
+  ],
+  "on": [],
+  "text": "SPEED\nLIMIT\n+"
+ },
+ "spaceship_movement::v_ifcs_speed_limiter_off": {
+  "default": "icon",
+  "icons": [
+   "flight.speed-limiter"
+  ],
+  "on": [],
+  "text": "SPEED\nLIMIT"
+ },
+ "spaceship_movement::v_ifcs_speed_limiter_on": {
+  "default": "icon",
+  "icons": [
+   "flight.speed-limiter"
+  ],
+  "on": [],
+  "text": "SPEED\nLIMIT"
+ },
+ "spaceship_movement::v_ifcs_speed_limiter_toggle": {
+  "default": "icon",
+  "icons": [
+   "flight.speed-limiter"
+  ],
+  "on": [],
+  "text": "SPEED\nLIMIT"
+ },
+ "spaceship_movement::v_ifcs_speed_limiter_up": {
+  "default": "icon",
+  "icons": [
+   "flight.speed-limiter-plus"
+  ],
+  "on": [],
+  "text": "SPEED\nLIMIT\n+"
+ },
+ "spaceship_movement::v_ifcs_throttle_set_normal": {
+  "default": "icon",
+  "icons": [
+   "flight.cruise-control"
+  ],
+  "on": [],
+  "text": "CRUIS\nCTRL"
+ },
+ "spaceship_movement::v_ifcs_throttle_set_sticky": {
+  "default": "icon",
+  "icons": [
+   "flight.cruise-control"
+  ],
+  "on": [],
+  "text": "CRUIS\nCTRL"
+ },
+ "spaceship_movement::v_ifcs_throttle_swap_mode": {
+  "default": "icon",
+  "icons": [
+   "flight.cruise-control"
+  ],
+  "on": [],
+  "text": "CRUIS\nCTRL"
+ },
+ "spaceship_movement::v_ifcs_toggle_esp": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[ESP]"
+ },
+ "spaceship_movement::v_ifcs_toggle_gforce_safety": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[GSAF]"
+ },
+ "spaceship_movement::v_ifcs_vector_decoupling_off": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[CPLD]"
+ },
+ "spaceship_movement::v_ifcs_vector_decoupling_on": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[CPLD]"
+ },
+ "spaceship_movement::v_ifcs_vector_decoupling_toggle": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[CPLD]"
+ },
+ "spaceship_movement::v_lock_rotation": {
+  "default": "icon",
+  "icons": [
+   "flight.pitch-yaw-lock"
+  ],
+  "on": [],
+  "text": "LOCK\nPITCH\nYAW"
+ },
+ "spaceship_movement::v_master_mode_cycle": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[NAV]\n[SCM]\nMASTER\nMODE"
+ },
+ "spaceship_movement::v_master_mode_cycle_long": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[NAV]\n[SCM]\nMASTER\nMODE"
+ },
+ "spaceship_movement::v_master_mode_set_nav": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "MASTR\n[NAV]\nMODE"
+ },
+ "spaceship_movement::v_master_mode_set_scm": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "MASTR\n[SCM]\nMODE"
+ },
+ "spaceship_movement::v_retract_landing_system": {
+  "default": "icon",
+  "icons": [
+   "flight.gear-up"
+  ],
+  "on": [],
+  "text": "GEAR\nUP"
+ },
+ "spaceship_movement::v_toggle_jump_request": {
+  "default": "icon",
+  "icons": [
+   "flight.jump-drive",
+   "flight.jump-drive-request"
+  ],
+  "on": [],
+  "text": "RQST\nJUMP"
+ },
+ "spaceship_movement::v_toggle_landing_system": {
+  "default": "icon",
+  "icons": [
+   "flight.gear-up"
+  ],
+  "on": [
+   "flight.gear-down"
+  ],
+  "text": "[GEAR]"
+ },
+ "spaceship_movement::v_toggle_relative_mouse_mode": {
+  "default": "text",
+  "icons": [
+   "weapons.mouse-mode"
+  ],
+  "on": [],
+  "text": "CYCLE\nMOUSE\nMODE"
+ },
+ "spaceship_movement::v_transform_cycle": {
+  "default": "icon",
+  "icons": [
+   "flight.configuration-cycle",
+   "flight.configuration-retract"
+  ],
+  "on": [],
+  "text": "CYCLE\nCONFG"
+ },
+ "spaceship_movement::v_transform_deploy": {
+  "default": "icon",
+  "icons": [
+   "flight.configuration-deploy",
+   "flight.configuration-cycle"
+  ],
+  "on": [],
+  "text": "EXPND"
+ },
+ "spaceship_movement::v_transform_retract": {
+  "default": "icon",
+  "icons": [
+   "flight.configuration-retract",
+   "flight.configuration-cycle"
+  ],
+  "on": [],
+  "text": "RTRCT"
+ },
+ "spaceship_movement::v_vtol_off": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[VTOL]"
+ },
+ "spaceship_movement::v_vtol_on": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[VTOL]"
+ },
+ "spaceship_movement::v_vtol_toggle": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[VTOL]"
+ },
+ "spaceship_power::v_engineering_assignment_engine_decrease": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-engines-minus",
+   "power.capacitor-engines-minus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_engine_increase": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-engines-plus",
+   "power.capacitor-engines-plus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_engine_max": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-engines-plus",
+   "power.capacitor-engines-plus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_engine_min": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-engines-minus",
+   "power.capacitor-engines-minus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_shields_decrease": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-shields-minus",
+   "power.capacitor-shields-minus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_shields_increase": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-shields-plus",
+   "power.capacitor-shields-plus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_shields_max": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-shields-plus",
+   "power.capacitor-shields-plus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_shields_min": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-shields-minus",
+   "power.capacitor-shields-minus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_weapons_decrease": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-weapons-minus",
+   "power.capacitor-weapons-minus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_weapons_increase": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-weapons-plus",
+   "power.capacitor-weapons-plus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_weapons_max": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-weapons-plus",
+   "power.capacitor-weapons-plus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_engineering_assignment_weapons_min": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-weapons-minus",
+   "power.capacitor-weapons-minus.alt"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_power_set_off": {
+  "default": "text",
+  "icons": [
+   "power.ship-power"
+  ],
+  "on": [],
+  "text": "POWER"
+ },
+ "spaceship_power::v_power_set_on": {
+  "default": "text",
+  "icons": [
+   "power.ship-power"
+  ],
+  "on": [],
+  "text": "POWER"
+ },
+ "spaceship_power::v_power_set_shields_off": {
+  "default": "text",
+  "icons": [
+   "power.shields"
+  ],
+  "on": [],
+  "text": "SHIELD"
+ },
+ "spaceship_power::v_power_set_shields_on": {
+  "default": "text",
+  "icons": [
+   "power.shields"
+  ],
+  "on": [],
+  "text": "SHIELD"
+ },
+ "spaceship_power::v_power_set_thrusters_off": {
+  "default": "text",
+  "icons": [
+   "power.engines"
+  ],
+  "on": [],
+  "text": "ENGIN"
+ },
+ "spaceship_power::v_power_set_thrusters_on": {
+  "default": "text",
+  "icons": [
+   "power.engines"
+  ],
+  "on": [],
+  "text": "ENGIN"
+ },
+ "spaceship_power::v_power_set_weapons_off": {
+  "default": "text",
+  "icons": [
+   "power.weapons"
+  ],
+  "on": [],
+  "text": "WEAPN"
+ },
+ "spaceship_power::v_power_set_weapons_on": {
+  "default": "text",
+  "icons": [
+   "power.weapons"
+  ],
+  "on": [],
+  "text": "WEAPN"
+ },
+ "spaceship_power::v_power_throttle_max": {
+  "default": "icon",
+  "icons": [
+   "power.throttle-max"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_power_throttle_min": {
+  "default": "icon",
+  "icons": [
+   "power.throttle-min"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_power_toggle": {
+  "default": "icon",
+  "icons": [
+   "power.ship-power"
+  ],
+  "on": [],
+  "text": "POWER"
+ },
+ "spaceship_power::v_power_toggle_shields": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-shields",
+   "power.shields"
+  ],
+  "on": [
+   "power.capacitor-shields.on"
+  ],
+  "text": "SHIELD"
+ },
+ "spaceship_power::v_power_toggle_thrusters": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-engines",
+   "power.engines"
+  ],
+  "on": [
+   "power.capacitor-engines.on"
+  ],
+  "text": "ENGIN"
+ },
+ "spaceship_power::v_power_toggle_weapons": {
+  "default": "icon",
+  "icons": [
+   "power.capacitor-weapons",
+   "power.weapons"
+  ],
+  "on": [
+   "power.capacitor-weapons.on"
+  ],
+  "text": "WEAPN"
+ },
+ "spaceship_quantum::v_toggle_qdrive_engagement": {
+  "default": "text",
+  "icons": [
+   "flight.jump-drive"
+  ],
+  "on": [],
+  "text": "JUMP"
+ },
+ "spaceship_radar::v_invoke_ping": {
+  "default": "icon",
+  "icons": [
+   "scanning.ping",
+   "scanning.ping.alt",
+   "scanning.ping.alt2"
+  ],
+  "on": [],
+  "text": "PING"
+ },
+ "spaceship_salvage::tractor_beam_vehicle_decrease_distance": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TRCTR\nBEAM\n-"
+ },
+ "spaceship_salvage::tractor_beam_vehicle_increase_distance": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TRCTR\nBEAM\n+"
+ },
+ "spaceship_salvage::v_salvage_cycle_modifiers_focused": {
+  "default": "icon",
+  "icons": [
+   "salvage.modifier-focused-cycle"
+  ],
+  "on": [],
+  "text": "CYCLE\nF\nMODIF"
+ },
+ "spaceship_salvage::v_salvage_cycle_modifiers_left": {
+  "default": "icon",
+  "icons": [
+   "salvage.modifier-left-cycle"
+  ],
+  "on": [],
+  "text": "CYCLE\nL\nMODIF"
+ },
+ "spaceship_salvage::v_salvage_cycle_modifiers_right": {
+  "default": "icon",
+  "icons": [
+   "salvage.modifier-right-cycle"
+  ],
+  "on": [],
+  "text": "CYCLE\nR\nMODIF"
+ },
+ "spaceship_salvage::v_salvage_cycle_modifiers_structural": {
+  "default": "icon",
+  "icons": [
+   "salvage.cut-mode",
+   "salvage.modifier-structural-cycle"
+  ],
+  "on": [],
+  "text": "CYCLE\nSTRCT\nMODIF"
+ },
+ "spaceship_salvage::v_salvage_decrease_beam_spacing": {
+  "default": "icon",
+  "icons": [
+   "salvage.beam-spacing-minus"
+  ],
+  "on": [],
+  "text": "BEAM\nSPACG\n-"
+ },
+ "spaceship_salvage::v_salvage_focus_all_heads": {
+  "default": "icon",
+  "icons": [
+   "salvage.head-all-focus",
+   "salvage.head-focus"
+  ],
+  "on": [],
+  "text": "FOCUS\nALL"
+ },
+ "spaceship_salvage::v_salvage_focus_disintegrate": {
+  "default": "icon",
+  "icons": [
+   "salvage.disintegrate-mode",
+   "salvage.disintegrate-focus"
+  ],
+  "on": [],
+  "text": "FOCUS\nDSNTG"
+ },
+ "spaceship_salvage::v_salvage_focus_fracture": {
+  "default": "icon",
+  "icons": [
+   "salvage.fracture-focus",
+   "salvage.fracture-mode"
+  ],
+  "on": [],
+  "text": "FOCUS\nFRACT"
+ },
+ "spaceship_salvage::v_salvage_focus_left": {
+  "default": "icon",
+  "icons": [
+   "salvage.head-left-focus"
+  ],
+  "on": [],
+  "text": "FOCUS\nL"
+ },
+ "spaceship_salvage::v_salvage_focus_right": {
+  "default": "icon",
+  "icons": [
+   "salvage.head-right-focus"
+  ],
+  "on": [],
+  "text": "FOCUS\nR"
+ },
+ "spaceship_salvage::v_salvage_increase_beam_spacing": {
+  "default": "icon",
+  "icons": [
+   "salvage.beam-spacing-plus"
+  ],
+  "on": [],
+  "text": "BEAM\nSPACG\n+"
+ },
+ "spaceship_salvage::v_salvage_nudge_left__left": {
+  "default": "icon",
+  "icons": [
+   "salvage.tool-nudge"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_salvage::v_salvage_nudge_right__right": {
+  "default": "icon",
+  "icons": [
+   "salvage.tool-nudge"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_salvage::v_salvage_nudge_up__left": {
+  "default": "icon",
+  "icons": [
+   "salvage.tool-nudge"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_salvage::v_salvage_nudge_up__right": {
+  "default": "icon",
+  "icons": [
+   "salvage.tool-nudge"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_salvage::v_salvage_reset_gimbal": {
+  "default": "icon",
+  "icons": [
+   "salvage.gimbal-reset"
+  ],
+  "on": [],
+  "text": "RSET\nGIMBL"
+ },
+ "spaceship_salvage::v_salvage_toggle_beam_spacing_axis": {
+  "default": "icon",
+  "icons": [
+   "salvage.beam-axis"
+  ],
+  "on": [],
+  "text": "SALVG\nBEAM\nAXIS"
+ },
+ "spaceship_salvage::v_salvage_toggle_fire_disintegrate": {
+  "default": "icon",
+  "icons": [
+   "salvage.disintegrate-fire",
+   "salvage.disintegrate-mode"
+  ],
+  "on": [],
+  "text": "FIRE\nDSNTG"
+ },
+ "spaceship_salvage::v_salvage_toggle_fire_focused": {
+  "default": "icon",
+  "icons": [
+   "salvage.head-focused-fire"
+  ],
+  "on": [],
+  "text": "FIRE\nFOCUS"
+ },
+ "spaceship_salvage::v_salvage_toggle_fire_fracture": {
+  "default": "icon",
+  "icons": [
+   "salvage.fracture-fire",
+   "salvage.fracture-mode"
+  ],
+  "on": [],
+  "text": "FIRE\nFRACT"
+ },
+ "spaceship_salvage::v_salvage_toggle_fire_left": {
+  "default": "icon",
+  "icons": [
+   "salvage.head-left-fire"
+  ],
+  "on": [],
+  "text": "FIRE\nL"
+ },
+ "spaceship_salvage::v_salvage_toggle_fire_right": {
+  "default": "icon",
+  "icons": [
+   "salvage.head-right-fire"
+  ],
+  "on": [],
+  "text": "FIRE\nR"
+ },
+ "spaceship_salvage::v_salvage_toggle_gimbal_mode": {
+  "default": "icon",
+  "icons": [
+   "salvage.gimbal-free",
+   "salvage.gimbal"
+  ],
+  "on": [],
+  "text": "GIMBL"
+ },
+ "spaceship_scanning::v_dec_scan_focus_level": {
+  "default": "icon",
+  "icons": [
+   "scanning.scan-angle-minus"
+  ],
+  "on": [],
+  "text": "SCAN\nANGLE\n-"
+ },
+ "spaceship_scanning::v_inc_scan_focus_level": {
+  "default": "icon",
+  "icons": [
+   "scanning.scan-angle-plus"
+  ],
+  "on": [],
+  "text": "SCAN\nANGLE\n+"
+ },
+ "spaceship_scanning::v_scanning_trigger_scan": {
+  "default": "icon",
+  "icons": [
+   "scanning.scan"
+  ],
+  "on": [],
+  "text": "SCAN"
+ },
+ "spaceship_target_hailing::v_target_hail": {
+  "default": "icon",
+  "icons": [
+   "social.hail"
+  ],
+  "on": [],
+  "text": "HAIL"
+ },
+ "spaceship_targeting::v_auto_targeting_disable_short": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "AUTO\nTGT"
+ },
+ "spaceship_targeting::v_auto_targeting_enable_short": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "AUTO\nTGT"
+ },
+ "spaceship_targeting::v_auto_targeting_toggle_long": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "AUTO\nTGT"
+ },
+ "spaceship_targeting::v_auto_targeting_toggle_short": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "AUTO\nTGT"
+ },
+ "spaceship_targeting::v_look_ahead_enable": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "LOOK\nAHEAD"
+ },
+ "spaceship_targeting::v_look_ahead_start_target_tracking": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TGT\nTRACK"
+ },
+ "spaceship_targeting::v_target_lock_selected": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TGT"
+ },
+ "spaceship_targeting::v_target_pin_selected": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "PIN\nTGT"
+ },
+ "spaceship_targeting::v_target_pin_selected_hold": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "PIN\nTGT"
+ },
+ "spaceship_targeting::v_target_remove_all_pins": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "RESET\nPIN"
+ },
+ "spaceship_targeting::v_target_toggle_lock_index_1": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "LOCK\n01"
+ },
+ "spaceship_targeting::v_target_toggle_lock_index_2": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "LOCK\n02"
+ },
+ "spaceship_targeting::v_target_toggle_lock_index_3": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "LOCK\n03"
+ },
+ "spaceship_targeting::v_target_toggle_pin_index_1": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "PIN\n01"
+ },
+ "spaceship_targeting::v_target_toggle_pin_index_1_hold": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "PIN\n01"
+ },
+ "spaceship_targeting::v_target_toggle_pin_index_2": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "PIN\n02"
+ },
+ "spaceship_targeting::v_target_toggle_pin_index_2_hold": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "PIN\n02"
+ },
+ "spaceship_targeting::v_target_toggle_pin_index_3": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "PIN\n03"
+ },
+ "spaceship_targeting::v_target_toggle_pin_index_3_hold": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "PIN\n03"
+ },
+ "spaceship_targeting::v_target_tracking_auto_zoom": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "AUTO\nZOOM"
+ },
+ "spaceship_targeting::v_target_unlock": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TGT"
+ },
+ "spaceship_targeting::v_target_unpin_selected": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TGT"
+ },
+ "spaceship_targeting_advanced::v_target_cycle_all_back": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-all-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_all_fwd": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-all-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_attacker_back": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-attacker-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_attacker_fwd": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-attacker-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_friendly_back": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-friendly-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_friendly_fwd": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-friendly-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_hostile_back": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-hostile-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_hostile_fwd": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-hostile-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_in_view_back": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-visible-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_in_view_fwd": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-visible-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_in_view_reset": {
+  "default": "icon",
+  "icons": [
+   "targeting.target-under-reticle"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_pinned_back": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-pinned-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_pinned_fwd": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-pinned-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_pinned_reset": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "RESET\nPIN"
+ },
+ "spaceship_targeting_advanced::v_target_cycle_subitem_back": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-subtarget-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_cycle_subitem_fwd": {
+  "default": "icon",
+  "icons": [
+   "targeting.cycle-subtarget-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_targeting_advanced::v_target_under_reticle": {
+  "default": "icon",
+  "icons": [
+   "targeting.target-under-reticle"
+  ],
+  "on": [],
+  "text": "TGT"
+ },
+ "spaceship_view::v_ads_hold": {
+  "default": "icon",
+  "icons": [
+   "turret.instant-zoom",
+   "weapons.precision-targeting"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_view::v_ads_stable_max_zoom_hold": {
+  "default": "icon",
+  "icons": [
+   "turret.instant-zoom"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_view::v_ads_toggle": {
+  "default": "icon",
+  "icons": [
+   "weapons.precision-targeting",
+   "turret.instant-zoom"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_view::v_view_cycle_fwd": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "CYCLE\nCAM\nVIEW"
+ },
+ "spaceship_view::v_view_dynamic_zoom_abs_toggle": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "DYNMC\nZOOM"
+ },
+ "spaceship_view::v_view_dynamic_zoom_rel": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "DYNMC\nZOOM"
+ },
+ "spaceship_view::v_view_dynamic_zoom_rel_in": {
+  "default": "icon",
+  "icons": [
+   "turret.zoom-in",
+   "turret.zoom-in.alt"
+  ],
+  "on": [],
+  "text": "TURET\nZOOM\nIN"
+ },
+ "spaceship_view::v_view_dynamic_zoom_rel_out": {
+  "default": "icon",
+  "icons": [
+   "turret.zoom-out",
+   "turret.zoom-out.alt"
+  ],
+  "on": [],
+  "text": "TURET\nZOOM\nOUT"
+ },
+ "spaceship_view::v_view_freelook_mode": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FREE\nLOOK"
+ },
+ "spaceship_view::v_view_mode": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "CYCLE\nCAM\nORBIT"
+ },
+ "spaceship_view::v_view_zoom_in": {
+  "default": "text",
+  "icons": [
+   "turret.zoom-in",
+   "turret.zoom-in.alt"
+  ],
+  "on": [],
+  "text": "ZOOM\nIN"
+ },
+ "spaceship_view::v_view_zoom_out": {
+  "default": "text",
+  "icons": [
+   "turret.zoom-out",
+   "turret.zoom-out.alt"
+  ],
+  "on": [],
+  "text": "ZOOM\nOUT"
+ },
+ "spaceship_weapons::v_weapon_aim_type_cycle": {
+  "default": "icon",
+  "icons": [
+   "weapons.gimbal-mode-cycle",
+   "weapons.aim-assist"
+  ],
+  "on": [],
+  "text": "CYCLE\nGIMBL\nMODE"
+ },
+ "spaceship_weapons::v_weapon_aim_type_set_auto": {
+  "default": "icon",
+  "icons": [
+   "weapons.aim-assist",
+   "weapons.gimbal-auto"
+  ],
+  "on": [],
+  "text": "GIMBL\nAUTO"
+ },
+ "spaceship_weapons::v_weapon_convergence_distance_rel_decrease": {
+  "default": "icon",
+  "icons": [
+   "weapons.convergence-distance-minus"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_convergence_distance_rel_increase": {
+  "default": "icon",
+  "icons": [
+   "weapons.convergence-distance-plus"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_convergence_distance_set_default": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "CNVRG\nDIST\nRSET"
+ },
+ "spaceship_weapons::v_weapon_gimbals_state_set_locked": {
+  "default": "icon",
+  "icons": [
+   "weapons.gimbal-lock",
+   "weapons.gimbal-fixed"
+  ],
+  "on": [],
+  "text": "GIMBL\nFIXED"
+ },
+ "spaceship_weapons::v_weapon_gimbals_state_set_unlocked": {
+  "default": "icon",
+  "icons": [
+   "weapons.gimbal-manual"
+  ],
+  "on": [],
+  "text": "GIMBL\nMNUAL"
+ },
+ "spaceship_weapons::v_weapon_gimbals_state_toggle": {
+  "default": "text",
+  "icons": [
+   "weapons.gimbal-mode-cycle",
+   "weapons.gimbal-lock"
+  ],
+  "on": [],
+  "text": "GIMBL\nFIX/\nAUTO"
+ },
+ "spaceship_weapons::v_weapon_gimbals_unlocked_cycle_source": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "GIMBL\nMNUAL\nCYCLE"
+ },
+ "spaceship_weapons::v_weapon_pip_combination_type_set_combined_weapon_group": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-type"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_combination_type_set_single": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-type"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_combination_type_toggle": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-type"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_fade_off": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-fade"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_fade_on": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-fade"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_fade_toggle": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-fade"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_prec_line_off": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-precision-line"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_prec_line_on": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-precision-line"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_prec_line_toggle": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-precision-line"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_pip_set_lag": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-lag"
+  ],
+  "on": [],
+  "text": "PIP\nLAG"
+ },
+ "spaceship_weapons::v_weapon_pip_set_lead": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-lead"
+  ],
+  "on": [],
+  "text": "PIP\nLEAD"
+ },
+ "spaceship_weapons::v_weapon_pip_toggle_lead_lag": {
+  "default": "icon",
+  "icons": [
+   "weapons.pip-lead-lag-toggle"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_preset_emp": {
+  "default": "icon",
+  "icons": [
+   "weapons.emp"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_preset_qid": {
+  "default": "icon",
+  "icons": [
+   "weapons.quantum-interdiction"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_preset_qid_jammer": {
+  "default": "icon",
+  "icons": [
+   "weapons.quantum-jammer"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_preset_qid_pulse": {
+  "default": "icon",
+  "icons": [
+   "weapons.quantum-snare-pulse"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_staggered_fire_off": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[STGR]\nFIRE\nMODE"
+ },
+ "spaceship_weapons::v_weapon_staggered_fire_on": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "[STGR]\nFIRE\nMODE"
+ },
+ "spaceship_weapons::v_weapon_staggered_fire_toggle": {
+  "default": "icon",
+  "icons": [
+   "weapons.fire-mode",
+   "turret.fire-mode"
+  ],
+  "on": [],
+  "text": "[STGR]\nFIRE\nMODE"
+ },
+ "spaceship_weapons::v_weapon_suppress_aim_assists_hold": {
+  "default": "icon",
+  "icons": [
+   "weapons.aim-assist-off",
+   "weapons.aim-assist"
+  ],
+  "on": [],
+  "text": "AIM\nASIST\nOFF"
+ },
+ "spaceship_weapons::v_weapon_ui_scale_on": {
+  "default": "icon",
+  "icons": [
+   "weapons.gunnery-ui-plus"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_ui_scale_toggle": {
+  "default": "icon",
+  "icons": [
+   "weapons.gunnery-ui-plus"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spectator::spectate_toggle_freecam": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FREE\nVIEW"
+ },
+ "stopwatch::stopwatch_reset": {
+  "default": "text",
+  "icons": [
+   "misc.stopwatch"
+  ],
+  "on": [],
+  "text": "STOP\nWATCH\nRESET"
+ },
+ "stopwatch::stopwatch_trigger": {
+  "default": "icon",
+  "icons": [
+   "misc.stopwatch",
+   "misc.stopwatch-start-stop"
+  ],
+  "on": [],
+  "text": "STOP\nWATCH\nSTART\n/STOP"
+ },
+ "tractor_beam::tractor_beam_decrease_distance": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TRCTR\nBEAM\n-"
+ },
+ "tractor_beam::tractor_beam_increase_distance": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TRCTR\nBEAM\n+"
+ },
+ "turret_advanced::turret_change_position": {
+  "default": "icon",
+  "icons": [
+   "turret.position-change"
+  ],
+  "on": [],
+  "text": "CHANG\nPOS"
+ },
+ "turret_advanced::turret_esp_hold": {
+  "default": "icon",
+  "icons": [
+   "turret.esp"
+  ],
+  "on": [],
+  "text": "TURET\nESP"
+ },
+ "turret_advanced::turret_esp_toggle": {
+  "default": "icon",
+  "icons": [
+   "turret.esp"
+  ],
+  "on": [],
+  "text": "TURET\nESP"
+ },
+ "turret_advanced::turret_limiter_rel_decrease": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "SPEED\nLIMIT\n-"
+ },
+ "turret_advanced::turret_limiter_rel_increase": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "SPEED\nLIMIT\n+"
+ },
+ "turret_advanced::turret_limiter_toggle": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TURET\nSPEED\nLIMIT"
+ },
+ "turret_advanced::turret_recenter": {
+  "default": "icon",
+  "icons": [
+   "turret.recenter"
+  ],
+  "on": [],
+  "text": "CENTR"
+ },
+ "turret_movement::turret_gyromode": {
+  "default": "icon",
+  "icons": [
+   "turret.gyro-stabilization",
+   "turret.gyro-stabilization.alt"
+  ],
+  "on": [],
+  "text": "GYRO"
+ },
+ "turret_movement::turret_mouse_mode_cycle": {
+  "default": "icon",
+  "icons": [
+   "turret.mouse-mode",
+   "weapons.mouse-mode"
+  ],
+  "on": [],
+  "text": null
+ },
+ "turret_movement::turret_mouse_mode_set_vjoy": {
+  "default": "icon",
+  "icons": [
+   "turret.mouse-mode"
+  ],
+  "on": [],
+  "text": null
+ },
+ "turret_movement::turret_remote_cycle_next": {
+  "default": "icon",
+  "icons": [
+   "turret.remote-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "turret_movement::turret_remote_cycle_prev": {
+  "default": "icon",
+  "icons": [
+   "turret.remote-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "turret_movement::turret_remote_exit": {
+  "default": "icon",
+  "icons": [
+   "turret.remote-exit",
+   "turret.remote"
+  ],
+  "on": [],
+  "text": null
+ },
+ "turret_movement::turret_toggle_mouse_mode": {
+  "default": "icon",
+  "icons": [
+   "turret.mouse-mode",
+   "weapons.mouse-mode"
+  ],
+  "on": [],
+  "text": null
+ },
+ "ui_notification::ui_notification_accept": {
+  "default": "icon",
+  "icons": [
+   "social.accept"
+  ],
+  "on": [],
+  "text": "ACCEPT"
+ },
+ "ui_notification::ui_notification_decline": {
+  "default": "icon",
+  "icons": [
+   "social.reject"
+  ],
+  "on": [],
+  "text": "REJECT"
+ },
+ "ui_notification::ui_notification_ignore": {
+  "default": "icon",
+  "icons": [
+   "social.ignore"
+  ],
+  "on": [],
+  "text": "IGNORE"
+ },
+ "vehicle_driver::v_lock_rotation": {
+  "default": "icon",
+  "icons": [
+   "flight.pitch-yaw-lock"
+  ],
+  "on": [],
+  "text": "LOCK\nPITCH\nYAW"
+ },
+ "vehicle_driver::v_view_dynamic_zoom_abs_toggle": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "DYNMC\nZOOM"
+ },
+ "vehicle_driver::v_view_dynamic_zoom_rel": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "DYNMC\nZOOM"
+ },
+ "vehicle_driver::v_view_dynamic_zoom_rel_in": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "DYN\nZOOM\nIN"
+ },
+ "vehicle_driver::v_view_dynamic_zoom_rel_out": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "DYN\nZOOM\nOUT"
+ },
+ "vehicle_general::mobiglas": {
+  "default": "icon",
+  "icons": [
+   "mobiglas.toggle"
+  ],
+  "on": [],
+  "text": "MOBI\nGLASS"
+ },
+ "vehicle_general::v_close_all_doors": {
+  "default": "icon",
+  "icons": [
+   "cockpit.doors-close"
+  ],
+  "on": [],
+  "text": "CLOSE\nDOORS"
+ },
+ "vehicle_general::v_flightready": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FLGHT\nSYSTM\nREADY"
+ },
+ "vehicle_general::v_lock_all_doors": {
+  "default": "icon",
+  "icons": [
+   "cockpit.doors-lock"
+  ],
+  "on": [],
+  "text": "LOCK\nDOORS"
+ },
+ "vehicle_general::v_lock_all_ports": {
+  "default": "icon",
+  "icons": [
+   "cockpit.ports-lock"
+  ],
+  "on": [],
+  "text": "LOCK\nPORT"
+ },
+ "vehicle_general::v_open_all_doors": {
+  "default": "icon",
+  "icons": [
+   "cockpit.doors-open"
+  ],
+  "on": [],
+  "text": "OPEN\nDOORS"
+ },
+ "vehicle_general::v_starmap": {
+  "default": "icon",
+  "icons": [
+   "mobiglas.starmap"
+  ],
+  "on": [],
+  "text": "MAP"
+ },
+ "vehicle_general::v_toggle_all_doors": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "OPEN/\nCLOSE\nDOORS"
+ },
+ "vehicle_general::v_toggle_all_portlocks": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "LOCK/\nUNLCK\nPORT"
+ },
+ "vehicle_general::v_unlock_all_doors": {
+  "default": "icon",
+  "icons": [
+   "cockpit.doors-unlock"
+  ],
+  "on": [],
+  "text": "UNLCK\nDOORS"
+ },
+ "vehicle_general::v_unlock_all_ports": {
+  "default": "icon",
+  "icons": [
+   "cockpit.ports-unlock"
+  ],
+  "on": [],
+  "text": "UNLCK\nPORT"
+ },
+ "vehicle_general::v_view_cycle_fwd": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "CYCLE\nCAM\nVIEW"
+ },
+ "vehicle_general::v_view_freelook_mode": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FREE\nLOOK"
+ },
+ "vehicle_general::v_view_zoom_in": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "ZOOM\nIN"
+ },
+ "vehicle_general::v_view_zoom_out": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "ZOOM\nOUT"
+ },
+ "vehicle_general::visor_wipe": {
+  "default": "icon",
+  "icons": [
+   "onfoot.visor-wipe"
+  ],
+  "on": [],
+  "text": "WIPE\nVISOR"
+ },
+ "vehicle_mfd::v_mfd_interact_cycle_backwards_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.page-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_interact_cycle_backwards_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.page-prev"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_interact_cycle_forwards_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.page-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_interact_cycle_forwards_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.page-next"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_movement_down_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.down"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_movement_down_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.down"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_movement_left_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.left"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_movement_left_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.left"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_movement_right_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.right"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_movement_right_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.right"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_movement_up_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.up"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_movement_up_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.up"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_quick_action_repair_all": {
+  "default": "icon",
+  "icons": [
+   "mobiglas.vehicle-repair"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_comms_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.comms"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_comms_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.comms",
+   "social.comms"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_configuration_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.configuration"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_configuration_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.configuration"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_diagnostics_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.diagnostics"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_diagnostics_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.diagnostics"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_ifcs_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.ifcs"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_ifcs_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.ifcs"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_resource_network_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.resource-network"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_resource_network_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.resource-network"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_scanning_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.scanning"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_scanning_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.scanning"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_self_status_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.self-status"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_self_status_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.self-status"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_target_status_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.target-status"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_select_view_target_status_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.target-status"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_cast_left_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.cast-left"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_cast_left_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.cast-left"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_cast_right_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.cast-right"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_cast_right_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.cast-right"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_10_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-10"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_10_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-10"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_1_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-01"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_1_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-01"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_2_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-02"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_2_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-02"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_3_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-03"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_3_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-03"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_4_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-04"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_4_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-04"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_5_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-05"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_5_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-05"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_6_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-06"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_6_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-06"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_7_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-07"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_7_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-07"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_8_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-08"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_8_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-08"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_9_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-09"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_9_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.display-09"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_primary_long": {
+  "default": "icon",
+  "icons": [
+   "mfd.primary"
+  ],
+  "on": [],
+  "text": null
+ },
+ "vehicle_mfd::v_mfd_soft_select_mfd_primary_short": {
+  "default": "icon",
+  "icons": [
+   "mfd.primary"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_enable_camview_mode": {
+  "default": "icon",
+  "icons": [
+   "camera.control"
+  ],
+  "on": [],
+  "text": "HOLD\nADVANCED\nCAMERA\nCONTROLS"
+ },
+ "view_director_mode::view_fov_in": {
+  "default": "icon",
+  "icons": [
+   "camera.fov-minus"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_fov_out": {
+  "default": "icon",
+  "icons": [
+   "camera.fov-plus"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_fstop_in": {
+  "default": "icon",
+  "icons": [
+   "camera.depth-of-field-plus"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_fstop_out": {
+  "default": "icon",
+  "icons": [
+   "camera.depth-of-field-minus"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_load_view_1": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n01"
+ },
+ "view_director_mode::view_load_view_2": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n02"
+ },
+ "view_director_mode::view_load_view_3": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n03"
+ },
+ "view_director_mode::view_load_view_4": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n04"
+ },
+ "view_director_mode::view_load_view_5": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n05"
+ },
+ "view_director_mode::view_load_view_6": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n06"
+ },
+ "view_director_mode::view_load_view_7": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n07"
+ },
+ "view_director_mode::view_load_view_8": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n08"
+ },
+ "view_director_mode::view_load_view_9": {
+  "default": "text",
+  "icons": [
+   "camera.view-load"
+  ],
+  "on": [],
+  "text": "LOAD\nVIEW\n09"
+ },
+ "view_director_mode::view_move_target_X_neg": {
+  "default": "icon",
+  "icons": [
+   "camera.offset-left",
+   "camera.offset-left.text"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_move_target_X_pos": {
+  "default": "icon",
+  "icons": [
+   "camera.offset-right",
+   "camera.offset-right.text"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_move_target_Y_neg": {
+  "default": "icon",
+  "icons": [
+   "camera.offset-back",
+   "camera.offset-back.text"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_move_target_Y_pos": {
+  "default": "icon",
+  "icons": [
+   "camera.offset-forward",
+   "camera.offset-forward.text"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_move_target_Z_neg": {
+  "default": "icon",
+  "icons": [
+   "camera.offset-down",
+   "camera.offset-down.text"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_move_target_Z_pos": {
+  "default": "icon",
+  "icons": [
+   "camera.offset-up",
+   "camera.offset-up.text"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_reset_saved": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "CLEAR\nSAVED\nVIEW"
+ },
+ "view_director_mode::view_restore_defaults": {
+  "default": "icon",
+  "icons": [
+   "camera.reset"
+  ],
+  "on": [],
+  "text": null
+ },
+ "view_director_mode::view_save_view_1": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n01"
+ },
+ "view_director_mode::view_save_view_2": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n02"
+ },
+ "view_director_mode::view_save_view_3": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n03"
+ },
+ "view_director_mode::view_save_view_4": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n04"
+ },
+ "view_director_mode::view_save_view_5": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n05"
+ },
+ "view_director_mode::view_save_view_6": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n06"
+ },
+ "view_director_mode::view_save_view_7": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n07"
+ },
+ "view_director_mode::view_save_view_8": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n08"
+ },
+ "view_director_mode::view_save_view_9": {
+  "default": "text",
+  "icons": [
+   "camera.view-save"
+  ],
+  "on": [],
+  "text": "SAVE\nVIEW\n09"
+ },
+ "view_director_mode::view_switch_to_alternative": {
+  "default": "icon",
+  "icons": [
+   "camera.control"
+  ],
+  "on": [],
+  "text": "HOLD\nADVANCED\nCAMERA\nCONTROLS"
+ }
+}

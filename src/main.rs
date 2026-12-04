@@ -8,6 +8,7 @@ mod faces;
 mod loader;
 mod setup;
 mod state;
+mod systems;
 mod telemetry;
 mod variables;
 
@@ -38,8 +39,10 @@ fn main() -> anyhow::Result<()> {
     let plugin = Plugin::new()
         .identity("Star Citizen", env!("CARGO_PKG_VERSION"))
         .add_action(actions::execute_binding::ExecuteBinding)
+        .add_action(actions::toggle::Toggle)
         .add_action(actions::switch_installation::SwitchInstallation)
         .add_action(actions::generate_binds::GenerateBinds)
+        .add_action(actions::show_face::ShowFace)
         .add_variables(variables::ScVariables)
         .add_adapter(adapters::game_watch::GameWatch)
         .add_adapter(adapters::telemetry::TelemetryReader)
@@ -51,6 +54,7 @@ fn main() -> anyhow::Result<()> {
         .add_extension(Arc::new(state::Installs::default()))
         .add_extension(Arc::new(state::Bindings::default()))
         .add_extension(Arc::new(state::Game::default()))
+        .add_extension(Arc::new(state::Remembered::default()))
         .add_extension(Arc::new(telemetry::Telemetry::default()))
         .add_extension(Arc::new(faces::Faces::default()))
         .set_hooks(hooks);

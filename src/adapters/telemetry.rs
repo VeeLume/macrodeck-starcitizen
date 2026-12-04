@@ -12,6 +12,9 @@ use macrodeck_lib::prelude::*;
 use sc_dossier::telemetry::{self, Status};
 use tracing::info;
 
+use crate::actions::toggle::Toggle;
+use crate::faces;
+use crate::systems;
 use crate::telemetry::{Changes, Link, Telemetry};
 
 /// The host polls its refresh requests four times a second.
@@ -102,6 +105,10 @@ fn announce_changes(cx: &Context, stop: &Receiver<()>) {
             // Fails harmlessly without a session: the host reads every
             // variable when one opens.
             let _ = cx.md().refresh_variables(&changed);
+            if systems::any_changed(&changed) {
+                info!(?changed, "system state changed");
+                faces::refresh_states(cx, &[Toggle::ID]);
+            }
         }
     }
 }

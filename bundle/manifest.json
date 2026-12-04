@@ -23,5 +23,11 @@
     "interaction": false,
     "generatedContent": false,
     "generatedAssets": true
-  }
+  },
+  "bundledIconPacks": [
+    {
+      "key": "sck3",
+      "path": "icon-packs/sck3.macroDeckIconPack"
+    }
+  ]
 }

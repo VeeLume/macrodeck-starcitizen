@@ -8,7 +8,7 @@ license = "MIT"
 publish = false
 
 [dependencies]
-deck-input = { git = "https://github.com/veelume/deck-kit", tag = "v0.8.0" }
+deck-input = { git = "https://github.com/veelume/deck-kit", tag = "v0.10.0" }
 sc-discovery = { git = "https://github.com/VeeLume/sc-holotable", tag = "sc-holotable/v0.62.1" }
 sc-extract = { git = "https://github.com/VeeLume/sc-holotable", tag = "sc-holotable/v0.62.1" }
 # Same source and revision as sc-holotable pins, so the crate is built once.

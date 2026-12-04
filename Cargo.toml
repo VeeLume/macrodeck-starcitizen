@@ -11,7 +11,7 @@ publish = false
 members = ["crates/sc-core"]
 
 [dependencies]
-macrodeck-lib = { git = "https://github.com/veelume/deck-kit", tag = "v0.8.0" }
+macrodeck-lib = { git = "https://github.com/veelume/deck-kit", tag = "v0.10.0" }
 sc-core = { path = "crates/sc-core" }
 # Only the game's local telemetry: no account access, no launcher session.
 sc-dossier = { git = "https://github.com/VeeLume/sc-dossier", tag = "v0.17.0", default-features = false, features = ["telemetry"] }

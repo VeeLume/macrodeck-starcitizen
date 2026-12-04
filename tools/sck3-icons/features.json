@@ -1,0 +1,13256 @@
+{
+ "1.1": {
+  "file": "advanced-camera-control_cinema-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4932,
+  "grey_fill": 0.0,
+  "white_ink": 0.147,
+  "ink_box": [
+   13,
+   22,
+   205,
+   224
+  ]
+ },
+ "1.2": {
+  "file": "advanced-camera-control_clear-saved-view.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.132,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "1.3": {
+  "file": "advanced-camera-control_decrease-depth-of-field.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1770,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   45,
+   10,
+   182,
+   210
+  ]
+ },
+ "1.4": {
+  "file": "advanced-camera-control_decrease-field-of-view-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1770,
+  "grey_fill": 0.0,
+  "white_ink": 0.075,
+  "ink_box": [
+   33,
+   9,
+   191,
+   210
+  ]
+ },
+ "1.5": {
+  "file": "advanced-camera-control_freeview.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "1.6": {
+  "file": "advanced-camera-control_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.108,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "1.7": {
+  "file": "advanced-camera-control_increase-depth-of-field.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2014,
+  "grey_fill": 0.0,
+  "white_ink": 0.117,
+  "ink_box": [
+   45,
+   11,
+   182,
+   209
+  ]
+ },
+ "1.8": {
+  "file": "advanced-camera-control_increase-field-of-view-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2014,
+  "grey_fill": 0.0,
+  "white_ink": 0.088,
+  "ink_box": [
+   13,
+   9,
+   211,
+   209
+  ]
+ },
+ "1.9": {
+  "file": "advanced-camera-control_info.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4721,
+  "grey_fill": 0.0,
+  "white_ink": 0.125,
+  "ink_box": [
+   0,
+   13,
+   224,
+   207
+  ]
+ },
+ "1.10": {
+  "file": "advanced-camera-control_load-view.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5093,
+  "grey_fill": 0.0,
+  "white_ink": 0.113,
+  "ink_box": [
+   46,
+   0,
+   172,
+   224
+  ]
+ },
+ "1.11": {
+  "file": "advanced-camera-control_loadview01.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.12": {
+  "file": "advanced-camera-control_loadview02.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.13": {
+  "file": "advanced-camera-control_loadview03.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.14": {
+  "file": "advanced-camera-control_loadview04.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.15": {
+  "file": "advanced-camera-control_loadview05.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.096,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.16": {
+  "file": "advanced-camera-control_loadview06.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.17": {
+  "file": "advanced-camera-control_loadview07.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.18": {
+  "file": "advanced-camera-control_loadview08.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.19": {
+  "file": "advanced-camera-control_loadview09.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.20": {
+  "file": "advanced-camera-control_modifier-hold.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.129,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "1.21": {
+  "file": "advanced-camera-control_modifier.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.136,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "1.22": {
+  "file": "advanced-camera-control_OpenFileLocation.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1615,
+  "grey_fill": 0.0,
+  "white_ink": 0.104,
+  "ink_box": [
+   37,
+   10,
+   188,
+   209
+  ]
+ },
+ "1.23": {
+  "file": "advanced-camera-control_record.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.046,
+  "ink_box": [
+   63,
+   38,
+   156,
+   183
+  ]
+ },
+ "1.24": {
+  "file": "advanced-camera-control_save-view-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5107,
+  "grey_fill": 0.0,
+  "white_ink": 0.115,
+  "ink_box": [
+   46,
+   0,
+   172,
+   224
+  ]
+ },
+ "1.25": {
+  "file": "advanced-camera-control_save-view.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "1.26": {
+  "file": "advanced-camera-control_saveview01.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.27": {
+  "file": "advanced-camera-control_saveview02.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.097,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.28": {
+  "file": "advanced-camera-control_saveview03.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.097,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.29": {
+  "file": "advanced-camera-control_saveview04.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.30": {
+  "file": "advanced-camera-control_saveview05.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.31": {
+  "file": "advanced-camera-control_saveview06.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.097,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.32": {
+  "file": "advanced-camera-control_saveview07.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.33": {
+  "file": "advanced-camera-control_saveview08.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.099,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.34": {
+  "file": "advanced-camera-control_saveview09.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.097,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "1.35": {
+  "file": "advanced-camera-control_screenshot-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4817,
+  "grey_fill": 0.0,
+  "white_ink": 0.12,
+  "ink_box": [
+   46,
+   17,
+   172,
+   224
+  ]
+ },
+ "1.36": {
+  "file": "advanced-camera-control_stop-recording.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.057,
+  "ink_box": [
+   46,
+   38,
+   172,
+   183
+  ]
+ },
+ "2.1": {
+  "file": "advanced-camera-control_view01-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.06,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.2": {
+  "file": "advanced-camera-control_view02-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.3": {
+  "file": "advanced-camera-control_view03-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.4": {
+  "file": "advanced-camera-control_view04-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.071,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.5": {
+  "file": "advanced-camera-control_view05-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.6": {
+  "file": "advanced-camera-control_view06-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.7": {
+  "file": "advanced-camera-control_view07-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.067,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.8": {
+  "file": "advanced-camera-control_view08-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.9": {
+  "file": "advanced-camera-control_view09-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6042,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   46,
+   41,
+   172,
+   176
+  ]
+ },
+ "2.10": {
+  "file": "advanced-camera-controls-1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3443,
+  "grey_fill": 0.0,
+  "white_ink": 0.038,
+  "ink_box": [
+   65,
+   81,
+   217,
+   217
+  ]
+ },
+ "2.11": {
+  "file": "advanced-camera-controls-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.037,
+  "ink_box": [
+   79,
+   65,
+   142,
+   224
+  ]
+ },
+ "2.12": {
+  "file": "advanced-camera-controls-3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3365,
+  "grey_fill": 0.0,
+  "white_ink": 0.084,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "2.13": {
+  "file": "advanced-camera-controls-4.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4266,
+  "grey_fill": 0.0,
+  "white_ink": 0.037,
+  "ink_box": [
+   44,
+   82,
+   224,
+   142
+  ]
+ },
+ "2.14": {
+  "file": "advanced-camera-controls-5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4962,
+  "grey_fill": 0.0,
+  "white_ink": 0.113,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "2.15": {
+  "file": "advanced-camera-controls-6.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   0,
+   82,
+   182,
+   142
+  ]
+ },
+ "2.16": {
+  "file": "advanced-camera-controls-7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 19879,
+  "grey_fill": 0.387,
+  "white_ink": 0.113,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "2.17": {
+  "file": "advanced-camera-controls-8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.035,
+  "ink_box": [
+   79,
+   0,
+   142,
+   166
+  ]
+ },
+ "2.18": {
+  "file": "advanced-camera-controls-9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3458,
+  "grey_fill": 0.0,
+  "white_ink": 0.036,
+  "ink_box": [
+   7,
+   7,
+   142,
+   160
+  ]
+ },
+ "2.19": {
+  "file": "cycle-targeting_allnext.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.072,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.20": {
+  "file": "cycle-targeting_allprevious.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.072,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.21": {
+  "file": "cycle-targeting_attackernext.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.085,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.22": {
+  "file": "cycle-targeting_attackerprevious.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.085,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.23": {
+  "file": "cycle-targeting_friendnext.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.24": {
+  "file": "cycle-targeting_friendprevious.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.25": {
+  "file": "cycle-targeting_hostilenext.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.26": {
+  "file": "cycle-targeting_hostileprevious.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.27": {
+  "file": "cycle-targeting_pinnext.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.28": {
+  "file": "cycle-targeting_pinprevious.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.29": {
+  "file": "cycle-targeting_reticle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 336,
+  "grey_fill": 0.0,
+  "white_ink": 0.126,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "2.30": {
+  "file": "cycle-targeting_subnext.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.31": {
+  "file": "cycle-targeting_subprevious.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.32": {
+  "file": "cycle-targeting_target.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4698,
+  "grey_fill": 0.0,
+  "white_ink": 0.074,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "2.33": {
+  "file": "cycle-targeting_visiblenext.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.34": {
+  "file": "cycle-targeting_visibleprevious.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "2.35": {
+  "file": "flight-docking_dock-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   30,
+   32,
+   191,
+   183
+  ]
+ },
+ "2.36": {
+  "file": "flight-docking_dock-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.141,
+  "ink_box": [
+   30,
+   12,
+   193,
+   209
+  ]
+ },
+ "3.1": {
+  "file": "flight-docking_dock-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.08,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "3.2": {
+  "file": "flight-docking_dock-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "3.3": {
+  "file": "flight-docking_docking-camera-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.107,
+  "ink_box": [
+   40,
+   37,
+   206,
+   209
+  ]
+ },
+ "3.4": {
+  "file": "flight-docking_docking-camera-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.068,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "3.5": {
+  "file": "flight-hud_map.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.03,
+  "ink_box": [
+   63,
+   93,
+   156,
+   131
+  ]
+ },
+ "3.6": {
+  "file": "flight-hud_mobi_glass.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "3.7": {
+  "file": "flight-hud_pitch-ladder-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 842,
+  "grey_fill": 0.0,
+  "white_ink": 0.148,
+  "ink_box": [
+   0,
+   4,
+   224,
+   220
+  ]
+ },
+ "3.8": {
+  "file": "flight-hud_score.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.051,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "3.9": {
+  "file": "flight-hud_wipevisor.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "3.10": {
+  "file": "flight-movement-advanced-hud.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.105,
+  "ink_box": [
+   30,
+   17,
+   210,
+   212
+  ]
+ },
+ "3.11": {
+  "file": "flight-movement-gravity-compensation.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   30,
+   12,
+   189,
+   209
+  ]
+ },
+ "3.12": {
+  "file": "flight-movement-master-mode-cycle-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 606,
+  "grey_fill": 0.0,
+  "white_ink": 0.194,
+  "ink_box": [
+   13,
+   0,
+   205,
+   224
+  ]
+ },
+ "3.13": {
+  "file": "flight-movement-precision-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   44,
+   13,
+   179,
+   212
+  ]
+ },
+ "3.14": {
+  "file": "flight-movement-proximity-assist.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.135,
+  "ink_box": [
+   30,
+   0,
+   189,
+   212
+  ]
+ },
+ "3.15": {
+  "file": "flight-movement_autoland-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.073,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "3.16": {
+  "file": "flight-movement_autoland.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.132,
+  "ink_box": [
+   44,
+   12,
+   180,
+   209
+  ]
+ },
+ "3.17": {
+  "file": "flight-movement_automatic-precision-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   44,
+   13,
+   179,
+   212
+  ]
+ },
+ "3.18": {
+  "file": "flight-movement_call-atc-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   46,
+   21,
+   172,
+   209
+  ]
+ },
+ "3.19": {
+  "file": "flight-movement_call-atc-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.056,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "3.20": {
+  "file": "flight-movement_cruise-control-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   30,
+   22,
+   189,
+   209
+  ]
+ },
+ "3.21": {
+  "file": "flight-movement_cruise-control-on-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.907,
+  "white_ink": 0.08,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "3.22": {
+  "file": "flight-movement_cruise-control-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.08,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "3.23": {
+  "file": "flight-movement_cycle-configuration-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.084,
+  "ink_box": [
+   26,
+   60,
+   198,
+   157
+  ]
+ },
+ "3.24": {
+  "file": "flight-movement_cycle-configuration-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "3.25": {
+  "file": "flight-movement_cycle-mouse-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.131,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "3.26": {
+  "file": "flight-movement_decoupled-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   17,
+   67,
+   207,
+   157
+  ]
+ },
+ "3.27": {
+  "file": "flight-movement_decoupled-mode-on-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.917,
+  "white_ink": 0.078,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "3.28": {
+  "file": "flight-movement_decrease-acceleration-limit-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.085,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "3.29": {
+  "file": "flight-movement_decrease-acceleration-limit-text_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.068,
+  "ink_box": [
+   13,
+   27,
+   202,
+   209
+  ]
+ },
+ "3.30": {
+  "file": "flight-movement_decrease-speed-limit-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "3.31": {
+  "file": "flight-movement_decrease-speed-limit-text_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.08,
+  "ink_box": [
+   13,
+   27,
+   202,
+   209
+  ]
+ },
+ "3.32": {
+  "file": "flight-movement_esp-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.068,
+  "ink_box": [
+   34,
+   67,
+   190,
+   157
+  ]
+ },
+ "3.33": {
+  "file": "flight-movement_esp-on-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.929,
+  "white_ink": 0.068,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "3.34": {
+  "file": "flight-movement_expand-configuration-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.073,
+  "ink_box": [
+   30,
+   60,
+   189,
+   157
+  ]
+ },
+ "3.35": {
+  "file": "flight-movement_expand-configuration-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.05,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "3.36": {
+  "file": "flight-movement_g-force-safety-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   17,
+   67,
+   207,
+   157
+  ]
+ },
+ "4.1": {
+  "file": "flight-movement_g-force-safety-ion-con.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.913,
+  "white_ink": 0.082,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "4.2": {
+  "file": "flight-movement_gear-down-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   44,
+   12,
+   180,
+   209
+  ]
+ },
+ "4.3": {
+  "file": "flight-movement_gear-down-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.083,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "4.4": {
+  "file": "flight-movement_gear-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.075,
+  "ink_box": [
+   33,
+   82,
+   191,
+   142
+  ]
+ },
+ "4.5": {
+  "file": "flight-movement_gear-on-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.919,
+  "white_ink": 0.075,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "4.6": {
+  "file": "flight-movement_gear-up-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.102,
+  "ink_box": [
+   44,
+   12,
+   180,
+   209
+  ]
+ },
+ "4.7": {
+  "file": "flight-movement_gear-up-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.059,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "4.8": {
+  "file": "flight-movement_increase-acceleration-limit-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.071,
+  "ink_box": [
+   13,
+   0,
+   202,
+   209
+  ]
+ },
+ "4.9": {
+  "file": "flight-movement_increase-acceleration-limit-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "4.10": {
+  "file": "flight-movement_increase-speed-limit-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   13,
+   0,
+   202,
+   209
+  ]
+ },
+ "4.11": {
+  "file": "flight-movement_increase-speed-limit-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "4.12": {
+  "file": "flight-movement_jump-drive-engage-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.036,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "4.13": {
+  "file": "flight-movement_jump-drive-request-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "4.14": {
+  "file": "flight-movement_jump-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.104,
+  "ink_box": [
+   42,
+   28,
+   182,
+   183
+  ]
+ },
+ "4.15": {
+  "file": "flight-movement_lock-pitch-yaw-on-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.877,
+  "white_ink": 0.104,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "4.16": {
+  "file": "flight-movement_lock-pitch-yaw-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.104,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "4.17": {
+  "file": "flight-movement_lock-vector-pitch-yaw-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.101,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "4.18": {
+  "file": "flight-movement_master-mode-cycle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.13,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "4.19": {
+  "file": "flight-movement_match-target-velocity-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   46,
+   26,
+   175,
+   209
+  ]
+ },
+ "4.20": {
+  "file": "flight-movement_match-target-velocity-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.112,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "4.21": {
+  "file": "flight-movement_nav-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.162,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "4.22": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3464,
+  "grey_fill": 0.0,
+  "white_ink": 0.06,
+  "ink_box": [
+   46,
+   67,
+   224,
+   224
+  ]
+ },
+ "4.23": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.064,
+  "ink_box": [
+   30,
+   67,
+   189,
+   224
+  ]
+ },
+ "4.24": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3347,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "4.25": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-4.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4972,
+  "grey_fill": 0.0,
+  "white_ink": 0.054,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "4.26": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.083,
+  "ink_box": [
+   0,
+   67,
+   189,
+   157
+  ]
+ },
+ "4.27": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-6.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4266,
+  "grey_fill": 0.0,
+  "white_ink": 0.067,
+  "ink_box": [
+   46,
+   67,
+   224,
+   157
+  ]
+ },
+ "4.28": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3350,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "4.29": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.088,
+  "ink_box": [
+   30,
+   0,
+   189,
+   157
+  ]
+ },
+ "4.30": {
+  "file": "flight-movement_Precision-pitch-yaw-roll-9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3455,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   0,
+   0,
+   189,
+   157
+  ]
+ },
+ "4.31": {
+  "file": "flight-movement_Precision-strafe-1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3464,
+  "grey_fill": 0.0,
+  "white_ink": 0.067,
+  "ink_box": [
+   30,
+   67,
+   224,
+   224
+  ]
+ },
+ "4.32": {
+  "file": "flight-movement_Precision-strafe-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   30,
+   67,
+   189,
+   224
+  ]
+ },
+ "4.33": {
+  "file": "flight-movement_Precision-strafe-4.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4972,
+  "grey_fill": 0.0,
+  "white_ink": 0.054,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "4.34": {
+  "file": "flight-movement_Precision-strafe-5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   0,
+   67,
+   189,
+   157
+  ]
+ },
+ "4.35": {
+  "file": "flight-movement_Precision-strafe-6.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4266,
+  "grey_fill": 0.0,
+  "white_ink": 0.079,
+  "ink_box": [
+   30,
+   67,
+   224,
+   157
+  ]
+ },
+ "4.36": {
+  "file": "flight-movement_Precision-strafe-8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   30,
+   0,
+   189,
+   157
+  ]
+ },
+ "5.1": {
+  "file": "flight-movement_Precision-strafe-9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3455,
+  "grey_fill": 0.0,
+  "white_ink": 0.09,
+  "ink_box": [
+   0,
+   0,
+   189,
+   157
+  ]
+ },
+ "5.2": {
+  "file": "flight-movement_request-jump-drive-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "5.3": {
+  "file": "flight-movement_request-jump-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   41,
+   21,
+   186,
+   209
+  ]
+ },
+ "5.4": {
+  "file": "flight-movement_request-landing-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   44,
+   12,
+   194,
+   209
+  ]
+ },
+ "5.5": {
+  "file": "flight-movement_request-landing-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.097,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "5.6": {
+  "file": "flight-movement_request-loading-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   44,
+   7,
+   185,
+   209
+  ]
+ },
+ "5.7": {
+  "file": "flight-movement_request-loading-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "5.8": {
+  "file": "flight-movement_request-rescuing-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.151,
+  "ink_box": [
+   30,
+   11,
+   189,
+   209
+  ]
+ },
+ "5.9": {
+  "file": "flight-movement_request-rescuing-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "5.10": {
+  "file": "flight-movement_request-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.049,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "5.11": {
+  "file": "flight-movement_reset-speed-limiter-scm-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.123,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "5.12": {
+  "file": "flight-movement_retract-configuration-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.067,
+  "ink_box": [
+   30,
+   60,
+   189,
+   157
+  ]
+ },
+ "5.13": {
+  "file": "flight-movement_retract-configuration-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.043,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "5.14": {
+  "file": "flight-movement_scm-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.163,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "5.15": {
+  "file": "flight-movement_speed-limiter-reset-scm-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.105,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "5.16": {
+  "file": "flight-movement_speed-limiter-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "5.17": {
+  "file": "flight-movement_speed-limiter.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.108,
+  "ink_box": [
+   30,
+   22,
+   189,
+   209
+  ]
+ },
+ "5.18": {
+  "file": "flight-movement_vtol-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.074,
+  "ink_box": [
+   17,
+   67,
+   207,
+   157
+  ]
+ },
+ "5.19": {
+  "file": "flight-movement_vtol-mode-on-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.92,
+  "white_ink": 0.074,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "5.20": {
+  "file": "Flight-Power-Capacitor-Assignment-01-weapon_combined_increase_max.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3056,
+  "grey_fill": 0.0,
+  "white_ink": 0.102,
+  "ink_box": [
+   47,
+   28,
+   170,
+   209
+  ]
+ },
+ "5.21": {
+  "file": "Flight-Power-Capacitor-Assignment-01-weapon_combined_increase_max_1.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3030,
+  "grey_fill": 0.258,
+  "white_ink": 0.08,
+  "ink_box": [
+   39,
+   38,
+   187,
+   209
+  ]
+ },
+ "5.22": {
+  "file": "Flight-Power-Capacitor-Assignment-02-engine_decrease.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3008,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   47,
+   21,
+   174,
+   209
+  ]
+ },
+ "5.23": {
+  "file": "Flight-Power-Capacitor-Assignment-02-engine_decrease_1.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2978,
+  "grey_fill": 0.258,
+  "white_ink": 0.08,
+  "ink_box": [
+   39,
+   38,
+   187,
+   209
+  ]
+ },
+ "5.24": {
+  "file": "Flight-Power-Capacitor-Assignment-03-shield_combined_increase_max.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3008,
+  "grey_fill": 0.0,
+  "white_ink": 0.103,
+  "ink_box": [
+   47,
+   21,
+   174,
+   209
+  ]
+ },
+ "5.25": {
+  "file": "Flight-Power-Capacitor-Assignment-03-shield_combined_increase_max_1.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2978,
+  "grey_fill": 0.258,
+  "white_ink": 0.081,
+  "ink_box": [
+   39,
+   38,
+   187,
+   209
+  ]
+ },
+ "5.26": {
+  "file": "Flight-Power-Capacitor-Assignment-04-shield_decrease.png",
+  "size": [
+   289,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4534,
+  "grey_fill": 0.0,
+  "white_ink": 0.06,
+  "ink_box": [
+   47,
+   55,
+   170,
+   209
+  ]
+ },
+ "5.27": {
+  "file": "Flight-Power-Capacitor-Assignment-04-shield_decrease_1.png",
+  "size": [
+   289,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4534,
+  "grey_fill": 0.0,
+  "white_ink": 0.069,
+  "ink_box": [
+   39,
+   39,
+   186,
+   209
+  ]
+ },
+ "5.28": {
+  "file": "Flight-Power-Capacitor-Assignment-05-reset.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4534,
+  "grey_fill": 0.0,
+  "white_ink": 0.05,
+  "ink_box": [
+   47,
+   52,
+   170,
+   209
+  ]
+ },
+ "5.29": {
+  "file": "Flight-Power-Capacitor-Assignment-05-reset_1.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4534,
+  "grey_fill": 0.0,
+  "white_ink": 0.064,
+  "ink_box": [
+   39,
+   39,
+   186,
+   209
+  ]
+ },
+ "5.30": {
+  "file": "Flight-Power-Capacitor-Assignment-06-weapon_decrease.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4534,
+  "grey_fill": 0.0,
+  "white_ink": 0.068,
+  "ink_box": [
+   47,
+   50,
+   170,
+   209
+  ]
+ },
+ "5.31": {
+  "file": "Flight-Power-Capacitor-Assignment-06-weapon_decrease_1.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4534,
+  "grey_fill": 0.0,
+  "white_ink": 0.066,
+  "ink_box": [
+   39,
+   39,
+   186,
+   209
+  ]
+ },
+ "5.32": {
+  "file": "Flight-Power-Capacitor-Assignment-07-info.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3050,
+  "grey_fill": 0.0,
+  "white_ink": 0.12,
+  "ink_box": [
+   30,
+   28,
+   189,
+   209
+  ]
+ },
+ "5.33": {
+  "file": "Flight-Power-Capacitor-Assignment-07-info_1.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3030,
+  "grey_fill": 0.0,
+  "white_ink": 0.167,
+  "ink_box": [
+   30,
+   29,
+   189,
+   209
+  ]
+ },
+ "5.34": {
+  "file": "Flight-Power-Capacitor-Assignment-08-engine_combined_increase_max.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3273,
+  "grey_fill": 0.0,
+  "white_ink": 0.103,
+  "ink_box": [
+   30,
+   21,
+   189,
+   209
+  ]
+ },
+ "5.35": {
+  "file": "Flight-Power-Capacitor-Assignment-08-engine_combined_increase_max_1.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3255,
+  "grey_fill": 0.0,
+  "white_ink": 0.122,
+  "ink_box": [
+   30,
+   22,
+   189,
+   209
+  ]
+ },
+ "5.36": {
+  "file": "Flight-Power-Capacitor-Assignment-09-empty.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3273,
+  "grey_fill": 0.0,
+  "white_ink": 0.117,
+  "ink_box": [
+   30,
+   21,
+   189,
+   209
+  ]
+ },
+ "6.1": {
+  "file": "Flight-Power-Capacitor-Assignment-09-empty_1.png",
+  "size": [
+   289,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3255,
+  "grey_fill": 0.0,
+  "white_ink": 0.159,
+  "ink_box": [
+   30,
+   20,
+   189,
+   209
+  ]
+ },
+ "6.2": {
+  "file": "flight-power_engine-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.104,
+  "ink_box": [
+   30,
+   10,
+   189,
+   209
+  ]
+ },
+ "6.3": {
+  "file": "flight-power_engine.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.048,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "6.4": {
+  "file": "flight-power_engineon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17394,
+  "grey_fill": 0.941,
+  "white_ink": 0.048,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.5": {
+  "file": "flight-power_exit-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.079,
+  "ink_box": [
+   39,
+   24,
+   190,
+   209
+  ]
+ },
+ "6.6": {
+  "file": "flight-power_exit-seat-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.121,
+  "ink_box": [
+   46,
+   6,
+   172,
+   209
+  ]
+ },
+ "6.7": {
+  "file": "flight-power_flightsysready.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "6.8": {
+  "file": "flight-power_power-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.109,
+  "ink_box": [
+   30,
+   23,
+   189,
+   209
+  ]
+ },
+ "6.9": {
+  "file": "flight-power_power.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.051,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "6.10": {
+  "file": "flight-power_poweron.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.941,
+  "white_ink": 0.051,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.11": {
+  "file": "flight-power_shield-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.111,
+  "ink_box": [
+   30,
+   10,
+   189,
+   209
+  ]
+ },
+ "6.12": {
+  "file": "flight-power_shield.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.055,
+  "ink_box": [
+   13,
+   93,
+   205,
+   131
+  ]
+ },
+ "6.13": {
+  "file": "flight-power_shieldon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.936,
+  "white_ink": 0.055,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.14": {
+  "file": "flight-power_weapon-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.11,
+  "ink_box": [
+   30,
+   7,
+   189,
+   209
+  ]
+ },
+ "6.15": {
+  "file": "flight-power_weapon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.05,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "6.16": {
+  "file": "flight-power_weaponon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.94,
+  "white_ink": 0.05,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.17": {
+  "file": "flight-radar_ping-icon1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.124,
+  "ink_box": [
+   35,
+   6,
+   189,
+   218
+  ]
+ },
+ "6.18": {
+  "file": "flight-radar_ping-icon2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.142,
+  "ink_box": [
+   30,
+   6,
+   189,
+   214
+  ]
+ },
+ "6.19": {
+  "file": "flight-radar_ping-icon3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.115,
+  "ink_box": [
+   42,
+   10,
+   182,
+   209
+  ]
+ },
+ "6.20": {
+  "file": "flight-radar_ping-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.038,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "6.21": {
+  "file": "flight-target-hailing_hail-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.075,
+  "ink_box": [
+   40,
+   12,
+   184,
+   209
+  ]
+ },
+ "6.22": {
+  "file": "flight-target-hailing_hail-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.034,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "6.23": {
+  "file": "general-ui-comms.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.11,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.24": {
+  "file": "general-ui-emote.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2722,
+  "grey_fill": 0.0,
+  "white_ink": 0.096,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.25": {
+  "file": "general-ui-emotes-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.061,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.26": {
+  "file": "general-ui-engineer.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.111,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.27": {
+  "file": "general-ui-fight.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.084,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.28": {
+  "file": "general-ui-flight-precision-movements.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2219,
+  "grey_fill": 0.0,
+  "white_ink": 0.14,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.29": {
+  "file": "general-ui-fpshoot.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1741,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.30": {
+  "file": "general-ui-home-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.055,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.31": {
+  "file": "general-ui-home.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.084,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.32": {
+  "file": "general-ui-links.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.116,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.33": {
+  "file": "general-ui-minus.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.034,
+  "ink_box": [
+   75,
+   100,
+   149,
+   123
+  ]
+ },
+ "6.34": {
+  "file": "general-ui-mode-drive-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.064,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.35": {
+  "file": "general-ui-mode-fps-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.042,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "6.36": {
+  "file": "general-ui-mode-pilot-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.1": {
+  "file": "general-ui-mode-spacefight-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.057,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.2": {
+  "file": "general-ui-on-foot.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.3": {
+  "file": "general-ui-pilot.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.067,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.4": {
+  "file": "general-ui-quit.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.066,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.5": {
+  "file": "general-ui-settings.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1893,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.6": {
+  "file": "general-ui-take-off-landing.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1738,
+  "grey_fill": 0.0,
+  "white_ink": 0.092,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.7": {
+  "file": "general-ui-target.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.06,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.8": {
+  "file": "general-ui_close-and-back.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 7098,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.9": {
+  "file": "general-ui_next.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.187,
+  "ink_box": [
+   18,
+   39,
+   205,
+   209
+  ]
+ },
+ "7.10": {
+  "file": "general-ui_plus.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.059,
+  "ink_box": [
+   75,
+   75,
+   149,
+   149
+  ]
+ },
+ "7.11": {
+  "file": "general-ui_previous.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.19,
+  "ink_box": [
+   19,
+   39,
+   206,
+   209
+  ]
+ },
+ "7.12": {
+  "file": "general-ui_quit-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.049,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "7.13": {
+  "file": "general_number_0.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.049,
+  "ink_box": [
+   79,
+   74,
+   128,
+   150
+  ]
+ },
+ "7.14": {
+  "file": "general_number_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.024,
+  "ink_box": [
+   90,
+   74,
+   122,
+   150
+  ]
+ },
+ "7.15": {
+  "file": "general_number_2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.04,
+  "ink_box": [
+   79,
+   74,
+   133,
+   150
+  ]
+ },
+ "7.16": {
+  "file": "general_number_3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.041,
+  "ink_box": [
+   79,
+   74,
+   133,
+   150
+  ]
+ },
+ "7.17": {
+  "file": "general_number_4.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.034,
+  "ink_box": [
+   79,
+   74,
+   133,
+   150
+  ]
+ },
+ "7.18": {
+  "file": "general_number_5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.045,
+  "ink_box": [
+   79,
+   74,
+   133,
+   150
+  ]
+ },
+ "7.19": {
+  "file": "general_number_6.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.04,
+  "ink_box": [
+   79,
+   74,
+   133,
+   150
+  ]
+ },
+ "7.20": {
+  "file": "general_number_7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.03,
+  "ink_box": [
+   79,
+   74,
+   133,
+   150
+  ]
+ },
+ "7.21": {
+  "file": "general_number_8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.05,
+  "ink_box": [
+   79,
+   74,
+   133,
+   150
+  ]
+ },
+ "7.22": {
+  "file": "general_number_9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.04,
+  "ink_box": [
+   79,
+   74,
+   133,
+   150
+  ]
+ },
+ "7.23": {
+  "file": "genreal-ui-settings-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 153,
+  "grey_fill": 0.0,
+  "white_ink": 0.083,
+  "ink_box": [
+   39,
+   18,
+   185,
+   224
+  ]
+ },
+ "7.24": {
+  "file": "head-tracking-voip-foip-push-to-talk-prox.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4867,
+  "grey_fill": 0.0,
+  "white_ink": 0.157,
+  "ink_box": [
+   46,
+   0,
+   175,
+   224
+  ]
+ },
+ "7.25": {
+  "file": "head-tracking-voip-foip-push-to-talk.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.108,
+  "ink_box": [
+   46,
+   27,
+   172,
+   211
+  ]
+ },
+ "7.26": {
+  "file": "head-tracking-voip-foip_audio-channel.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.127,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "7.27": {
+  "file": "head-tracking-voip-foip_empty.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "7.28": {
+  "file": "head-tracking-voip-foip_enable-head-tracking-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.135,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "7.29": {
+  "file": "head-tracking-voip-foip_foip-recalibration.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "7.30": {
+  "file": "head-tracking-voip-foip_foip-selfie-camera.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.106,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "7.31": {
+  "file": "head-tracking-voip-foip_head-tracking-3rd-person.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.127,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "7.32": {
+  "file": "head-tracking-voip-foip_head-tracking-hold.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.123,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "7.33": {
+  "file": "head-tracking-voip-foip_head-tracking-recenter.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.134,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "7.34": {
+  "file": "head-tracking-voip-foip_selfie-cam-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.106,
+  "ink_box": [
+   31,
+   41,
+   190,
+   183
+  ]
+ },
+ "7.35": {
+  "file": "head-tracking-voip-foip_voip-ptt-prox.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.129,
+  "ink_box": [
+   36,
+   38,
+   181,
+   185
+  ]
+ },
+ "7.36": {
+  "file": "lights-lightoff-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.101,
+  "ink_box": [
+   30,
+   8,
+   189,
+   209
+  ]
+ },
+ "8.1": {
+  "file": "lights_light-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   30,
+   8,
+   189,
+   209
+  ]
+ },
+ "8.2": {
+  "file": "llights_lighton-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.216,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "8.3": {
+  "file": "look-view-1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3429,
+  "grey_fill": 0.0,
+  "white_ink": 0.083,
+  "ink_box": [
+   30,
+   67,
+   221,
+   220
+  ]
+ },
+ "8.4": {
+  "file": "look-view-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.056,
+  "ink_box": [
+   30,
+   93,
+   189,
+   224
+  ]
+ },
+ "8.5": {
+  "file": "look-view-3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3365,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "8.6": {
+  "file": "look-view-4.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4286,
+  "grey_fill": 0.0,
+  "white_ink": 0.032,
+  "ink_box": [
+   46,
+   93,
+   224,
+   131
+  ]
+ },
+ "8.7": {
+  "file": "look-view-5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4956,
+  "grey_fill": 0.141,
+  "white_ink": 0.09,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "8.8": {
+  "file": "look-view-6.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4282,
+  "grey_fill": 0.0,
+  "white_ink": 0.047,
+  "ink_box": [
+   0,
+   93,
+   201,
+   131
+  ]
+ },
+ "8.9": {
+  "file": "look-view-7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3367,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "8.10": {
+  "file": "look-view-8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   46,
+   0,
+   172,
+   157
+  ]
+ },
+ "8.11": {
+  "file": "look-view9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3432,
+  "grey_fill": 0.0,
+  "white_ink": 0.071,
+  "ink_box": [
+   4,
+   4,
+   172,
+   157
+  ]
+ },
+ "8.12": {
+  "file": "misc-mute.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.085,
+  "ink_box": [
+   46,
+   3,
+   172,
+   209
+  ]
+ },
+ "8.13": {
+  "file": "misc-no-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.068,
+  "ink_box": [
+   53,
+   21,
+   171,
+   209
+  ]
+ },
+ "8.14": {
+  "file": "misc-o7-support.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.022,
+  "ink_box": [
+   66,
+   70,
+   158,
+   154
+  ]
+ },
+ "8.15": {
+  "file": "misc-push-to-talk-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4847,
+  "grey_fill": 0.0,
+  "white_ink": 0.127,
+  "ink_box": [
+   46,
+   11,
+   172,
+   224
+  ]
+ },
+ "8.16": {
+  "file": "misc-push-to-talk-prox-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4867,
+  "grey_fill": 0.0,
+  "white_ink": 0.157,
+  "ink_box": [
+   46,
+   0,
+   175,
+   224
+  ]
+ },
+ "8.17": {
+  "file": "misc-smiley.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   59,
+   59,
+   166,
+   166
+  ]
+ },
+ "8.18": {
+  "file": "misc-unmute.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.085,
+  "ink_box": [
+   13,
+   16,
+   205,
+   209
+  ]
+ },
+ "8.19": {
+  "file": "misc_comms-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.109,
+  "ink_box": [
+   30,
+   16,
+   189,
+   209
+  ]
+ },
+ "8.20": {
+  "file": "misc_controls-mapping-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.117,
+  "ink_box": [
+   30,
+   12,
+   189,
+   209
+  ]
+ },
+ "8.21": {
+  "file": "misc_controls-mapping-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.071,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "8.22": {
+  "file": "misc_display-info-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.012,
+  "white_ink": 0.2,
+  "ink_box": [
+   0,
+   0,
+   203,
+   209
+  ]
+ },
+ "8.23": {
+  "file": "misc_display-info.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "8.24": {
+  "file": "misc_dump-device-information.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.135,
+  "ink_box": [
+   15,
+   40,
+   207,
+   209
+  ]
+ },
+ "8.25": {
+  "file": "misc_help-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.084,
+  "ink_box": [
+   46,
+   30,
+   174,
+   209
+  ]
+ },
+ "8.26": {
+  "file": "misc_luminosity-0-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": [
+   35,
+   33,
+   193,
+   191
+  ]
+ },
+ "8.27": {
+  "file": "misc_luminosity-1-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.093,
+  "white_ink": 0.0,
+  "ink_box": [
+   35,
+   33,
+   193,
+   191
+  ]
+ },
+ "8.28": {
+  "file": "misc_luminosity-2-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": [
+   35,
+   33,
+   193,
+   191
+  ]
+ },
+ "8.29": {
+  "file": "misc_luminosity-3-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   35,
+   33,
+   193,
+   191
+  ]
+ },
+ "8.30": {
+  "file": "misc_pause.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.111,
+  "ink_box": [
+   30,
+   2,
+   189,
+   209
+  ]
+ },
+ "8.31": {
+  "file": "misc_rebind-key-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.123,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "8.32": {
+  "file": "misc_Star-Citizen_logo.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.215,
+  "ink_box": [
+   21,
+   1,
+   203,
+   223
+  ]
+ },
+ "8.33": {
+  "file": "misc_swap-joystick.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.12,
+  "ink_box": [
+   13,
+   41,
+   205,
+   183
+  ]
+ },
+ "8.34": {
+  "file": "misc_swap-js-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.157,
+  "ink_box": [
+   16,
+   10,
+   208,
+   209
+  ]
+ },
+ "8.35": {
+  "file": "misc_volume-decrease-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.034,
+  "ink_box": [
+   61,
+   72,
+   163,
+   193
+  ]
+ },
+ "8.36": {
+  "file": "misc_volume-increase-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.043,
+  "ink_box": [
+   61,
+   72,
+   183,
+   203
+  ]
+ },
+ "9.1": {
+  "file": "misc_yes-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   36,
+   21,
+   188,
+   209
+  ]
+ },
+ "9.2": {
+  "file": "mobiglass_chat-change-channel.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.079,
+  "ink_box": [
+   27,
+   45,
+   197,
+   209
+  ]
+ },
+ "9.3": {
+  "file": "mobiglass_chat.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.106,
+  "ink_box": [
+   27,
+   27,
+   197,
+   209
+  ]
+ },
+ "9.4": {
+  "file": "mobiglass_commlink.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4942,
+  "grey_fill": 0.0,
+  "white_ink": 0.125,
+  "ink_box": [
+   28,
+   1,
+   184,
+   224
+  ]
+ },
+ "9.5": {
+  "file": "mobiglass_contract-manger.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4834,
+  "grey_fill": 0.0,
+  "white_ink": 0.148,
+  "ink_box": [
+   30,
+   12,
+   189,
+   224
+  ]
+ },
+ "9.6": {
+  "file": "mobiglass_delphi.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.101,
+  "ink_box": [
+   17,
+   6,
+   204,
+   209
+  ]
+ },
+ "9.7": {
+  "file": "mobiglass_inventory2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.143,
+  "ink_box": [
+   30,
+   2,
+   189,
+   209
+  ]
+ },
+ "9.8": {
+  "file": "mobiglass_journal.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.107,
+  "ink_box": [
+   30,
+   2,
+   189,
+   209
+  ]
+ },
+ "9.9": {
+  "file": "mobiglass_mo-trader.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.119,
+  "ink_box": [
+   30,
+   8,
+   189,
+   209
+  ]
+ },
+ "9.10": {
+  "file": "mobiglass_mobiglass.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5063,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   30,
+   10,
+   189,
+   224
+  ]
+ },
+ "9.11": {
+  "file": "mobiglass_niknax.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.113,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "9.12": {
+  "file": "mobiglass_sky-map.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   46,
+   10,
+   179,
+   209
+  ]
+ },
+ "9.13": {
+  "file": "mobiglass_vehicle-loadout.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   30,
+   1,
+   189,
+   209
+  ]
+ },
+ "9.14": {
+  "file": "mobiglass_vehicle-management.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4850,
+  "grey_fill": 0.0,
+  "white_ink": 0.129,
+  "ink_box": [
+   30,
+   2,
+   189,
+   224
+  ]
+ },
+ "9.15": {
+  "file": "on-foot-all-customize-weapon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4901,
+  "grey_fill": 0.0,
+  "white_ink": 0.146,
+  "ink_box": [
+   29,
+   0,
+   189,
+   224
+  ]
+ },
+ "9.16": {
+  "file": "on-foot-all-drop-item-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4840,
+  "grey_fill": 0.0,
+  "white_ink": 0.131,
+  "ink_box": [
+   38,
+   9,
+   186,
+   224
+  ]
+ },
+ "9.17": {
+  "file": "on-foot-all-firemode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4956,
+  "grey_fill": 0.0,
+  "white_ink": 0.124,
+  "ink_box": [
+   46,
+   0,
+   172,
+   224
+  ]
+ },
+ "9.18": {
+  "file": "on-foot-all-gadget-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.084,
+  "ink_box": [
+   30,
+   30,
+   189,
+   209
+  ]
+ },
+ "9.19": {
+  "file": "on-foot-all-helmet-toggle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.05,
+  "white_ink": 0.061,
+  "ink_box": [
+   30,
+   4,
+   189,
+   209
+  ]
+ },
+ "9.20": {
+  "file": "on-foot-all-holster-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   13,
+   19,
+   205,
+   209
+  ]
+ },
+ "9.21": {
+  "file": "on-foot-all-main-weapon-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5182,
+  "grey_fill": 0.0,
+  "white_ink": 0.121,
+  "ink_box": [
+   0,
+   39,
+   224,
+   224
+  ]
+ },
+ "9.22": {
+  "file": "on-foot-all-medpen-inject-others.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5015,
+  "grey_fill": 0.0,
+  "white_ink": 0.143,
+  "ink_box": [
+   27,
+   17,
+   190,
+   224
+  ]
+ },
+ "9.23": {
+  "file": "on-foot-all-medpen-inject-self.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4758,
+  "grey_fill": 0.0,
+  "white_ink": 0.134,
+  "ink_box": [
+   27,
+   10,
+   190,
+   224
+  ]
+ },
+ "9.24": {
+  "file": "on-foot-all-melee-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.08,
+  "ink_box": [
+   1,
+   61,
+   218,
+   209
+  ]
+ },
+ "9.25": {
+  "file": "on-foot-all-secondary-weapon-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4660,
+  "grey_fill": 0.0,
+  "white_ink": 0.109,
+  "ink_box": [
+   43,
+   18,
+   181,
+   224
+  ]
+ },
+ "9.26": {
+  "file": "on-foot-all-side-arm-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4788,
+  "grey_fill": 0.0,
+  "white_ink": 0.119,
+  "ink_box": [
+   7,
+   30,
+   217,
+   224
+  ]
+ },
+ "9.27": {
+  "file": "on-foot-all-unarmed-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   30,
+   24,
+   189,
+   209
+  ]
+ },
+ "9.28": {
+  "file": "on-foot-all-underbarrel-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5028,
+  "grey_fill": 0.0,
+  "white_ink": 0.151,
+  "ink_box": [
+   30,
+   18,
+   203,
+   224
+  ]
+ },
+ "9.29": {
+  "file": "on-foot-all_change-fire-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.127,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "9.30": {
+  "file": "on-foot-all_customize-weapon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "9.31": {
+  "file": "on-foot-all_drop-item.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "9.32": {
+  "file": "on-foot-all_flash-light.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.084,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "9.33": {
+  "file": "on-foot-all_flashlight--icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5300,
+  "grey_fill": 0.094,
+  "white_ink": 0.097,
+  "ink_box": [
+   10,
+   0,
+   189,
+   224
+  ]
+ },
+ "9.34": {
+  "file": "on-foot-all_gadget.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.047,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "9.35": {
+  "file": "on-foot-all_helmet-off--icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4986,
+  "grey_fill": 0.042,
+  "white_ink": 0.08,
+  "ink_box": [
+   30,
+   0,
+   189,
+   224
+  ]
+ },
+ "9.36": {
+  "file": "on-foot-all_helmet-off.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.066,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "10.1": {
+  "file": "on-foot-all_helmet-on-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4974,
+  "grey_fill": 0.041,
+  "white_ink": 0.085,
+  "ink_box": [
+   30,
+   0,
+   189,
+   224
+  ]
+ },
+ "10.2": {
+  "file": "on-foot-all_helmet-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.062,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "10.3": {
+  "file": "on-foot-all_holster-weapon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.054,
+  "ink_box": [
+   13,
+   93,
+   205,
+   131
+  ]
+ },
+ "10.4": {
+  "file": "on-foot-all_inspect-item-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4840,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   30,
+   11,
+   189,
+   224
+  ]
+ },
+ "10.5": {
+  "file": "on-foot-all_inspect-item.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "10.6": {
+  "file": "on-foot-all_melee.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.045,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "10.7": {
+  "file": "on-foot-all_multitool.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   43,
+   30,
+   181,
+   209
+  ]
+ },
+ "10.8": {
+  "file": "on-foot-all_primary-weapon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "10.9": {
+  "file": "on-foot-all_regen--icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5029,
+  "grey_fill": 0.0,
+  "white_ink": 0.111,
+  "ink_box": [
+   29,
+   0,
+   195,
+   224
+  ]
+ },
+ "10.10": {
+  "file": "on-foot-all_regen.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.051,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "10.11": {
+  "file": "on-foot-all_request-rescue--icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.151,
+  "ink_box": [
+   30,
+   11,
+   189,
+   209
+  ]
+ },
+ "10.12": {
+  "file": "on-foot-all_request-rescue.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "10.13": {
+  "file": "on-foot-all_respawn--icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.119,
+  "ink_box": [
+   31,
+   11,
+   190,
+   224
+  ]
+ },
+ "10.14": {
+  "file": "on-foot-all_respawn.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.052,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "10.15": {
+  "file": "on-foot-all_secondary-weapon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "10.16": {
+  "file": "on-foot-all_ship-recall-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5017,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   20,
+   11,
+   200,
+   224
+  ]
+ },
+ "10.17": {
+  "file": "on-foot-all_ship-recall.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.08,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "10.18": {
+  "file": "on-foot-all_side-arm.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.071,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "10.19": {
+  "file": "on-foot-all_store-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   27,
+   3,
+   190,
+   209
+  ]
+ },
+ "10.20": {
+  "file": "on-foot-all_throwable-grenade-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.105,
+  "ink_box": [
+   27,
+   35,
+   190,
+   209
+  ]
+ },
+ "10.21": {
+  "file": "on-foot-all_unarmed-combat.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.051,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "10.22": {
+  "file": "on-foot-all_underbarrel-action.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.144,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "10.23": {
+  "file": "on-foot-all_weapon-zeroing-decrease-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1770,
+  "grey_fill": 0.0,
+  "white_ink": 0.126,
+  "ink_box": [
+   30,
+   17,
+   193,
+   193
+  ]
+ },
+ "10.24": {
+  "file": "on-foot-all_weapon-zeroing-decrease.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "10.25": {
+  "file": "on-foot-all_weapon-zeroing-increase-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2014,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   30,
+   17,
+   193,
+   203
+  ]
+ },
+ "10.26": {
+  "file": "on-foot-all_weapon-zeroing-increase.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "10.27": {
+  "file": "on-foot-all_wipe--icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5286,
+  "grey_fill": 0.047,
+  "white_ink": 0.091,
+  "ink_box": [
+   15,
+   0,
+   189,
+   224
+  ]
+ },
+ "10.28": {
+  "file": "seat-power_throttle_max.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.114,
+  "ink_box": [
+   30,
+   10,
+   189,
+   209
+  ]
+ },
+ "10.29": {
+  "file": "seat-power_throttle_min.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.092,
+  "ink_box": [
+   30,
+   10,
+   189,
+   209
+  ]
+ },
+ "10.30": {
+  "file": "settings_info-1-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.096,
+  "ink_box": [
+   13,
+   39,
+   200,
+   209
+  ]
+ },
+ "10.31": {
+  "file": "settings_info-2-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.105,
+  "ink_box": [
+   13,
+   32,
+   205,
+   209
+  ]
+ },
+ "10.32": {
+  "file": "settings_info-3-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.114,
+  "ink_box": [
+   13,
+   19,
+   205,
+   209
+  ]
+ },
+ "10.33": {
+  "file": "settings_info-4-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.121,
+  "ink_box": [
+   13,
+   0,
+   205,
+   209
+  ]
+ },
+ "10.34": {
+  "file": "settings_info-off-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.074,
+  "ink_box": [
+   46,
+   25,
+   172,
+   209
+  ]
+ },
+ "10.35": {
+  "file": "settings_info-sess-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.012,
+  "white_ink": 0.163,
+  "ink_box": [
+   46,
+   0,
+   172,
+   209
+  ]
+ },
+ "10.36": {
+  "file": "settings_info-sessoff-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4543,
+  "grey_fill": 0.011,
+  "white_ink": 0.174,
+  "ink_box": [
+   46,
+   0,
+   180,
+   209
+  ]
+ },
+ "11.1": {
+  "file": "settings_RebindKeys_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.09,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "11.2": {
+  "file": "settings_SwapJs1-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.105,
+  "ink_box": [
+   36,
+   41,
+   189,
+   183
+  ]
+ },
+ "11.3": {
+  "file": "settings_SwapJscustom.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.122,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "11.4": {
+  "file": "settings_web-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   37,
+   37,
+   187,
+   187
+  ]
+ },
+ "11.5": {
+  "file": "settings_web-links_main.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1615,
+  "grey_fill": 0.0,
+  "white_ink": 0.132,
+  "ink_box": [
+   30,
+   10,
+   189,
+   209
+  ]
+ },
+ "11.6": {
+  "file": "social-emote_-bored-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.054,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "11.7": {
+  "file": "social-emote_agree-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 5618,
+  "grey_fill": 0.037,
+  "white_ink": 0.135,
+  "ink_box": [
+   0,
+   0,
+   203,
+   224
+  ]
+ },
+ "11.8": {
+  "file": "social-emote_agree-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.051,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "11.9": {
+  "file": "social-emote_angry-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6443,
+  "grey_fill": 0.04,
+  "white_ink": 0.078,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "11.10": {
+  "file": "social-emote_angry-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.049,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "11.11": {
+  "file": "social-emote_at-ease-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6265,
+  "grey_fill": 0.046,
+  "white_ink": 0.116,
+  "ink_box": [
+   16,
+   0,
+   224,
+   224
+  ]
+ },
+ "11.12": {
+  "file": "social-emote_at-ease-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.057,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "11.13": {
+  "file": "social-emote_attention-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 5948,
+  "grey_fill": 0.036,
+  "white_ink": 0.089,
+  "ink_box": [
+   7,
+   0,
+   206,
+   224
+  ]
+ },
+ "11.14": {
+  "file": "social-emote_attention-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.08,
+  "ink_box": [
+   13,
+   67,
+   202,
+   157
+  ]
+ },
+ "11.15": {
+  "file": "social-emote_blah-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 8937,
+  "grey_fill": 0.055,
+  "white_ink": 0.119,
+  "ink_box": [
+   2,
+   0,
+   212,
+   224
+  ]
+ },
+ "11.16": {
+  "file": "social-emote_blah-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "11.17": {
+  "file": "social-emote_bored-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4453,
+  "grey_fill": 0.015,
+  "white_ink": 0.055,
+  "ink_box": [
+   0,
+   0,
+   217,
+   224
+  ]
+ },
+ "11.18": {
+  "file": "social-emote_bow-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4454,
+  "grey_fill": 0.013,
+  "white_ink": 0.027,
+  "ink_box": [
+   22,
+   5,
+   210,
+   224
+  ]
+ },
+ "11.19": {
+  "file": "social-emote_bow-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.033,
+  "ink_box": [
+   63,
+   93,
+   156,
+   131
+  ]
+ },
+ "11.20": {
+  "file": "social-emote_burp-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 7722,
+  "grey_fill": 0.027,
+  "white_ink": 0.199,
+  "ink_box": [
+   0,
+   34,
+   224,
+   224
+  ]
+ },
+ "11.21": {
+  "file": "social-emote_burp-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.042,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "11.22": {
+  "file": "social-emote_cheer-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4836,
+  "grey_fill": 0.012,
+  "white_ink": 0.062,
+  "ink_box": [
+   6,
+   0,
+   224,
+   224
+  ]
+ },
+ "11.23": {
+  "file": "social-emote_cheer-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.049,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "11.24": {
+  "file": "social-emote_chicken-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 10064,
+  "grey_fill": 0.033,
+  "white_ink": 0.109,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "11.25": {
+  "file": "social-emote_chicken-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   0,
+   93,
+   222,
+   131
+  ]
+ },
+ "11.26": {
+  "file": "social-emote_clap-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 5519,
+  "grey_fill": 0.034,
+  "white_ink": 0.149,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "11.27": {
+  "file": "social-emote_clap-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.034,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "11.28": {
+  "file": "social-emote_come-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 8053,
+  "grey_fill": 0.052,
+  "white_ink": 0.155,
+  "ink_box": [
+   0,
+   0,
+   215,
+   224
+  ]
+ },
+ "11.29": {
+  "file": "social-emote_come-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "11.30": {
+  "file": "social-emote_cry-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4732,
+  "grey_fill": 0.023,
+  "white_ink": 0.041,
+  "ink_box": [
+   0,
+   19,
+   223,
+   218
+  ]
+ },
+ "11.31": {
+  "file": "social-emote_cry-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.027,
+  "ink_box": [
+   63,
+   93,
+   156,
+   131
+  ]
+ },
+ "11.32": {
+  "file": "social-emote_dance-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4519,
+  "grey_fill": 0.012,
+  "white_ink": 0.078,
+  "ink_box": [
+   16,
+   0,
+   206,
+   223
+  ]
+ },
+ "11.33": {
+  "file": "social-emote_dance-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.05,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "11.34": {
+  "file": "social-emote_disagree-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 8065,
+  "grey_fill": 0.031,
+  "white_ink": 0.181,
+  "ink_box": [
+   0,
+   2,
+   224,
+   224
+  ]
+ },
+ "11.35": {
+  "file": "social-emote_disagree-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.083,
+  "ink_box": [
+   30,
+   67,
+   186,
+   157
+  ]
+ },
+ "11.36": {
+  "file": "social-emote_failure-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 5935,
+  "grey_fill": 0.023,
+  "white_ink": 0.172,
+  "ink_box": [
+   15,
+   0,
+   224,
+   224
+  ]
+ },
+ "12.1": {
+  "file": "social-emote_failure-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.059,
+  "ink_box": [
+   0,
+   93,
+   222,
+   131
+  ]
+ },
+ "12.2": {
+  "file": "social-emote_flex-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 7190,
+  "grey_fill": 0.045,
+  "white_ink": 0.171,
+  "ink_box": [
+   0,
+   19,
+   224,
+   224
+  ]
+ },
+ "12.3": {
+  "file": "social-emote_flex-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.033,
+  "ink_box": [
+   54,
+   105,
+   180,
+   143
+  ]
+ },
+ "12.4": {
+  "file": "social-emote_flirt-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 7071,
+  "grey_fill": 0.042,
+  "white_ink": 0.14,
+  "ink_box": [
+   0,
+   14,
+   224,
+   224
+  ]
+ },
+ "12.5": {
+  "file": "social-emote_flirt-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "12.6": {
+  "file": "social-emote_gasp-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6445,
+  "grey_fill": 0.045,
+  "white_ink": 0.162,
+  "ink_box": [
+   0,
+   7,
+   224,
+   224
+  ]
+ },
+ "12.7": {
+  "file": "social-emote_gasp-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.04,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "12.8": {
+  "file": "social-emote_gloat-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4446,
+  "grey_fill": 0.015,
+  "white_ink": 0.042,
+  "ink_box": [
+   54,
+   4,
+   161,
+   224
+  ]
+ },
+ "12.9": {
+  "file": "social-emote_gloat-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.042,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "12.10": {
+  "file": "social-emote_greet-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4480,
+  "grey_fill": 0.017,
+  "white_ink": 0.054,
+  "ink_box": [
+   40,
+   4,
+   189,
+   224
+  ]
+ },
+ "12.11": {
+  "file": "social-emote_greet-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.046,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "12.12": {
+  "file": "social-emote_laugh-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4491,
+  "grey_fill": 0.018,
+  "white_ink": 0.07,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "12.13": {
+  "file": "social-emote_laugh-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.045,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "12.14": {
+  "file": "social-emote_launch-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5095,
+  "grey_fill": 0.016,
+  "white_ink": 0.048,
+  "ink_box": [
+   49,
+   0,
+   171,
+   224
+  ]
+ },
+ "12.15": {
+  "file": "social-emote_launch-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.119,
+  "ink_box": [
+   0,
+   67,
+   222,
+   157
+  ]
+ },
+ "12.16": {
+  "file": "social-emote_no-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.068,
+  "ink_box": [
+   53,
+   21,
+   171,
+   209
+  ]
+ },
+ "12.17": {
+  "file": "social-emote_no-xext.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.021,
+  "ink_box": [
+   82,
+   93,
+   139,
+   131
+  ]
+ },
+ "12.18": {
+  "file": "social-emote_point-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 7326,
+  "grey_fill": 0.049,
+  "white_ink": 0.203,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "12.19": {
+  "file": "social-emote_point-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.044,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "12.20": {
+  "file": "social-emote_rude-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6187,
+  "grey_fill": 0.03,
+  "white_ink": 0.159,
+  "ink_box": [
+   0,
+   12,
+   224,
+   224
+  ]
+ },
+ "12.21": {
+  "file": "social-emote_rude-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.04,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "12.22": {
+  "file": "social-emote_salut-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4445,
+  "grey_fill": 0.016,
+  "white_ink": 0.046,
+  "ink_box": [
+   49,
+   3,
+   171,
+   224
+  ]
+ },
+ "12.23": {
+  "file": "social-emote_salute-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.052,
+  "ink_box": [
+   13,
+   93,
+   205,
+   131
+  ]
+ },
+ "12.24": {
+  "file": "social-emote_sit-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4740,
+  "grey_fill": 0.027,
+  "white_ink": 0.04,
+  "ink_box": [
+   59,
+   22,
+   160,
+   224
+  ]
+ },
+ "12.25": {
+  "file": "social-emote_sit-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.025,
+  "ink_box": [
+   63,
+   93,
+   156,
+   131
+  ]
+ },
+ "12.26": {
+  "file": "social-emote_sleep-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4503,
+  "grey_fill": 0.027,
+  "white_ink": 0.092,
+  "ink_box": [
+   0,
+   20,
+   224,
+   224
+  ]
+ },
+ "12.27": {
+  "file": "social-emote_sleep-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.045,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "12.28": {
+  "file": "social-emote_smell-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 7138,
+  "grey_fill": 0.049,
+  "white_ink": 0.131,
+  "ink_box": [
+   0,
+   19,
+   222,
+   224
+  ]
+ },
+ "12.29": {
+  "file": "social-emote_smell-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.043,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "12.30": {
+  "file": "social-emote_t-Pose_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4550,
+  "grey_fill": 0.016,
+  "white_ink": 0.036,
+  "ink_box": [
+   13,
+   0,
+   212,
+   224
+  ]
+ },
+ "12.31": {
+  "file": "social-emote_taunt-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4550,
+  "grey_fill": 0.016,
+  "white_ink": 0.054,
+  "ink_box": [
+   13,
+   0,
+   212,
+   224
+  ]
+ },
+ "12.32": {
+  "file": "social-emote_taunt-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.042,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "12.33": {
+  "file": "social-emote_threaten-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6631,
+  "grey_fill": 0.036,
+  "white_ink": 0.114,
+  "ink_box": [
+   0,
+   7,
+   224,
+   224
+  ]
+ },
+ "12.34": {
+  "file": "social-emote_threaten-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.075,
+  "ink_box": [
+   0,
+   67,
+   219,
+   157
+  ]
+ },
+ "12.35": {
+  "file": "social-emote_wait-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6727,
+  "grey_fill": 0.057,
+  "white_ink": 0.14,
+  "ink_box": [
+   11,
+   5,
+   224,
+   224
+  ]
+ },
+ "12.36": {
+  "file": "social-emote_wait-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.035,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "13.1": {
+  "file": "social-emote_wave-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 7066,
+  "grey_fill": 0.053,
+  "white_ink": 0.088,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "13.2": {
+  "file": "social-emote_wave-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "13.3": {
+  "file": "social-emote_whistle-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6027,
+  "grey_fill": 0.022,
+  "white_ink": 0.105,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "13.4": {
+  "file": "social-emote_whistle-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.058,
+  "ink_box": [
+   0,
+   93,
+   222,
+   131
+  ]
+ },
+ "13.5": {
+  "file": "social-emote_yes-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.028,
+  "ink_box": [
+   63,
+   93,
+   156,
+   131
+  ]
+ },
+ "13.6": {
+  "file": "social-general-accept.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.088,
+  "ink_box": [
+   13,
+   21,
+   205,
+   209
+  ]
+ },
+ "13.7": {
+  "file": "social-general-commlink-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.117,
+  "ink_box": [
+   45,
+   12,
+   179,
+   209
+  ]
+ },
+ "13.8": {
+  "file": "social-general-exit-seat-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.07,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "13.9": {
+  "file": "social-general-exit-seat.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.121,
+  "ink_box": [
+   46,
+   6,
+   172,
+   209
+  ]
+ },
+ "13.10": {
+  "file": "social-general-ignore.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   13,
+   39,
+   205,
+   209
+  ]
+ },
+ "13.11": {
+  "file": "social-general-reject.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   13,
+   21,
+   205,
+   209
+  ]
+ },
+ "13.12": {
+  "file": "social-general-spawn.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.123,
+  "ink_box": [
+   30,
+   11,
+   189,
+   219
+  ]
+ },
+ "13.13": {
+  "file": "social-general_accept.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.053,
+  "ink_box": [
+   13,
+   93,
+   205,
+   131
+  ]
+ },
+ "13.14": {
+  "file": "social-general_chat-focused.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "13.15": {
+  "file": "social-general_chat.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.035,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "13.16": {
+  "file": "social-general_comm-link.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.074,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "13.17": {
+  "file": "social-general_ignore.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.06,
+  "ink_box": [
+   13,
+   93,
+   205,
+   131
+  ]
+ },
+ "13.18": {
+  "file": "social-general_reject.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.053,
+  "ink_box": [
+   13,
+   93,
+   205,
+   131
+  ]
+ },
+ "13.19": {
+  "file": "stopwatch-reset-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.129,
+  "ink_box": [
+   30,
+   43,
+   189,
+   185
+  ]
+ },
+ "13.20": {
+  "file": "stopwatch_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.107,
+  "ink_box": [
+   30,
+   14,
+   189,
+   210
+  ]
+ },
+ "13.21": {
+  "file": "stopwatch_reset.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.047,
+  "ink_box": [
+   30,
+   95,
+   189,
+   133
+  ]
+ },
+ "13.22": {
+  "file": "stopwatch_start-pause-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.053,
+  "ink_box": [
+   27,
+   66,
+   197,
+   158
+  ]
+ },
+ "13.23": {
+  "file": "stopwatch_start-pause-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.167,
+  "ink_box": [
+   30,
+   17,
+   189,
+   211
+  ]
+ },
+ "13.24": {
+  "file": "turret-advanced_cycle-fire-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2415,
+  "grey_fill": 0.0,
+  "white_ink": 0.106,
+  "ink_box": [
+   46,
+   8,
+   172,
+   224
+  ]
+ },
+ "13.25": {
+  "file": "turret-advanced_cycle-fire-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "13.26": {
+  "file": "turret-advanced_instant-zoom-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 486,
+  "grey_fill": 0.0,
+  "white_ink": 0.129,
+  "ink_box": [
+   0,
+   24,
+   224,
+   224
+  ]
+ },
+ "13.27": {
+  "file": "turret-advanced_recenter-turret-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.126,
+  "ink_box": [
+   30,
+   8,
+   189,
+   209
+  ]
+ },
+ "13.28": {
+  "file": "turret-advanced_recenter-turret.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.046,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "13.29": {
+  "file": "turret-advanced_turret-esp-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.108,
+  "ink_box": [
+   34,
+   8,
+   181,
+   209
+  ]
+ },
+ "13.30": {
+  "file": "turret-advanced_turret-esp-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.071,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "13.31": {
+  "file": "turret-advanced_turret-schange-position-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.079,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "13.32": {
+  "file": "turret-advanced_turret-speed-limiter-decrease-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "13.33": {
+  "file": "turret-advanced_turret-speed-limiter-increase-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "13.34": {
+  "file": "turret-advanced_turret-speed-limiter-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.13,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "13.35": {
+  "file": "turret-advanced_turret_change-position-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 235,
+  "grey_fill": 0.0,
+  "white_ink": 0.103,
+  "ink_box": [
+   30,
+   8,
+   189,
+   224
+  ]
+ },
+ "13.36": {
+  "file": "turret-movement-next-remote-turret.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   49,
+   8,
+   172,
+   207
+  ]
+ },
+ "14.1": {
+  "file": "turret-movement-previous-remote-turret.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   46,
+   8,
+   172,
+   207
+  ]
+ },
+ "14.2": {
+  "file": "turret-movement_exit-remote-turret.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 345,
+  "grey_fill": 0.0,
+  "white_ink": 0.115,
+  "ink_box": [
+   30,
+   8,
+   189,
+   224
+  ]
+ },
+ "14.3": {
+  "file": "turret-movement_FPS-Vjoy.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.072,
+  "ink_box": [
+   46,
+   13,
+   172,
+   209
+  ]
+ },
+ "14.4": {
+  "file": "turret-movement_gyro-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   60,
+   1,
+   166,
+   224
+  ]
+ },
+ "14.5": {
+  "file": "turret-movement_gyro-icon3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.134,
+  "ink_box": [
+   1,
+   24,
+   224,
+   209
+  ]
+ },
+ "14.6": {
+  "file": "turret-movement_gyro-stabilization-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "14.7": {
+  "file": "turret-movement_zoom-in-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 12,
+  "grey_fill": 0.0,
+  "white_ink": 0.067,
+  "ink_box": [
+   60,
+   0,
+   164,
+   224
+  ]
+ },
+ "14.8": {
+  "file": "turret-movement_zoom-in-icon2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.111,
+  "ink_box": [
+   0,
+   24,
+   224,
+   209
+  ]
+ },
+ "14.9": {
+  "file": "turret-movement_zoom-in-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.101,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "14.10": {
+  "file": "turret-movement_zoom-out-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 52,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   60,
+   0,
+   164,
+   224
+  ]
+ },
+ "14.11": {
+  "file": "turret-movement_zoom-out-icon2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.107,
+  "ink_box": [
+   0,
+   24,
+   224,
+   209
+  ]
+ },
+ "14.12": {
+  "file": "turret-movement_zoom-out-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.107,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "14.13": {
+  "file": "vehicle-mining_decrease-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.017,
+  "ink_box": [
+   75,
+   100,
+   149,
+   123
+  ]
+ },
+ "14.14": {
+  "file": "vehicle-mining_decrease-laser-power-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.101,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "14.15": {
+  "file": "vehicle-mining_increase-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.028,
+  "ink_box": [
+   75,
+   75,
+   149,
+   149
+  ]
+ },
+ "14.16": {
+  "file": "vehicle-mining_increase-laser-power-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.103,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "14.17": {
+  "file": "vehicle-mining_jettison-cargo-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.146,
+  "ink_box": [
+   30,
+   5,
+   189,
+   209
+  ]
+ },
+ "14.18": {
+  "file": "vehicle-mining_jettison-cargo-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.096,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "14.19": {
+  "file": "vehicle-mining_laser-fire-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.119,
+  "ink_box": [
+   30,
+   5,
+   189,
+   209
+  ]
+ },
+ "14.20": {
+  "file": "vehicle-mining_module01-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.068,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "14.21": {
+  "file": "vehicle-mining_module02-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.072,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "14.22": {
+  "file": "vehicle-mining_module03-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.073,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "14.23": {
+  "file": "vehicle-mining_switch-laser-type-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.003,
+  "white_ink": 0.131,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "14.24": {
+  "file": "vehicle-scanning_decrease-scan-angle-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1770,
+  "grey_fill": 0.0,
+  "white_ink": 0.118,
+  "ink_box": [
+   30,
+   9,
+   186,
+   209
+  ]
+ },
+ "14.25": {
+  "file": "vehicle-scanning_decrease-scan-angle-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "14.26": {
+  "file": "vehicle-scanning_increase-scan-angle-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2014,
+  "grey_fill": 0.0,
+  "white_ink": 0.13,
+  "ink_box": [
+   30,
+   9,
+   193,
+   209
+  ]
+ },
+ "14.27": {
+  "file": "vehicle-scanning_increase-scan-angle-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "14.28": {
+  "file": "vehicle-scanning_scan-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.105,
+  "ink_box": [
+   37,
+   19,
+   187,
+   209
+  ]
+ },
+ "14.29": {
+  "file": "vehicle-scanning_scan-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 156,
+  "grey_fill": 0.0,
+  "white_ink": 0.045,
+  "ink_box": [
+   0,
+   93,
+   224,
+   131
+  ]
+ },
+ "14.30": {
+  "file": "vehicle-view_cycle-camera-orbit-mode--text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.118,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "14.31": {
+  "file": "vehicle-view_cycle-camera-view-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.106,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "14.32": {
+  "file": "vehicle-view_dynamic-dynamic-zoom-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "14.33": {
+  "file": "vehicle-view_dynamic-zoom-in-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.117,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "14.34": {
+  "file": "vehicle-view_dynamic-zoom-in-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.059,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "14.35": {
+  "file": "vehicle-view_dynamic-zoom-out-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.066,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "14.36": {
+  "file": "vehicle-view_dynamic-zoom-out-text_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.109,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "15.1": {
+  "file": "vehicle-view_freelook-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.074,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "15.2": {
+  "file": "vehicles-cockpit_close-doors-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.131,
+  "ink_box": [
+   30,
+   4,
+   189,
+   209
+  ]
+ },
+ "15.3": {
+  "file": "vehicles-cockpit_close-doors-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "15.4": {
+  "file": "vehicles-cockpit_cooler-rate-decrease-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1770,
+  "grey_fill": 0.0,
+  "white_ink": 0.105,
+  "ink_box": [
+   30,
+   22,
+   186,
+   201
+  ]
+ },
+ "15.5": {
+  "file": "vehicles-cockpit_cooler-rate-decrease-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "15.6": {
+  "file": "vehicles-cockpit_cooler-rate-increase-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2014,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   30,
+   9,
+   186,
+   209
+  ]
+ },
+ "15.7": {
+  "file": "vehicles-cockpit_cooler-rate-increase-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.088,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "15.8": {
+  "file": "vehicles-cockpit_light-on-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.952,
+  "white_ink": 0.04,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "15.9": {
+  "file": "vehicles-cockpit_light-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.04,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "15.10": {
+  "file": "vehicles-cockpit_lock-doors-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.132,
+  "ink_box": [
+   30,
+   4,
+   189,
+   209
+  ]
+ },
+ "15.11": {
+  "file": "vehicles-cockpit_lock-doors-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.088,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "15.12": {
+  "file": "vehicles-cockpit_lock-port.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.071,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "15.13": {
+  "file": "vehicles-cockpit_lock-unlock-port-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.12,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "15.14": {
+  "file": "vehicles-cockpit_lock_all_ports-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.138,
+  "ink_box": [
+   30,
+   4,
+   189,
+   209
+  ]
+ },
+ "15.15": {
+  "file": "vehicles-cockpit_open-close-doors-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.143,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "15.16": {
+  "file": "vehicles-cockpit_open-doors-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.125,
+  "ink_box": [
+   30,
+   4,
+   189,
+   209
+  ]
+ },
+ "15.17": {
+  "file": "vehicles-cockpit_open-dorrs-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "15.18": {
+  "file": "vehicles-cockpit_self-destruct.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 9350,
+  "grey_fill": 0.014,
+  "white_ink": 0.368,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "15.19": {
+  "file": "vehicles-cockpit_unlock-doors-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.14,
+  "ink_box": [
+   30,
+   4,
+   189,
+   209
+  ]
+ },
+ "15.20": {
+  "file": "vehicles-cockpit_unlock-doors-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.097,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "15.21": {
+  "file": "vehicles-cockpit_unlock-port.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "15.22": {
+  "file": "vehicles-cockpit_unlock_all_ports-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.147,
+  "ink_box": [
+   30,
+   4,
+   189,
+   209
+  ]
+ },
+ "15.23": {
+  "file": "vehicles-missiles_bombs-impact-point_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.127,
+  "ink_box": [
+   30,
+   4,
+   189,
+   209
+  ]
+ },
+ "15.24": {
+  "file": "vehicles-missiles_bombs-impact-point_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "15.25": {
+  "file": "vehicles-missiles_cinematic-cam_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.125,
+  "ink_box": [
+   46,
+   4,
+   176,
+   209
+  ]
+ },
+ "15.26": {
+  "file": "vehicles-missiles_cinematic-cam_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "15.27": {
+  "file": "vehicles-missiles_cycle-prev-missile_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.085,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "15.28": {
+  "file": "vehicles-missiles_cycle_next-missile_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "15.29": {
+  "file": "vehicles-missiles_decrease-hud_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.037,
+  "ink_box": [
+   46,
+   55,
+   169,
+   209
+  ]
+ },
+ "15.30": {
+  "file": "vehicles-missiles_decrease-hud_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.085,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "15.31": {
+  "file": "vehicles-missiles_decrease-number-missile.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.107,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "15.32": {
+  "file": "vehicles-missiles_decrease-number_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1770,
+  "grey_fill": 0.0,
+  "white_ink": 0.053,
+  "ink_box": [
+   49,
+   21,
+   169,
+   209
+  ]
+ },
+ "15.33": {
+  "file": "vehicles-missiles_hud-reset_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "15.34": {
+  "file": "vehicles-missiles_hud-reset_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "15.35": {
+  "file": "vehicles-missiles_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.162,
+  "ink_box": [
+   38,
+   48,
+   185,
+   168
+  ]
+ },
+ "15.36": {
+  "file": "vehicles-missiles_increase-hud_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.043,
+  "ink_box": [
+   46,
+   33,
+   169,
+   209
+  ]
+ },
+ "16.1": {
+  "file": "vehicles-missiles_increase-hud_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.083,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "16.2": {
+  "file": "vehicles-missiles_increase-number-missile.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.107,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "16.3": {
+  "file": "vehicles-missiles_increase-number_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 2014,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   49,
+   23,
+   169,
+   209
+  ]
+ },
+ "16.4": {
+  "file": "vehicles-missiles_launch-missile-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   13,
+   4,
+   205,
+   209
+  ]
+ },
+ "16.5": {
+  "file": "vehicles-missiles_next-type_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 210,
+  "grey_fill": 0.0,
+  "white_ink": 0.119,
+  "ink_box": [
+   46,
+   18,
+   172,
+   224
+  ]
+ },
+ "16.6": {
+  "file": "vehicles-missiles_previous-type_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 251,
+  "grey_fill": 0.0,
+  "white_ink": 0.121,
+  "ink_box": [
+   46,
+   18,
+   172,
+   224
+  ]
+ },
+ "16.7": {
+  "file": "vehicles-missiles_reset-number-missiles_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 482,
+  "grey_fill": 0.0,
+  "white_ink": 0.196,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "16.8": {
+  "file": "vehicles-missiles_reset-number-missiles_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.125,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "16.9": {
+  "file": "vehicles-multi-fonction-displays-mfds_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.065,
+  "ink_box": [
+   30,
+   63,
+   193,
+   161
+  ]
+ },
+ "16.10": {
+  "file": "vehicles-multi-fonction-displays-mfds_10.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.077,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.11": {
+  "file": "vehicles-multi-fonction-displays-mfds_2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.069,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.12": {
+  "file": "vehicles-multi-fonction-displays-mfds_3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.069,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.13": {
+  "file": "vehicles-multi-fonction-displays-mfds_4.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 158,
+  "grey_fill": 0.033,
+  "white_ink": 0.068,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.14": {
+  "file": "vehicles-multi-fonction-displays-mfds_5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.07,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.15": {
+  "file": "vehicles-multi-fonction-displays-mfds_6.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.069,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.16": {
+  "file": "vehicles-multi-fonction-displays-mfds_7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.067,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.17": {
+  "file": "vehicles-multi-fonction-displays-mfds_8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.072,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.18": {
+  "file": "vehicles-multi-fonction-displays-mfds_9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.069,
+  "ink_box": [
+   30,
+   65,
+   193,
+   163
+  ]
+ },
+ "16.19": {
+  "file": "vehicles-multi-fonction-displays-mfds_cast-left.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 362,
+  "grey_fill": 0.057,
+  "white_ink": 0.117,
+  "ink_box": [
+   13,
+   12,
+   172,
+   224
+  ]
+ },
+ "16.20": {
+  "file": "vehicles-multi-fonction-displays-mfds_cast-right.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 465,
+  "grey_fill": 0.057,
+  "white_ink": 0.129,
+  "ink_box": [
+   30,
+   12,
+   209,
+   224
+  ]
+ },
+ "16.21": {
+  "file": "vehicles-multi-fonction-displays-mfds_communications.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.125,
+  "ink_box": [
+   30,
+   22,
+   193,
+   209
+  ]
+ },
+ "16.22": {
+  "file": "vehicles-multi-fonction-displays-mfds_configuration.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.037,
+  "white_ink": 0.154,
+  "ink_box": [
+   13,
+   22,
+   205,
+   209
+  ]
+ },
+ "16.23": {
+  "file": "vehicles-multi-fonction-displays-mfds_cycle_backward.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 411,
+  "grey_fill": 0.038,
+  "white_ink": 0.123,
+  "ink_box": [
+   10,
+   22,
+   193,
+   224
+  ]
+ },
+ "16.24": {
+  "file": "vehicles-multi-fonction-displays-mfds_cycle_forward.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 300,
+  "grey_fill": 0.037,
+  "white_ink": 0.12,
+  "ink_box": [
+   30,
+   22,
+   208,
+   224
+  ]
+ },
+ "16.25": {
+  "file": "vehicles-multi-fonction-displays-mfds_diagnostic.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.048,
+  "white_ink": 0.127,
+  "ink_box": [
+   30,
+   22,
+   193,
+   209
+  ]
+ },
+ "16.26": {
+  "file": "vehicles-multi-fonction-displays-mfds_down.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.041,
+  "white_ink": 0.11,
+  "ink_box": [
+   30,
+   22,
+   193,
+   209
+  ]
+ },
+ "16.27": {
+  "file": "vehicles-multi-fonction-displays-mfds_IFCS.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.051,
+  "white_ink": 0.118,
+  "ink_box": [
+   30,
+   22,
+   193,
+   209
+  ]
+ },
+ "16.28": {
+  "file": "vehicles-multi-fonction-displays-mfds_left.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 74,
+  "grey_fill": 0.041,
+  "white_ink": 0.096,
+  "ink_box": [
+   0,
+   22,
+   193,
+   209
+  ]
+ },
+ "16.29": {
+  "file": "vehicles-multi-fonction-displays-mfds_main_mfd-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1738,
+  "grey_fill": 0.033,
+  "white_ink": 0.115,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "16.30": {
+  "file": "vehicles-multi-fonction-displays-mfds_primary.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.109,
+  "ink_box": [
+   30,
+   22,
+   193,
+   209
+  ]
+ },
+ "16.31": {
+  "file": "vehicles-multi-fonction-displays-mfds_resource-network.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 263,
+  "grey_fill": 0.033,
+  "white_ink": 0.122,
+  "ink_box": [
+   30,
+   22,
+   193,
+   224
+  ]
+ },
+ "16.32": {
+  "file": "vehicles-multi-fonction-displays-mfds_right.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 58,
+  "grey_fill": 0.041,
+  "white_ink": 0.112,
+  "ink_box": [
+   30,
+   22,
+   224,
+   209
+  ]
+ },
+ "16.33": {
+  "file": "vehicles-multi-fonction-displays-mfds_scanning.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.033,
+  "white_ink": 0.129,
+  "ink_box": [
+   30,
+   22,
+   193,
+   209
+  ]
+ },
+ "16.34": {
+  "file": "vehicles-multi-fonction-displays-mfds_self-status.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.056,
+  "white_ink": 0.132,
+  "ink_box": [
+   13,
+   22,
+   205,
+   209
+  ]
+ },
+ "16.35": {
+  "file": "vehicles-multi-fonction-displays-mfds_target.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.04,
+  "white_ink": 0.141,
+  "ink_box": [
+   13,
+   22,
+   205,
+   209
+  ]
+ },
+ "16.36": {
+  "file": "vehicles-multi-fonction-displays-mfds_up.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 162,
+  "grey_fill": 0.04,
+  "white_ink": 0.084,
+  "ink_box": [
+   30,
+   0,
+   193,
+   209
+  ]
+ },
+ "17.1": {
+  "file": "vehicles-power-triangle_capacitor_assignment-01-weapon_combined_increase_max.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6547,
+  "grey_fill": 0.093,
+  "white_ink": 0.073,
+  "ink_box": [
+   37,
+   82,
+   224,
+   224
+  ]
+ },
+ "17.2": {
+  "file": "vehicles-power-triangle_capacitor_assignment-02-engine_decrease.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 12220,
+  "grey_fill": 0.246,
+  "white_ink": 0.063,
+  "ink_box": [
+   0,
+   33,
+   224,
+   224
+  ]
+ },
+ "17.3": {
+  "file": "vehicles-power-triangle_capacitor_assignment-03-shield_combined_increase_max.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6547,
+  "grey_fill": 0.093,
+  "white_ink": 0.082,
+  "ink_box": [
+   0,
+   82,
+   206,
+   224
+  ]
+ },
+ "17.4": {
+  "file": "vehicles-power-triangle_capacitor_assignment-04-shield_decrease.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 6022,
+  "grey_fill": 0.0,
+  "white_ink": 0.046,
+  "ink_box": [
+   21,
+   0,
+   224,
+   219
+  ]
+ },
+ "17.5": {
+  "file": "vehicles-power-triangle_capacitor_assignment-05-reset.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 23304,
+  "grey_fill": 0.924,
+  "white_ink": 0.063,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "17.6": {
+  "file": "vehicles-power-triangle_capacitor_assignment-06-weapon_decrease.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6025,
+  "grey_fill": 0.0,
+  "white_ink": 0.045,
+  "ink_box": [
+   0,
+   0,
+   206,
+   219
+  ]
+ },
+ "17.7": {
+  "file": "vehicles-power-triangle_capacitor_assignment-07-info.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3357,
+  "grey_fill": 0.0,
+  "white_ink": 0.113,
+  "ink_box": [
+   32,
+   66,
+   224,
+   188
+  ]
+ },
+ "17.8": {
+  "file": "vehicles-power-triangle_capacitor_assignment-08-engine_combined_increase_max.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 7006,
+  "grey_fill": 0.116,
+  "white_ink": 0.076,
+  "ink_box": [
+   28,
+   0,
+   180,
+   189
+  ]
+ },
+ "17.9": {
+  "file": "vehicles-power-triangle_capacitor_assignment-09-empty.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3354,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "17.10": {
+  "file": "vehicles-salvage_cut-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.099,
+  "ink_box": [
+   46,
+   5,
+   172,
+   209
+  ]
+ },
+ "17.11": {
+  "file": "vehicles-salvage_cycle-focused-modifiers-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.127,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "17.12": {
+  "file": "vehicles-salvage_cycle-focused-modifiers-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "17.13": {
+  "file": "vehicles-salvage_cycle-left-modifiers-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "17.14": {
+  "file": "vehicles-salvage_cycle-left-modifiers-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "17.15": {
+  "file": "vehicles-salvage_cycle-right-modifiers-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.092,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "17.16": {
+  "file": "vehicles-salvage_cycle-right-modifiers-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "17.17": {
+  "file": "vehicles-salvage_cycle-structure-modifiers-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   8,
+   11,
+   216,
+   224
+  ]
+ },
+ "17.18": {
+  "file": "vehicles-salvage_cycle-structure-modifiers-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.13,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "17.19": {
+  "file": "vehicles-salvage_decrease-beam-distance-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "17.20": {
+  "file": "vehicles-salvage_decrease-beam-spacing-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.118,
+  "ink_box": [
+   7,
+   42,
+   216,
+   219
+  ]
+ },
+ "17.21": {
+  "file": "vehicles-salvage_decrease-beam-spacing-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "17.22": {
+  "file": "vehicles-salvage_disintegrate-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.145,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "17.23": {
+  "file": "vehicles-salvage_focus-all-salvage-heads-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.068,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "17.24": {
+  "file": "vehicles-salvage_focus-all-salvage-heads.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.105,
+  "ink_box": [
+   30,
+   32,
+   194,
+   209
+  ]
+ },
+ "17.25": {
+  "file": "vehicles-salvage_focus-disintegration-tool.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.149,
+  "ink_box": [
+   23,
+   9,
+   195,
+   209
+  ]
+ },
+ "17.26": {
+  "file": "vehicles-salvage_focus-disintgrate-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "17.27": {
+  "file": "vehicles-salvage_focus-fracture-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.09,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "17.28": {
+  "file": "vehicles-salvage_focus-fracture-tool.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.166,
+  "ink_box": [
+   23,
+   5,
+   195,
+   209
+  ]
+ },
+ "17.29": {
+  "file": "vehicles-salvage_focus-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.109,
+  "ink_box": [
+   30,
+   24,
+   189,
+   209
+  ]
+ },
+ "17.30": {
+  "file": "vehicles-salvage_focus-left-salvage-heads.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   30,
+   32,
+   189,
+   209
+  ]
+ },
+ "17.31": {
+  "file": "vehicles-salvage_focus-left-salvage-heads_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.052,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "17.32": {
+  "file": "vehicles-salvage_focus-right-salvage-heads.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   30,
+   32,
+   194,
+   209
+  ]
+ },
+ "17.33": {
+  "file": "vehicles-salvage_focus-right-salvage-heads_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.057,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "17.34": {
+  "file": "vehicles-salvage_fracture-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.135,
+  "ink_box": [
+   30,
+   9,
+   189,
+   209
+  ]
+ },
+ "17.35": {
+  "file": "vehicles-salvage_free-gimball-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.127,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "17.36": {
+  "file": "vehicles-salvage_gimball-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   30,
+   3,
+   189,
+   209
+  ]
+ },
+ "18.1": {
+  "file": "vehicles-salvage_gimball-on-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.945,
+  "white_ink": 0.047,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "18.2": {
+  "file": "vehicles-salvage_gimball-reset-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.096,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "18.3": {
+  "file": "vehicles-salvage_gimball-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.047,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "18.4": {
+  "file": "vehicles-salvage_increase-beam-distance-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.091,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "18.5": {
+  "file": "vehicles-salvage_increase-beam-spacing-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 5,
+  "grey_fill": 0.0,
+  "white_ink": 0.122,
+  "ink_box": [
+   17,
+   42,
+   220,
+   224
+  ]
+ },
+ "18.6": {
+  "file": "vehicles-salvage_increase-beam-spacing-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.096,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "18.7": {
+  "file": "vehicles-salvage_nudge-tool.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.092,
+  "ink_box": [
+   46,
+   0,
+   172,
+   209
+  ]
+ },
+ "18.8": {
+  "file": "vehicles-salvage_salvage-beam-axis-toggle-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.125,
+  "ink_box": [
+   46,
+   1,
+   172,
+   209
+  ]
+ },
+ "18.9": {
+  "file": "vehicles-salvage_salvage-beam-axis-toggle-on-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "18.10": {
+  "file": "vehicles-salvage_salvage-gimball-reset.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "18.11": {
+  "file": "vehicles-salvage_salvage-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.121,
+  "ink_box": [
+   30,
+   2,
+   189,
+   209
+  ]
+ },
+ "18.12": {
+  "file": "vehicles-salvage_toggle-fire-disintegrate-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.161,
+  "ink_box": [
+   30,
+   9,
+   189,
+   209
+  ]
+ },
+ "18.13": {
+  "file": "vehicles-salvage_toggle-fire-disintegrate-tex.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.084,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "18.14": {
+  "file": "vehicles-salvage_toggle-fire-focused-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   30,
+   36,
+   190,
+   209
+  ]
+ },
+ "18.15": {
+  "file": "vehicles-salvage_toggle-fire-focused-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "18.16": {
+  "file": "vehicles-salvage_toggle-fire-fracture-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.12,
+  "ink_box": [
+   30,
+   9,
+   189,
+   209
+  ]
+ },
+ "18.17": {
+  "file": "vehicles-salvage_toggle-fire-fracture-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.08,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "18.18": {
+  "file": "vehicles-salvage_toggle-fire-left-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.075,
+  "ink_box": [
+   34,
+   36,
+   172,
+   209
+  ]
+ },
+ "18.19": {
+  "file": "vehicles-salvage_toggle-fire-left-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.042,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "18.20": {
+  "file": "vehicles-salvage_toggle-fire-right-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   46,
+   36,
+   190,
+   209
+  ]
+ },
+ "18.21": {
+  "file": "vehicles-salvage_toggle-fire-right-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.048,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "18.22": {
+  "file": "vehicles-salvage_tractor-beam-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.122,
+  "ink_box": [
+   30,
+   18,
+   189,
+   209
+  ]
+ },
+ "18.23": {
+  "file": "vehicles-seat-operator-modes-eject-icon-02.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 9350,
+  "grey_fill": 0.013,
+  "white_ink": 0.205,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "18.24": {
+  "file": "vehicles-seat-operator-modes-enter-remote-turret-1_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.147,
+  "ink_box": [
+   30,
+   15,
+   189,
+   209
+  ]
+ },
+ "18.25": {
+  "file": "vehicles-seat-operator-modes-enter-remote-turret-2_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.151,
+  "ink_box": [
+   30,
+   15,
+   189,
+   209
+  ]
+ },
+ "18.26": {
+  "file": "vehicles-seat-operator-modes-enter-remote-turret-3_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.151,
+  "ink_box": [
+   30,
+   15,
+   189,
+   209
+  ]
+ },
+ "18.27": {
+  "file": "vehicles-seat-operator-modes-enter-remote-turret-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.155,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "18.28": {
+  "file": "vehicles-seat-operator-modes-quantum-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "18.29": {
+  "file": "vehicles-seat-operator-modes-set-bomb-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.156,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "18.30": {
+  "file": "vehicles-seat-operator-modes-set-mining-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.149,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "18.31": {
+  "file": "vehicles-seat-operator-modes-set-salvage-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.136,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "18.32": {
+  "file": "vehicles-seat-operator-modes-set-scan-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.14,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "18.33": {
+  "file": "vehicles-seat-operator-modes_bomb-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.136,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "18.34": {
+  "file": "vehicles-seat-operator-modes_cycle-operator-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "18.35": {
+  "file": "vehicles-seat-operator-modes_cycle-operator-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "18.36": {
+  "file": "vehicles-seat-operator-modes_dock-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.16,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "19.1": {
+  "file": "vehicles-seat-operator-modes_dock-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.08,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "19.2": {
+  "file": "vehicles-seat-operator-modes_eject-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1502,
+  "grey_fill": 0.0,
+  "white_ink": 0.111,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "19.3": {
+  "file": "vehicles-seat-operator-modes_eject_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.042,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "19.4": {
+  "file": "vehicles-seat-operator-modes_emergency_exit.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "19.5": {
+  "file": "vehicles-seat-operator-modes_emergencyexit-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.136,
+  "ink_box": [
+   26,
+   8,
+   197,
+   209
+  ]
+ },
+ "19.6": {
+  "file": "vehicles-seat-operator-modes_exit-seat-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.07,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "19.7": {
+  "file": "vehicles-seat-operator-modes_exit-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.034,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "19.8": {
+  "file": "vehicles-seat-operator-modes_flight-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.092,
+  "ink_box": [
+   46,
+   12,
+   172,
+   209
+  ]
+ },
+ "19.9": {
+  "file": "vehicles-seat-operator-modes_flight-mode-icon_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.13,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "19.10": {
+  "file": "vehicles-seat-operator-modes_flight-mode_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.079,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "19.11": {
+  "file": "vehicles-seat-operator-modes_guns-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.15,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "19.12": {
+  "file": "vehicles-seat-operator-modes_guns-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.139,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "19.13": {
+  "file": "vehicles-seat-operator-modes_guns-mode_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "19.14": {
+  "file": "vehicles-seat-operator-modes_look-behind.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.072,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "19.15": {
+  "file": "vehicles-seat-operator-modes_mining-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.177,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "19.16": {
+  "file": "vehicles-seat-operator-modes_mining-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.09,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "19.17": {
+  "file": "vehicles-seat-operator-modes_missile-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.169,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "19.18": {
+  "file": "vehicles-seat-operator-modes_missile-mode-icon_1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.146,
+  "ink_box": [
+   17,
+   15,
+   207,
+   209
+  ]
+ },
+ "19.19": {
+  "file": "vehicles-seat-operator-modes_missile-mode_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "19.20": {
+  "file": "vehicles-seat-operator-modes_qt-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.11,
+  "ink_box": [
+   46,
+   7,
+   172,
+   209
+  ]
+ },
+ "19.21": {
+  "file": "vehicles-seat-operator-modes_quatum-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.058,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "19.22": {
+  "file": "vehicles-seat-operator-modes_remote-turret-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "19.23": {
+  "file": "vehicles-seat-operator-modes_remote-turret1-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.143,
+  "ink_box": [
+   30,
+   8,
+   189,
+   209
+  ]
+ },
+ "19.24": {
+  "file": "vehicles-seat-operator-modes_remote-turret2-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.147,
+  "ink_box": [
+   30,
+   8,
+   189,
+   209
+  ]
+ },
+ "19.25": {
+  "file": "vehicles-seat-operator-modes_remote-turret3-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1502,
+  "grey_fill": 0.0,
+  "white_ink": 0.15,
+  "ink_box": [
+   30,
+   8,
+   189,
+   209
+  ]
+ },
+ "19.26": {
+  "file": "vehicles-seat-operator-modes_salvage-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.141,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "19.27": {
+  "file": "vehicles-seat-operator-modes_salvage-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "19.28": {
+  "file": "vehicles-seat-operator-modes_scan-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.155,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "19.29": {
+  "file": "vehicles-seat-operator-modes_scan-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "19.30": {
+  "file": "vehicles-shields-and-countermeasures_decoy-decrease-size.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   30,
+   41,
+   189,
+   167
+  ]
+ },
+ "19.31": {
+  "file": "vehicles-shields-and-countermeasures_decoy-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.099,
+  "ink_box": [
+   30,
+   12,
+   189,
+   209
+  ]
+ },
+ "19.32": {
+  "file": "vehicles-shields-and-countermeasures_decoy-increase-size.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   30,
+   41,
+   189,
+   177
+  ]
+ },
+ "19.33": {
+  "file": "vehicles-shields-and-countermeasures_decoy-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.046,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "19.34": {
+  "file": "vehicles-shields-and-countermeasures_decrease-decoy-size.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   30,
+   33,
+   186,
+   209
+  ]
+ },
+ "19.35": {
+  "file": "vehicles-shields-and-countermeasures_increase-decoy-size.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.092,
+  "ink_box": [
+   30,
+   33,
+   186,
+   209
+  ]
+ },
+ "19.36": {
+  "file": "vehicles-shields-and-countermeasures_noise-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.112,
+  "ink_box": [
+   30,
+   8,
+   218,
+   209
+  ]
+ },
+ "20.1": {
+  "file": "vehicles-shields-and-countermeasures_noise-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.049,
+  "ink_box": [
+   33,
+   93,
+   189,
+   131
+  ]
+ },
+ "20.2": {
+  "file": "vehicles-shields-and-countermeasures_panic-decoy-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.146,
+  "ink_box": [
+   30,
+   12,
+   189,
+   209
+  ]
+ },
+ "20.3": {
+  "file": "vehicles-shields-and-countermeasures_panic-decoy-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.096,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "20.4": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-1-top.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3711,
+  "grey_fill": 0.158,
+  "white_ink": 0.147,
+  "ink_box": [
+   25,
+   25,
+   224,
+   224
+  ]
+ },
+ "20.5": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-2-front.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6681,
+  "grey_fill": 0.165,
+  "white_ink": 0.115,
+  "ink_box": [
+   0,
+   44,
+   224,
+   224
+  ]
+ },
+ "20.6": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-3-empty.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3365,
+  "grey_fill": 0.0,
+  "white_ink": 0.029,
+  "ink_box": [
+   39,
+   39,
+   185,
+   185
+  ]
+ },
+ "20.7": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-4-left.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 6638,
+  "grey_fill": 0.165,
+  "white_ink": 0.116,
+  "ink_box": [
+   44,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.8": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-5-reset.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5200,
+  "grey_fill": 0.344,
+  "white_ink": 0.09,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.9": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-6-right.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6730,
+  "grey_fill": 0.165,
+  "white_ink": 0.116,
+  "ink_box": [
+   0,
+   0,
+   180,
+   224
+  ]
+ },
+ "20.10": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-7-logo.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3515,
+  "grey_fill": 0.0,
+  "white_ink": 0.096,
+  "ink_box": [
+   55,
+   0,
+   171,
+   174
+  ]
+ },
+ "20.11": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-8-back.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 6750,
+  "grey_fill": 0.165,
+  "white_ink": 0.119,
+  "ink_box": [
+   0,
+   0,
+   224,
+   179
+  ]
+ },
+ "20.12": {
+  "file": "vehicles-shields-and-countermeasures_shield-level-9-bottom.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3737,
+  "grey_fill": 0.161,
+  "white_ink": 0.169,
+  "ink_box": [
+   0,
+   0,
+   201,
+   203
+  ]
+ },
+ "20.13": {
+  "file": "vehicles-targeting-lock01.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 336,
+  "grey_fill": 0.0,
+  "white_ink": 0.104,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.14": {
+  "file": "vehicles-targeting-lock02.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 336,
+  "grey_fill": 0.0,
+  "white_ink": 0.108,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.15": {
+  "file": "vehicles-targeting-lock03.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 336,
+  "grey_fill": 0.0,
+  "white_ink": 0.108,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.16": {
+  "file": "vehicles-targeting-lookahead.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "20.17": {
+  "file": "vehicles-targeting_auto-target.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.097,
+  "ink_box": [
+   17,
+   17,
+   207,
+   207
+  ]
+ },
+ "20.18": {
+  "file": "vehicles-targeting_autozoom-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.106,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.19": {
+  "file": "vehicles-targeting_autozoom.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   46,
+   41,
+   172,
+   183
+  ]
+ },
+ "20.20": {
+  "file": "vehicles-targeting_autozoomon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.882,
+  "white_ink": 0.098,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.21": {
+  "file": "vehicles-targeting_locktarget.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 336,
+  "grey_fill": 0.0,
+  "white_ink": 0.109,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.22": {
+  "file": "vehicles-targeting_Lookaheadon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.898,
+  "white_ink": 0.087,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.23": {
+  "file": "vehicles-targeting_pin01.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.085,
+  "ink_box": [
+   17,
+   17,
+   207,
+   207
+  ]
+ },
+ "20.24": {
+  "file": "vehicles-targeting_pin02.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   17,
+   17,
+   207,
+   207
+  ]
+ },
+ "20.25": {
+  "file": "vehicles-targeting_pin03.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   17,
+   17,
+   207,
+   207
+  ]
+ },
+ "20.26": {
+  "file": "vehicles-targeting_pintarget.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   17,
+   17,
+   207,
+   207
+  ]
+ },
+ "20.27": {
+  "file": "vehicles-targeting_remoteturret-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.136,
+  "ink_box": [
+   30,
+   6,
+   189,
+   209
+  ]
+ },
+ "20.28": {
+  "file": "vehicles-targeting_remoteturret.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "20.29": {
+  "file": "vehicles-targeting_remove-current-target.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 492,
+  "grey_fill": 0.0,
+  "white_ink": 0.064,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.30": {
+  "file": "vehicles-targeting_reset.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.31": {
+  "file": "vehicles-targeting_target-tracking.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.32": {
+  "file": "vehicles-targeting_targetlock.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.056,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "20.33": {
+  "file": "vehicles-targeting_targetlockon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17037,
+  "grey_fill": 0.933,
+  "white_ink": 0.056,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.34": {
+  "file": "vehicles-targeting_unlock.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "20.35": {
+  "file": "vehicles-weapons_aim-assist_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.139,
+  "ink_box": [
+   30,
+   8,
+   189,
+   214
+  ]
+ },
+ "20.36": {
+  "file": "vehicles-weapons_cycle-gimbal_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.114,
+  "ink_box": [
+   30,
+   0,
+   189,
+   209
+  ]
+ },
+ "21.1": {
+  "file": "vehicles-weapons_cycle-gimble-mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "21.2": {
+  "file": "vehicles-weapons_cycle_fixed_auto.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.113,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "21.3": {
+  "file": "vehicles-weapons_decrease-convergence-distance-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.099,
+  "ink_box": [
+   30,
+   35,
+   189,
+   209
+  ]
+ },
+ "21.4": {
+  "file": "vehicles-weapons_fire-mode-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 447,
+  "grey_fill": 0.0,
+  "white_ink": 0.17,
+  "ink_box": [
+   30,
+   2,
+   172,
+   224
+  ]
+ },
+ "21.5": {
+  "file": "vehicles-weapons_fire-mode_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.158,
+  "ink_box": [
+   17,
+   11,
+   207,
+   209
+  ]
+ },
+ "21.6": {
+  "file": "vehicles-weapons_gimbal_mode_set_manual_text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "21.7": {
+  "file": "vehicles-weapons_gimble-set_auto.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.083,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "21.8": {
+  "file": "vehicles-weapons_gimble-set_fixed.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.093,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "21.9": {
+  "file": "vehicles-weapons_Gunnery_UI-Magn_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 8,
+  "grey_fill": 0.0,
+  "white_ink": 0.073,
+  "ink_box": [
+   38,
+   0,
+   195,
+   209
+  ]
+ },
+ "21.10": {
+  "file": "vehicles-weapons_HUD-PIP-GIMBALL-Settings.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1521,
+  "grey_fill": 0.0,
+  "white_ink": 0.166,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "21.11": {
+  "file": "vehicles-weapons_increase-convergence-distance-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.107,
+  "ink_box": [
+   30,
+   23,
+   189,
+   209
+  ]
+ },
+ "21.12": {
+  "file": "vehicles-weapons_lock-gimbal_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   46,
+   8,
+   172,
+   209
+  ]
+ },
+ "21.13": {
+  "file": "vehicles-weapons_manual_gimbal_cycle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.133,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "21.14": {
+  "file": "vehicles-weapons_manual_gimbal_lock_vector.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "21.15": {
+  "file": "vehicles-weapons_mouse_mode_vjoy-fps_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.072,
+  "ink_box": [
+   46,
+   13,
+   172,
+   209
+  ]
+ },
+ "21.16": {
+  "file": "vehicles-weapons_pip-combination-type-toggle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   21,
+   24,
+   192,
+   209
+  ]
+ },
+ "21.17": {
+  "file": "vehicles-weapons_pip-lag-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.053,
+  "ink_box": [
+   63,
+   67,
+   156,
+   157
+  ]
+ },
+ "21.18": {
+  "file": "vehicles-weapons_pip-lead-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "21.19": {
+  "file": "vehicles-weapons_pip-precision-fading-toggle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.069,
+  "ink_box": [
+   46,
+   42,
+   172,
+   209
+  ]
+ },
+ "21.20": {
+  "file": "vehicles-weapons_pip-precision-line-toggle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.073,
+  "ink_box": [
+   46,
+   27,
+   172,
+   209
+  ]
+ },
+ "21.21": {
+  "file": "vehicles-weapons_pip_settings.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 1731,
+  "grey_fill": 0.0,
+  "white_ink": 0.092,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "21.22": {
+  "file": "vehicles-weapons_pip_toggle_lead_lag_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.111,
+  "ink_box": [
+   38,
+   32,
+   190,
+   209
+  ]
+ },
+ "21.23": {
+  "file": "vehicles-weapons_precision-target_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.081,
+  "ink_box": [
+   44,
+   13,
+   179,
+   209
+  ]
+ },
+ "21.24": {
+  "file": "vehicles-weapons_reset-convergence-distance-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 88,
+  "grey_fill": 0.0,
+  "white_ink": 0.134,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "21.25": {
+  "file": "vehicles-weapons_set-auto-gimbal_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.041,
+  "white_ink": 0.126,
+  "ink_box": [
+   46,
+   4,
+   176,
+   209
+  ]
+ },
+ "21.26": {
+  "file": "vehicles-weapons_Set-EMPs.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.051,
+  "white_ink": 0.078,
+  "ink_box": [
+   37,
+   1,
+   181,
+   209
+  ]
+ },
+ "21.27": {
+  "file": "vehicles-weapons_set-fixed-gimbal_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.042,
+  "white_ink": 0.135,
+  "ink_box": [
+   30,
+   6,
+   189,
+   209
+  ]
+ },
+ "21.28": {
+  "file": "vehicles-weapons_set-manual-gimbal_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 45,
+  "grey_fill": 0.043,
+  "white_ink": 0.137,
+  "ink_box": [
+   30,
+   6,
+   189,
+   209
+  ]
+ },
+ "21.29": {
+  "file": "vehicles-weapons_set-pip-lag_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   42,
+   32,
+   175,
+   209
+  ]
+ },
+ "21.30": {
+  "file": "vehicles-weapons_set-pip-lead_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.098,
+  "ink_box": [
+   38,
+   32,
+   190,
+   209
+  ]
+ },
+ "21.31": {
+  "file": "vehicles-weapons_Set-QIDs.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.041,
+  "white_ink": 0.088,
+  "ink_box": [
+   43,
+   8,
+   184,
+   209
+  ]
+ },
+ "21.32": {
+  "file": "vehicles-weapons_Set-Quantum-Jammers.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 39,
+  "grey_fill": 0.036,
+  "white_ink": 0.065,
+  "ink_box": [
+   63,
+   0,
+   163,
+   209
+  ]
+ },
+ "21.33": {
+  "file": "vehicles-weapons_Set-Quantum-Snares-Pulse.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.025,
+  "white_ink": 0.093,
+  "ink_box": [
+   46,
+   1,
+   172,
+   209
+  ]
+ },
+ "21.34": {
+  "file": "vehicles-weapons_supress-aim-assist.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "21.35": {
+  "file": "vehicles-weapons_supress-aim-assist_icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.117,
+  "ink_box": [
+   30,
+   9,
+   189,
+   209
+  ]
+ },
+ "21.36": {
+  "file": "vehicles_cockpit_lookbehind.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.115,
+  "ink_box": [
+   41,
+   18,
+   188,
+   209
+  ]
+ },
+ "22.1": {
+  "file": "vehicules-salavage_left_nudge-1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3349,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "22.2": {
+  "file": "vehicules-salavage_left_nudge-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   79,
+   93,
+   142,
+   224
+  ]
+ },
+ "22.3": {
+  "file": "vehicules-salavage_left_nudge-4.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4762,
+  "grey_fill": 0.161,
+  "white_ink": 0.057,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "22.4": {
+  "file": "vehicules-salavage_left_nudge-5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.065,
+  "ink_box": [
+   0,
+   82,
+   208,
+   142
+  ]
+ },
+ "22.5": {
+  "file": "vehicules-salavage_left_nudge-6.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4266,
+  "grey_fill": 0.0,
+  "white_ink": 0.049,
+  "ink_box": [
+   46,
+   82,
+   224,
+   142
+  ]
+ },
+ "22.6": {
+  "file": "vehicules-salavage_left_nudge-8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   46,
+   0,
+   172,
+   131
+  ]
+ },
+ "22.7": {
+  "file": "vehicules-salavage_left_nudge-9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3350,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "22.8": {
+  "file": "vehicules-salavage_right_nudge-4.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4762,
+  "grey_fill": 0.155,
+  "white_ink": 0.063,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "22.9": {
+  "file": "view_3x3_icon-1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3453,
+  "grey_fill": 0.0,
+  "white_ink": 0.088,
+  "ink_box": [
+   85,
+   19,
+   224,
+   224
+  ]
+ },
+ "22.10": {
+  "file": "view_3x3_icon-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.074,
+  "ink_box": [
+   85,
+   67,
+   183,
+   224
+  ]
+ },
+ "22.11": {
+  "file": "view_3x3_icon-3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 825,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   90,
+   10,
+   215,
+   209
+  ]
+ },
+ "22.12": {
+  "file": "view_3x3_icon-4.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4972,
+  "grey_fill": 0.141,
+  "white_ink": 0.083,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "22.13": {
+  "file": "view_3x3_icon-5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   0,
+   85,
+   157,
+   202
+  ]
+ },
+ "22.14": {
+  "file": "view_3x3_icon-6.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4266,
+  "grey_fill": 0.0,
+  "white_ink": 0.073,
+  "ink_box": [
+   67,
+   85,
+   224,
+   196
+  ]
+ },
+ "22.15": {
+  "file": "view_3x3_icon-7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 827,
+  "grey_fill": 0.0,
+  "white_ink": 0.074,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "22.16": {
+  "file": "view_3x3_icon-8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.079,
+  "ink_box": [
+   85,
+   0,
+   182,
+   157
+  ]
+ },
+ "22.17": {
+  "file": "view_3x3_icon-9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3439,
+  "grey_fill": 0.0,
+  "white_ink": 0.09,
+  "ink_box": [
+   0,
+   0,
+   139,
+   205
+  ]
+ },
+ "22.18": {
+  "file": "view_3x3_text-1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3464,
+  "grey_fill": 0.0,
+  "white_ink": 0.065,
+  "ink_box": [
+   46,
+   67,
+   224,
+   224
+  ]
+ },
+ "22.19": {
+  "file": "view_3x3_text-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   30,
+   67,
+   189,
+   224
+  ]
+ },
+ "22.20": {
+  "file": "view_3x3_text-3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 990,
+  "grey_fill": 0.0,
+  "white_ink": 0.087,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "22.21": {
+  "file": "view_3x3_text-4.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4972,
+  "grey_fill": 0.141,
+  "white_ink": 0.083,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "22.22": {
+  "file": "view_3x3_text-5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   0,
+   67,
+   189,
+   157
+  ]
+ },
+ "22.23": {
+  "file": "view_3x3_text-6.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4266,
+  "grey_fill": 0.0,
+  "white_ink": 0.069,
+  "ink_box": [
+   46,
+   67,
+   224,
+   157
+  ]
+ },
+ "22.24": {
+  "file": "view_3x3_text-7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 993,
+  "grey_fill": 0.0,
+  "white_ink": 0.074,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "22.25": {
+  "file": "view_3x3_text-8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   46,
+   0,
+   172,
+   157
+  ]
+ },
+ "22.26": {
+  "file": "view_3x3_text-9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3455,
+  "grey_fill": 0.0,
+  "white_ink": 0.089,
+  "ink_box": [
+   0,
+   0,
+   189,
+   157
+  ]
+ }
+}

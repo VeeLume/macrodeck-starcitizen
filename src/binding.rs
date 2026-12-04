@@ -94,7 +94,7 @@ pub fn fire(cx: &Context, value: &str, phase: Phase) -> Result<(), FireError> {
 }
 
 /// The lowercase words of a search text.
-fn search_words(filter: Option<&str>) -> Vec<String> {
+pub fn search_words(filter: Option<&str>) -> Vec<String> {
     filter
         .unwrap_or_default()
         .split_whitespace()

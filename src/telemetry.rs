@@ -5,7 +5,9 @@
 //! rather than zero. What was seen on LIVE 4.10: `quantum_fuel` and the doors
 //! are never sent; heading and hydrogen read 0 outside the pilot seat;
 //! `coupled` and `cruise` never changed, so neither has a variable. The speed
-//! is wrong in quantum travel and nothing in a frame tells it apart.
+//! is wrong in quantum travel and nothing in a frame tells it apart. The power
+//! block's `weapons` is weapons and mining head together; each weapon's
+//! `powered` follows the weapon switch.
 
 use std::sync::Arc;
 
@@ -277,10 +279,17 @@ const ENTRIES: &[Entry] = &[
         |n| n.vehicle().map(|v| v.lights).into()),
     entry("power-plants", "Power plants", "Whether they are on", Bool,
         |n| n.power().map(|p| p.powerplants).into()),
-    entry("power-engines", "Engine power", "Whether it is on", Bool,
+    entry("power-engines", "Engine power", "Whether the thrusters are powered", Bool,
         |n| n.power().map(|p| p.engines).into()),
-    entry("power-weapons", "Weapon power", "Whether it is on", Bool,
-        |n| n.power().map(|p| p.weapons).into()),
+    entry("power-weapons", "Weapon power", "Whether the seat's weapons are powered", Bool,
+        |n| n.weapons().filter(|w| !w.weapons.is_empty())
+            .map(|w| w.weapons.iter().any(|x| x.powered)).into()),
+    entry("weapons-powered", "Weapons powered", "How many of the seat's weapons are powered", Number("", 0),
+        |n| n.weapons().filter(|w| !w.weapons.is_empty())
+            .map(|w| w.weapons.iter().filter(|x| x.powered).count() as f64).into()),
+    entry("weapons-total", "Weapons", "How many weapons the seat has", Number("", 0),
+        |n| n.weapons().filter(|w| !w.weapons.is_empty())
+            .map(|w| w.weapons.len() as f64).into()),
     entry("power-shields", "Shield power", "Whether the shield generators are on", Bool,
         |n| n.power().map(|p| p.shield_generators).into()),
     entry("power-coolers", "Cooler power", "Whether it is on", Bool,
@@ -342,6 +351,14 @@ fn with_now<R>(cx: &Context, f: impl FnOnce(&Now) -> R) -> Option<R> {
 
 pub fn definitions() -> impl Iterator<Item = VariableDefinition> {
     ENTRIES.iter().map(Entry::definition)
+}
+
+/// What the variable `id` reads right now.
+pub fn value(cx: &Context, id: &str) -> VariableValue {
+    let Some(entry) = ENTRIES.iter().find(|e| e.id == id) else {
+        return VariableValue::Unavailable;
+    };
+    with_now(cx, |now| entry.value(now)).unwrap_or(VariableValue::Unavailable)
 }
 
 /// The variable `id`; `None` when it is not one of these.
@@ -451,6 +468,26 @@ mod tests {
     }
 
     #[test]
+    fn weapon_power_counts_the_seats_weapons() {
+        let mut frame = seated(CrewRole::Pilot);
+        assert_eq!(
+            value("weapons-total", &now(&frame)),
+            VariableValue::Unavailable
+        );
+        let mut weapons = Weapons::default();
+        for powered in [true, false, false] {
+            let mut weapon = sc_dossier::telemetry::Weapon::default();
+            weapon.powered = powered;
+            weapons.weapons.push(weapon);
+        }
+        frame.weapons = Some(weapons);
+        let now = now(&frame);
+        assert_eq!(value("weapons-total", &now), VariableValue::Number(3.0));
+        assert_eq!(value("weapons-powered", &now), VariableValue::Number(1.0));
+        assert_eq!(value("power-weapons", &now), VariableValue::Boolean(true));
+    }
+
+    #[test]
     fn what_only_the_pilot_gets_is_unavailable_elsewhere() {
         let frame = seated(CrewRole::Crew);
         let now = now(&frame);
@@ -498,6 +535,83 @@ mod tests {
         vehicle.flight.as_mut().unwrap().instruments.speed = 200.0;
         assert_eq!(changes.compare(&now(&frame), false), ["lights"]);
         assert_eq!(changes.compare(&now(&frame), true), ["speed"]);
+    }
+
+    /// Prints the game's raw telemetry, one `path = value` line per field
+    /// whenever it changes: what the game sends, before the plugin reads it.
+    /// `SC_PROBE` narrows it to paths containing one of its comma-separated
+    /// words, e.g. `power,weapons`. Runs until stopped (Ctrl-C).
+    #[test]
+    #[ignore = "needs the game"]
+    fn probe_live() {
+        use std::collections::BTreeMap;
+        use std::ops::ControlFlow;
+
+        use sc_dossier::telemetry::{self, Status};
+        use serde_json::Value;
+
+        fn flatten(path: String, value: Value, out: &mut BTreeMap<String, String>) {
+            match value {
+                Value::Object(map) => {
+                    for (key, v) in map {
+                        let path = if path.is_empty() {
+                            key
+                        } else {
+                            format!("{path}.{key}")
+                        };
+                        flatten(path, v, out);
+                    }
+                }
+                Value::Array(items) => {
+                    out.insert(format!("{path}.len"), items.len().to_string());
+                    for (i, v) in items.into_iter().enumerate() {
+                        flatten(format!("{path}[{i}]"), v, out);
+                    }
+                }
+                other => {
+                    out.insert(path, other.to_string());
+                }
+            }
+        }
+
+        let only: Vec<String> = std::env::var("SC_PROBE")
+            .unwrap_or_default()
+            .split(',')
+            .map(|w| w.trim().to_lowercase())
+            .filter(|w| !w.is_empty())
+            .collect();
+        let mut last: BTreeMap<String, String> = BTreeMap::new();
+        let handle = telemetry::spawn(telemetry::DEFAULT_ADDR, move |status| {
+            let frame = match status {
+                Status::Frame(frame) => frame,
+                other => {
+                    println!("-- {other:?}");
+                    return ControlFlow::Continue(());
+                }
+            };
+            let mut now = BTreeMap::new();
+            flatten(
+                String::new(),
+                serde_json::to_value(&*frame).unwrap(),
+                &mut now,
+            );
+            let wanted = |path: &str| {
+                let path = path.to_lowercase();
+                only.is_empty() || only.iter().any(|w| path.contains(w))
+            };
+            for (path, value) in &now {
+                if wanted(path) && last.get(path) != Some(value) {
+                    println!("{path} = {value}");
+                }
+            }
+            for path in last.keys().filter(|p| !now.contains_key(*p) && wanted(p)) {
+                println!("{path} = (gone)");
+            }
+            last = now;
+            ControlFlow::Continue(())
+        })
+        .expect("telemetry thread");
+        handle.join().unwrap();
     }
 
     /// Replays a probe-game-telemetry capture (`SC_CAPTURE=<frames-*.bin>`)
