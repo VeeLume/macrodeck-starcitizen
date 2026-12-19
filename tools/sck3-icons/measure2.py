@@ -1,9 +1,8 @@
 import json, os, sys
 from PIL import Image
-# The white icons of the SCK3 pack: its folder Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white.
-SRC = os.environ["SCK3_ICONS"]
+from sck3 import src  # the pack's pictures, from SCK3_ICONS
 idx = json.load(open("index.json"))
-def im(l): return Image.open(os.path.join(SRC, idx[l])).convert("RGBA").crop((0, 0, 288, 288))
+def im(l): return Image.open(src(idx[l])).convert("RGBA").crop((0, 0, 288, 288))
 def runs(vals):
     out=[];s=None
     for i,v in enumerate(vals+[0]):

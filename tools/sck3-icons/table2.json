@@ -284,6 +284,7 @@
  "player::toggleAttachHelmet": {
   "default": "icon",
   "icons": [
+   "onfoot.helmet-belt",
    "onfoot.helmet",
    "onfoot.helmet-off"
   ],
@@ -296,7 +297,8 @@
   "default": "icon",
   "icons": [
    "onfoot.helmet",
-   "onfoot.helmet-off"
+   "onfoot.helmet-off",
+   "onfoot.helmet-belt"
   ],
   "on": [
    "onfoot.helmet-on"
@@ -310,6 +312,14 @@
   ],
   "on": [],
   "text": "FLASH\nLIGHT"
+ },
+ "player::toggle_lowered": {
+  "default": "icon",
+  "icons": [
+   "onfoot.weapon-stance"
+  ],
+  "on": [],
+  "text": null
  },
  "player::v_starmap": {
   "default": "icon",
@@ -508,6 +518,18 @@
   "on": [],
   "text": "CRY"
  },
+ "player_emotes::emote_cs_forward": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "FORWARD"
+ },
+ "player_emotes::emote_cs_left": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "LEFT"
+ },
  "player_emotes::emote_cs_no": {
   "default": "icon",
   "icons": [
@@ -515,6 +537,18 @@
   ],
   "on": [],
   "text": "NO"
+ },
+ "player_emotes::emote_cs_right": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "RIGHT"
+ },
+ "player_emotes::emote_cs_stop": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "STOP"
  },
  "player_emotes::emote_cs_yes": {
   "default": "icon",
@@ -752,6 +786,32 @@
   "on": [],
   "text": "HEAD\nTRACK\nRCNTR"
  },
+ "player_input_optical_tracking::hmd_lens_display_toggle": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "VR\nVISOR"
+ },
+ "player_input_optical_tracking::hmd_recenter": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "VR\nRCNTR"
+ },
+ "player_input_optical_tracking::hmd_theater_mode_toggle": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "VR\nTHEATER"
+ },
+ "player_input_optical_tracking::hmd_toggle": {
+  "default": "icon",
+  "icons": [
+   "voip.vr"
+  ],
+  "on": [],
+  "text": null
+ },
  "seat_general::v_eject": {
   "default": "icon",
   "icons": [
@@ -799,6 +859,30 @@
   ],
   "on": [],
   "text": "ENTER\nREMOT\nTURET\n-3-"
+ },
+ "seat_general::v_light_amplification_off": {
+  "default": "icon",
+  "icons": [
+   "seat.light-amplification"
+  ],
+  "on": [],
+  "text": null
+ },
+ "seat_general::v_light_amplification_on": {
+  "default": "icon",
+  "icons": [
+   "seat.light-amplification"
+  ],
+  "on": [],
+  "text": null
+ },
+ "seat_general::v_light_amplification_toggle": {
+  "default": "icon",
+  "icons": [
+   "seat.light-amplification"
+  ],
+  "on": [],
+  "text": null
  },
  "seat_general::v_operator_mode_cycle_back": {
   "default": "text",
@@ -1874,6 +1958,14 @@
   "on": [],
   "text": "WEAPN"
  },
+ "spaceship_power::v_power_throttle_down": {
+  "default": "icon",
+  "icons": [
+   "power.throttle-minus"
+  ],
+  "on": [],
+  "text": null
+ },
  "spaceship_power::v_power_throttle_max": {
   "default": "icon",
   "icons": [
@@ -1886,6 +1978,14 @@
   "default": "icon",
   "icons": [
    "power.throttle-min"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_power::v_power_throttle_up": {
+  "default": "icon",
+  "icons": [
+   "power.throttle-plus"
   ],
   "on": [],
   "text": null
@@ -2450,6 +2550,14 @@
   "on": [],
   "text": "TGT"
  },
+ "spaceship_view::v_ads_cycle_tracking": {
+  "default": "icon",
+  "icons": [
+   "view.precision-targeting-tracking"
+  ],
+  "on": [],
+  "text": null
+ },
  "spaceship_view::v_ads_hold": {
   "default": "icon",
   "icons": [
@@ -2546,6 +2654,7 @@
   "default": "icon",
   "icons": [
    "weapons.gimbal-mode-cycle",
+   "weapons.aim-mode-cycle",
    "weapons.aim-assist"
   ],
   "on": [],
@@ -2555,10 +2664,27 @@
   "default": "icon",
   "icons": [
    "weapons.aim-assist",
-   "weapons.gimbal-auto"
+   "weapons.gimbal-auto",
+   "weapons.aim-mode-auto"
   ],
   "on": [],
   "text": "GIMBL\nAUTO"
+ },
+ "spaceship_weapons::v_weapon_aim_type_set_painting": {
+  "default": "icon",
+  "icons": [
+   "weapons.aim-mode-painting"
+  ],
+  "on": [],
+  "text": null
+ },
+ "spaceship_weapons::v_weapon_aim_type_set_pip_aiming": {
+  "default": "icon",
+  "icons": [
+   "weapons.aim-mode-pip"
+  ],
+  "on": [],
+  "text": null
  },
  "spaceship_weapons::v_weapon_convergence_distance_rel_decrease": {
   "default": "icon",
@@ -2586,7 +2712,8 @@
   "default": "icon",
   "icons": [
    "weapons.gimbal-lock",
-   "weapons.gimbal-fixed"
+   "weapons.gimbal-fixed",
+   "weapons.gimbal-state"
   ],
   "on": [],
   "text": "GIMBL\nFIXED"
@@ -2600,8 +2727,9 @@
   "text": "GIMBL\nMNUAL"
  },
  "spaceship_weapons::v_weapon_gimbals_state_toggle": {
-  "default": "text",
+  "default": "icon",
   "icons": [
+   "weapons.gimbal-state",
    "weapons.gimbal-mode-cycle",
    "weapons.gimbal-lock"
   ],
@@ -2834,6 +2962,7 @@
  "turret_advanced::turret_esp_hold": {
   "default": "icon",
   "icons": [
+   "turret.esp-hold",
    "turret.esp"
   ],
   "on": [],
@@ -2846,6 +2975,12 @@
   ],
   "on": [],
   "text": "TURET\nESP"
+ },
+ "turret_advanced::turret_limiter_abs": {
+  "default": "text",
+  "icons": [],
+  "on": [],
+  "text": "TURET\nSPEED\nLIMIT\nABS"
  },
  "turret_advanced::turret_limiter_rel_decrease": {
   "default": "text",
@@ -2885,8 +3020,25 @@
  "turret_movement::turret_mouse_mode_cycle": {
   "default": "icon",
   "icons": [
+   "turret.mouse-mode-cycle",
    "turret.mouse-mode",
    "weapons.mouse-mode"
+  ],
+  "on": [],
+  "text": null
+ },
+ "turret_movement::turret_mouse_mode_set_1to1": {
+  "default": "icon",
+  "icons": [
+   "turret.mouse-mode-relative"
+  ],
+  "on": [],
+  "text": null
+ },
+ "turret_movement::turret_mouse_mode_set_pointer": {
+  "default": "icon",
+  "icons": [
+   "turret.mouse-mode-pointer"
   ],
   "on": [],
   "text": null
@@ -2894,6 +3046,7 @@
  "turret_movement::turret_mouse_mode_set_vjoy": {
   "default": "icon",
   "icons": [
+   "turret.mouse-mode-vjoy",
    "turret.mouse-mode"
   ],
   "on": [],
@@ -2928,7 +3081,8 @@
   "default": "icon",
   "icons": [
    "turret.mouse-mode",
-   "weapons.mouse-mode"
+   "weapons.mouse-mode",
+   "turret.mouse-mode-cycle"
   ],
   "on": [],
   "text": null
@@ -2964,6 +3118,14 @@
   ],
   "on": [],
   "text": "LOCK\nPITCH\nYAW"
+ },
+ "vehicle_driver::v_mgv_switch_brake_on_idle": {
+  "default": "icon",
+  "icons": [
+   "flight.auto-brake-idle"
+  ],
+  "on": [],
+  "text": null
  },
  "vehicle_driver::v_view_dynamic_zoom_abs_toggle": {
   "default": "text",

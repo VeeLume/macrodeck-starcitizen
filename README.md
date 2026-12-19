@@ -145,11 +145,12 @@ $env:SC_PROBE = 'power,weapons'; cargo test probe_live -- --ignored --nocapture
 ```
 
 Rebuild the bundled icon pack from the SCK3 download (Python with Pillow, e.g. through `uv`).
-`SCK3_ICONS` is the pack's white icon folder; `merge2.py` turns the reviewed sheets in
-`out2/` into `styled.json` and the action table `table2.json`:
+`SCK3_ICONS` lists the pack's white icon folders, 4.0.1 first, then v3.0 for the icons 4.0.1
+dropped; `merge2.py` turns the reviewed sheets in `out2/` into `styled.json` and the action table
+`table2.json`:
 
 ```powershell
-$env:SCK3_ICONS = '<SCK3 folder>\Icons\SCK3_4-0-1_Icons_byKVT_V2_ffffff_white'; cd tools\sck3-icons; uv run --with pillow python merge2.py; uv run --with pillow python build_pack.py ..\..\bundle\icon-packs\sck3.macroDeckIconPack
+$env:SCK3_ICONS = '<SCK3 4.0.1>\Icons\SCK3_4-0-1_Icons_byKVT_V2_ffffff_white;<SCK3_IconPack_v3-0-260212_white_original>'; cd tools\sck3-icons; uv run --with pillow python merge2.py; uv run --with pillow python build_pack.py ..\..\bundle\icon-packs\sck3.macroDeckIconPack
 ```
 
 Replay a telemetry capture of sc-grpc's `probe-game-telemetry` through the variables:

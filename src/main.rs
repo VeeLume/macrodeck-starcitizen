@@ -33,6 +33,9 @@ fn main() -> anyhow::Result<()> {
         HookEvent::SessionOpened { .. } | HookEvent::ConfigChanged => {
             faces::spawn_load_settings(cx);
         }
+        HookEvent::IconPacksReady { .. } => {
+            faces::spawn_map_icons(cx);
+        }
         _ => {}
     });
 

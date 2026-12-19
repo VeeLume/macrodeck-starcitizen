@@ -12,8 +12,12 @@ use crate::state::Bindings;
 
 /// Separates map and action in the stored value: `spaceship_general::v_eject`.
 pub const SEPARATOR: &str = "::";
-/// The most options one answer carries; typing narrows the list.
-const MAX_OPTIONS: usize = 250;
+/// The most bytes of options one answer carries. A plugin message may be
+/// 256 KiB (`ProtocolLimits.MaxMessageBytes`); the rest is room for the
+/// envelope. All of a game's actions fit; past this, typing narrows the list.
+const MAX_OPTIONS_BYTES: usize = 192 * 1024;
+/// The JSON around one option: `{"value":"","label":""},`.
+const OPTION_OVERHEAD_BYTES: usize = 24;
 
 /// The game action a stored value names, in the loaded bindings.
 pub fn find<'a>(loaded: &'a LoadedBindings, value: &str) -> Option<&'a GameAction> {
@@ -128,46 +132,14 @@ pub fn counts(loaded: &LoadedBindings) -> (usize, usize) {
         })
 }
 
-/// One option per category label, in the order the game's keybinding
-/// settings show them (`defaultProfile.xml` order, a label placed where it
-/// first appears). Maps that share a label (the game splits some categories)
-/// become one option whose value lists their names, comma-separated: stable
-/// across languages, unlike the label.
-pub fn category_options(loaded: &LoadedBindings, filter: Option<&str>) -> Vec<(String, String)> {
+/// `(value, label)` for every visible action matching all words of `filter`
+/// (in its name, category or bind), in the game's settings order.
+pub fn binding_options(loaded: &LoadedBindings, filter: Option<&str>) -> Vec<(String, String)> {
     let words = search_words(filter);
-    let mut by_label: Vec<(String, Vec<&str>)> = Vec::new();
-    for map in visible_maps(loaded) {
-        let label = map_label(map, &loaded.locale);
-        match by_label.iter_mut().find(|(l, _)| *l == label) {
-            Some((_, names)) => names.push(&map.name),
-            None => by_label.push((label, vec![&map.name])),
-        }
-    }
-    by_label
-        .into_iter()
-        .filter(|(label, _)| {
-            let label = label.to_lowercase();
-            words.iter().all(|w| label.contains(w))
-        })
-        .map(|(label, names)| (names.join(","), label))
-        .collect()
-}
-
-/// `(value, label)` for every visible action in `category` (all categories
-/// when `None`) matching all words of `filter`, in the game's settings order.
-pub fn binding_options(
-    loaded: &LoadedBindings,
-    category: Option<&str>,
-    filter: Option<&str>,
-) -> Vec<(String, String)> {
-    let words = search_words(filter);
-    let in_category = |map: &ActionMap| match category {
-        Some(names) => names.split(',').any(|n| n == map.name.as_ref()),
-        None => true,
-    };
     let locale = &loaded.locale;
     let mut options = Vec::new();
-    for map in visible_maps(loaded).filter(|m| in_category(m)) {
+    let mut bytes = 0;
+    for map in visible_maps(loaded) {
         let map_text = map_label(map, locale);
         for action in visible_actions(map) {
             let action_text = action_label(action, locale);
@@ -175,18 +147,17 @@ pub fn binding_options(
                 .executable_binding()
                 .map(format_binding)
                 .unwrap_or_else(|| "no keyboard bind".into());
-            // Within one category the category name is noise.
-            let label = match category {
-                Some(_) => format!("{action_text} ({bind})"),
-                None => format!("{action_text} — {map_text} ({bind})"),
-            };
+            let label = format!("{action_text} — {map_text} ({bind})");
             let haystack =
                 format!("{action_text} {map_text} {bind} {}", action.name).to_lowercase();
             if words.iter().all(|w| haystack.contains(w)) {
-                options.push((format!("{}{SEPARATOR}{}", map.name, action.name), label));
-                if options.len() == MAX_OPTIONS {
+                let value = format!("{}{SEPARATOR}{}", map.name, action.name);
+                bytes += value.len() + label.len() + OPTION_OVERHEAD_BYTES;
+                if bytes > MAX_OPTIONS_BYTES {
+                    tracing::debug!(shown = options.len(), "action list cut at the size limit");
                     return options;
                 }
+                options.push((value, label));
             }
         }
     }
@@ -222,29 +193,16 @@ mod tests {
     }
 
     #[test]
-    fn categories_keep_game_order_merge_shared_labels_and_hide_debug() {
-        let options = category_options(&loaded(), None);
-        assert_eq!(
-            options,
-            vec![
-                ("seat_general,seat_more".to_string(), "Seats".to_string()),
-                ("mining".to_string(), "Mining".to_string()),
-            ]
-        );
-        assert_eq!(category_options(&loaded(), Some("min")).len(), 1);
-    }
-
-    #[test]
-    fn a_category_narrows_the_actions() {
-        let all = binding_options(&loaded(), None, None);
+    fn the_search_matches_name_category_and_bind() {
+        let all = binding_options(&loaded(), None);
         assert_eq!(all.len(), 4, "debug map and _long variants are hidden");
         // What is counted is what can be picked; gamepad-only is unbound.
         assert_eq!(counts(&loaded()), (4, 1));
-        let seats = binding_options(&loaded(), Some("seat_general,seat_more"), None);
+        let seats = binding_options(&loaded(), Some("seats"));
         let values: Vec<&str> = seats.iter().map(|(v, _)| v.as_str()).collect();
         assert_eq!(values, ["seat_general::v_eject", "seat_more::v_exit"]);
-        assert_eq!(seats[0].1, "V Eject (RAlt+Y)");
-        let searched = binding_options(&loaded(), None, Some("eject"));
-        assert_eq!(searched.len(), 1);
+        assert_eq!(seats[0].1, "V Eject — Seats (RAlt+Y)");
+        assert_eq!(binding_options(&loaded(), Some("eject")).len(), 1);
+        assert_eq!(binding_options(&loaded(), Some("ralt+y")).len(), 1);
     }
 }

@@ -15,8 +15,7 @@ import sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The white icons of the SCK3 pack: its folder Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white.
-SRC = os.environ["SCK3_ICONS"]
+from sck3 import src  # the pack's pictures, from SCK3_ICONS
 AREAS = ["camera", "view", "flight", "power", "weapons", "missiles", "defense", "targeting", "scanning",
          "mining", "salvage", "turret", "seat", "mfd", "cockpit", "onfoot", "emote", "social", "mobiglas",
          "voip", "settings", "ui", "nav", "misc", "decor"]
@@ -147,6 +146,31 @@ out = [dict(rows[l], duplicate_of=dupes.get(l)) for l in sorted(rows, key=order)
 json.dump(out, open(os.path.join(HERE, "styled.json"), "w", encoding="utf-8"), indent=1)
 json.dump(table, open(os.path.join(HERE, "table2.json"), "w", encoding="utf-8"), indent=1, sort_keys=True)
 
+
+# What the plugin reads (sc-core embeds it): the decor the plugin draws per bundled icon, and per
+# action its icons, on icons and the text with its decor. A frame the plugin cannot draw ("other")
+# stays in the picture, so the plugin draws none.
+def decor(r):
+    frame = r.get("frame") if r.get("frame") in DRAWN_FRAMES else "none"
+    return {"frame": frame, "ornament": r.get("ornament") or "none", "look": r.get("look") or "plain"}
+
+
+DRAWN_FRAMES = {"full", "open-left", "open-right", "open-top", "open-bottom", "sides"}
+faces_icons = {r["name"]: decor(r) for r in out if r.get("bundle") and not r["duplicate_of"]}
+faces_actions = {}
+for value, t in table.items():
+    text_row = next((r for r in rows.values() if value in r["actions"] and r["label"] not in dupes
+                     and r.get("content") in ("text", "boxed") and r.get("render") == t["text"]), None)
+    faces_actions[value] = {
+        "icons": t["icons"], "on": t["on"], "default": t["default"],
+        "text": dict(decor(text_row), text=t["text"]) if t["text"] else None,
+    }
+missing = {n for f in faces_actions.values() for n in f["icons"] + f["on"]} - set(faces_icons)
+assert not missing, f"table names icons that are not bundled: {sorted(missing)}"
+json.dump({"icons": faces_icons, "actions": faces_actions},
+          open(os.path.join(HERE, "..", "..", "crates", "sc-core", "assets", "sck3-faces.json"), "w",
+               encoding="utf-8"), indent=0, sort_keys=True, ensure_ascii=False)
+
 bundled = [r for r in out if r.get("bundle") and not r["duplicate_of"]]
 print(f"{len(rows)} of {len(index)} icons; bundled {len(bundled)}, duplicates {len(dupes)}")
 for field in ("content", "look", "frame", "ornament"):
@@ -165,7 +189,7 @@ thumbs = {}
 
 def thumb(f):
     if f not in thumbs:
-        im = Image.open(os.path.join(SRC, f)).convert("RGBA").resize((72, 72), Image.LANCZOS)
+        im = Image.open(src(f)).convert("RGBA").resize((72, 72), Image.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, "PNG", optimize=True)
         thumbs[f] = base64.b64encode(buf.getvalue()).decode()

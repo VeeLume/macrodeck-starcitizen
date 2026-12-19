@@ -1,11 +1,10 @@
 """Geometry of SCK3 frames and ornaments: connected parts of each icon outside the text area."""
 import json, os, sys
 from PIL import Image
-# The white icons of the SCK3 pack: its folder Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white.
-SRC = os.environ["SCK3_ICONS"]
+from sck3 import src  # the pack's pictures, from SCK3_ICONS
 idx = json.load(open("index.json"))
 def mask(label):
-    im = Image.open(os.path.join(SRC, idx[label])).convert("RGBA").crop((0, 0, 288, 288))
+    im = Image.open(src(idx[label])).convert("RGBA").crop((0, 0, 288, 288))
     a = im.getchannel("A").load(); rgb = im.load()
     return [[a[x, y] > 128 for x in range(288)] for y in range(288)], im
 def parts(m):

@@ -42,7 +42,9 @@ fn main() -> Result<()> {
     for s in &samples {
         let png = match (&s.image, s.layer) {
             (_, Some(size)) => decor_layer(size, Color::rgba(255, 255, 255, 255), &s.decor)?,
-            (Some(path), None) => decorate_image(&std::fs::read(path)?, style.text_color, &s.decor)?,
+            (Some(path), None) => {
+                decorate_image(&std::fs::read(path)?, style.text_color, &s.decor)?
+            }
             (None, None) => kit.render_decorated(&s.text, style, mode, "", &s.decor)?,
         };
         std::fs::write(out.join(format!("{}.png", s.id)), png)?;

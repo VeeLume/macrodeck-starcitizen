@@ -10,8 +10,7 @@ import sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The white icons of the SCK3 pack: its folder Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white.
-SRC = os.environ["SCK3_ICONS"]
+from sck3 import src  # the pack's pictures, from SCK3_ICONS
 OUT = sys.argv[1]
 rows = json.load(open(os.path.join(HERE, "classified.json"), encoding="utf-8"))
 table = json.load(open(os.path.join(HERE, "table.json"), encoding="utf-8"))
@@ -26,7 +25,7 @@ thumbs = {}
 
 def thumb(f):
     if f not in thumbs:
-        im = Image.open(os.path.join(SRC, f)).convert("RGBA").resize((72, 72), Image.LANCZOS)
+        im = Image.open(src(f)).convert("RGBA").resize((72, 72), Image.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, "PNG", optimize=True)
         thumbs[f] = base64.b64encode(buf.getvalue()).decode()

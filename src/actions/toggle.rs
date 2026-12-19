@@ -11,9 +11,13 @@ use sc_core::toggles::{self, ToggleGroup};
 use serde_json::{Map, Value};
 
 use crate::binding::{self, SEPARATOR};
-use crate::faces::{self, FaceOverrides, FaceSource, Faces, icon_options, look_options};
+use crate::faces::{
+    self, FaceOverrides, FaceSource, Faces, decor_params, icon_name_param, icon_param,
+    is_look_parameter, look_options, table_faces,
+};
 use crate::state::{Bindings, Remembered};
 use crate::systems::{self, Position};
+use sc_core::face::pack::ActionFaces;
 
 #[derive(Default)]
 pub struct Toggle;
@@ -28,7 +32,7 @@ impl Action for Toggle {
     }
 
     fn definition(&self) -> ActionDefinition {
-        ActionDefinition::new("Toggle")
+        let def = ActionDefinition::new("Toggle")
             .description("Switches a Star Citizen system on and off and shows which it is")
             .risk(RiskCategory::Input)
             .param(
@@ -54,26 +58,23 @@ impl Action for Toggle {
                     "Correct sends nothing: for a long press, when the button shows the wrong state",
                 ),
             )
-            .param(
-                Param::dynamic_choice("icon", "Icon")
-                    .searchable()
-                    .placeholder("Rendered label")
-                    .description("An image from the icon folder set up for the plugin"),
-            )
-            .param(
-                Param::dynamic_choice("iconOn", "Icon when on")
-                    .searchable()
-                    .placeholder("Matching on icon")
-                    .description(
-                        "Empty uses the picked icon's on version if the folder has one, else the same icon.",
-                    ),
-            )
+            .param(icon_param(
+                "Empty shows the system's own SCK3 icon, or its state. An SCK3 icon gets the \
+                 frame and look below, and the on fill while the system is on; an icon of \
+                 another pack is shown as it is.",
+            ))
+            .param(icon_name_param())
+            .param(Param::icon("iconOn", "Icon when on").description(
+                "Shown while the system is on, with the frame and look below but no added \
+                 fill. Empty fills the Icon, or shows the system's own on icon.",
+            ))
             .param(
                 Param::text("title", "Title")
                     .placeholder("Auto from the system's state")
-                    .description("Rendered when no icon is picked; \\n breaks the line"),
+                    .description("Rendered when no icon is picked; \\n breaks the line, [WORD] boxes a word"),
             )
-            .param(Param::text("titleOn", "Title when on").placeholder("Same as Title"))
+            .param(Param::text("titleOn", "Title when on").placeholder("Same as Title"));
+        decor_params(def)
             .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
             .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))
             .param(Param::dynamic_choice("font", "Font").placeholder("Style default"))
@@ -93,15 +94,22 @@ impl Action for Toggle {
             return remember(cx, group, !heading_on(cx, group));
         }
         let want = !heading_on(cx, group);
-        let action = match action_for(cx, group, want) {
-            Ok(action) => action,
-            Err(result) => return result,
+        // Where the game's state is unclear, the toggle action is right
+        // either way; Set on could do nothing and leave the button stuck.
+        let unclear = unclear(cx, group);
+        let action = match group.toggle.as_deref().filter(|_| unclear) {
+            Some(toggle) => value(group, toggle),
+            None => match action_for(cx, group, want) {
+                Ok(action) => action,
+                Err(result) => return result,
+            },
         };
         let fired = binding::fire(cx, &action, Phase::Tap);
         tracing::info!(
             group = group.id,
             ?known,
             want,
+            unclear,
             action,
             ok = fired.is_ok(),
             "toggle pressed"
@@ -111,8 +119,9 @@ impl Action for Toggle {
         }
         let result = remember(cx, group, want);
         match known {
-            // The telemetry confirms it. What moves reports that first.
-            Some(_) if !moves(group) => ActionResult::SuccessExpecting(
+            // The telemetry confirms it. What moves reports that first; where
+            // the state was unclear, either may come.
+            Some(_) if !moves(group) && !unclear => ActionResult::SuccessExpecting(
                 state_id(if want { Position::On } else { Position::Off }).into(),
             ),
             _ => result,
@@ -120,8 +129,8 @@ impl Action for Toggle {
     }
 
     fn options(&self, cx: &Context, req: &OptionsRequest) -> OptionsResult {
-        if matches!(req.parameter.as_str(), "style" | "labelMode" | "font") {
-            return look_options(cx, &req.parameter);
+        if is_look_parameter(&req.parameter) {
+            return look_options(cx, &req.parameter, req.filter.as_deref());
         }
         let Some(state) = cx.try_ext::<Bindings>().map(|b| b.snapshot()) else {
             return OptionsResult::default();
@@ -155,16 +164,6 @@ impl Action for Toggle {
                         words.iter().all(|w| label.contains(w))
                     });
                 OptionsResult::new(options)
-            }
-            "icon" | "iconOn" => {
-                let action = req
-                    .str_param("group")
-                    .and_then(toggles::find)
-                    .and_then(|g| {
-                        g.actions()
-                            .find_map(|a| binding::find(loaded, &value(g, a)))
-                    });
-                icon_options(cx, action.map(|a| (&**loaded, a)), filter)
             }
             _ => OptionsResult::default(),
         }
@@ -224,6 +223,13 @@ fn state_id(position: Position) -> &'static str {
 /// Whether the telemetry shows the group's state.
 fn shown_by_game(group: &ToggleGroup) -> bool {
     group.actions().any(|a| systems::is_shown(&value(group, a)))
+}
+
+/// Whether the telemetry shows the group's state but cannot say it right now.
+fn unclear(cx: &Context, group: &ToggleGroup) -> bool {
+    group
+        .actions()
+        .any(|a| systems::is_unclear(cx, &value(group, a)))
 }
 
 /// Whether the telemetry shows the system moving from one state to the other.
@@ -303,21 +309,42 @@ fn face_source(cx: &Context, parameters: &Map<String, Value>) -> Option<FaceSour
     let faces = cx.try_ext::<Faces>()?.snapshot();
     let on = position(cx, group) == Position::On;
     let text = |name: &str| parameters.get(name).and_then(Value::as_str).unwrap_or("");
-    let mut overrides = FaceOverrides::from_parameters(parameters);
-    if on {
-        overrides.icon = faces.icon_when_on(overrides.icon, text("iconOn"));
-        if !text("titleOn").trim().is_empty() {
-            overrides.title = text("titleOn");
-        }
+    let mut overrides = FaceOverrides::from_parameters(parameters, &faces);
+    if on && !text("titleOn").trim().is_empty() {
+        overrides.title = text("titleOn");
     }
-    let face = FaceSource::chosen(&faces, &overrides)
-        .unwrap_or_else(|| FaceSource::text(&faces, group.label(on), &overrides));
+    // While on: the picked or the pack's on picture where there is one, else
+    // the on fill.
+    let on_icon = on && overrides.use_icon(parameters, &faces, "iconOn");
+    let face = match FaceSource::chosen(&faces, &overrides) {
+        Some(face) if on && !on_icon => face.filled(),
+        Some(face) => face,
+        None => group_faces(group)
+            .and_then(|table| {
+                let face = FaceSource::from_table(&faces, table, on, &overrides)?;
+                Some(if on && table.on.is_empty() {
+                    face.filled()
+                } else {
+                    face
+                })
+            })
+            .unwrap_or_else(|| FaceSource::text(&faces, group.label(on), &overrides)),
+    };
     Some(match (faces.settings.toggle_look.as_str(), on) {
         (faces::TOGGLE_LIT, true) => face.lit(&faces),
         (faces::TOGGLE_LIT, false) => face,
         (_, true) => face,
         (_, false) => face.dimmed(),
     })
+}
+
+/// The pack's faces for a system: those of its toggle action, else its on or
+/// off action.
+fn group_faces(group: &ToggleGroup) -> Option<&'static ActionFaces> {
+    [&group.toggle, &group.on, &group.off]
+        .into_iter()
+        .flatten()
+        .find_map(|action| table_faces(&format!("{}{SEPARATOR}{action}", group.map)))
 }
 
 #[cfg(test)]

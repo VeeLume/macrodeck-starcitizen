@@ -148,6 +148,14 @@ pub fn position_of(cx: &Context, action: &str) -> Option<Position> {
     position(&telemetry::value(cx, of(action)?.0.variable))
 }
 
+/// Whether the telemetry cannot say where the system of `map::action` stands
+/// right now, though it shows a state: a press then sends the system's toggle
+/// action, which is right either way. Only the ship's power has such a state.
+pub fn is_unclear(cx: &Context, action: &str) -> bool {
+    of(action).is_some_and(|(system, _)| system.variable == "power-plants")
+        && telemetry::ship_power_unclear(cx)
+}
+
 /// Whether `map::action` only switches its system off.
 pub fn switches_off(action: &str) -> bool {
     of(action).is_some_and(|(_, effect)| effect == Effect::Off)

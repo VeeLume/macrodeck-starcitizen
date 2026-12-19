@@ -7,7 +7,9 @@
 use macrodeck_lib::prelude::*;
 use serde_json::{Map, Value};
 
-use crate::faces::{FaceOverrides, FaceSource, Faces, icon_options, look_options};
+use crate::faces::{
+    FaceOverrides, FaceSource, Faces, decor_params, icon_name_param, icon_param, look_options,
+};
 
 #[derive(Default)]
 pub struct ShowFace;
@@ -22,19 +24,20 @@ impl Action for ShowFace {
     }
 
     fn definition(&self) -> ActionDefinition {
-        ActionDefinition::new("Show icon or text")
+        let def = ActionDefinition::new("Show icon or text")
             .description(
                 "Only a look for the button: an icon or a rendered text. Pressing it does nothing.",
             )
-            .param(
-                Param::dynamic_choice("icon", "Icon")
-                    .searchable()
-                    .placeholder("Rendered text")
-                    .description("An image from the icon folder set up for the plugin"),
-            )
-            .param(Param::text("title", "Text").description(
-                "Rendered when no icon is picked; \\n breaks the line. Variables are not filled in.",
+            .param(icon_param(
+                "An SCK3 icon gets the frame and look below; an icon of another pack is shown \
+                 as it is.",
             ))
+            .param(icon_name_param())
+            .param(Param::text("title", "Text").description(
+                "Rendered when no icon is picked; \\n breaks the line, [WORD] boxes a word. \
+                 Variables are not filled in.",
+            ));
+        decor_params(def)
             .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
             .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))
             .param(Param::dynamic_choice("font", "Font").placeholder("Style default"))
@@ -46,10 +49,7 @@ impl Action for ShowFace {
     }
 
     fn options(&self, cx: &Context, req: &OptionsRequest) -> OptionsResult {
-        match req.parameter.as_str() {
-            "icon" => icon_options(cx, None, req.filter.as_deref()),
-            other => look_options(cx, other),
-        }
+        look_options(cx, &req.parameter, req.filter.as_deref())
     }
 
     fn icon(&self, cx: &Context, parameters: &Map<String, Value>) -> Option<IconSnapshot> {
@@ -68,5 +68,5 @@ impl Action for ShowFace {
 
 fn face_source(cx: &Context, parameters: &Map<String, Value>) -> Option<FaceSource> {
     let faces = cx.try_ext::<Faces>()?.snapshot();
-    FaceSource::chosen(&faces, &FaceOverrides::from_parameters(parameters))
+    FaceSource::chosen(&faces, &FaceOverrides::from_parameters(parameters, &faces))
 }

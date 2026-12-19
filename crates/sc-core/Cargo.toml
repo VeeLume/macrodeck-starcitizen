@@ -22,9 +22,11 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 regex = "1"
 roxmltree = "0.20"
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 toml = "0.8"
 tracing = "0.1"
+# Reads the bundled icon pack; the version sc-holotable already brings in.
+zip = { version = "2", default-features = false, features = ["deflate"] }
 
 [dev-dependencies]
-serde_json = "1"
 tempfile = "3"

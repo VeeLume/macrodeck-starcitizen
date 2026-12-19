@@ -1,14 +1,11 @@
-//! The plugin-wide settings, asked once in a setup flow: the icon folder and
-//! the default key style, label mode and background of faces.
-
-use std::path::Path;
+//! The plugin-wide settings, asked once in a setup flow: the default key
+//! style, label mode and background of faces, and how a Toggle shows its state.
 
 use macrodeck_lib::prelude::*;
-use sc_core::face::icons::list_icon_files;
 
 use crate::faces::{
     BACKGROUND, BACKGROUND_ON, DEFAULT_BACKGROUND, DEFAULT_BACKGROUND_ON, DEFAULT_LABEL_MODE,
-    DEFAULT_STYLE, Faces, ICON_FOLDER, LABEL_MODE, STYLE, TOGGLE_DIM, TOGGLE_LIT, TOGGLE_LOOK,
+    DEFAULT_STYLE, Faces, LABEL_MODE, STYLE, TOGGLE_DIM, TOGGLE_LIT, TOGGLE_LOOK,
 };
 
 const STEP: &str = "faces";
@@ -23,25 +20,11 @@ impl SetupFlow for FaceSetup {
 
     fn submit(
         &mut self,
-        cx: &Context,
+        _cx: &Context,
         _step_id: &str,
-        input: &FlowInput,
+        _input: &FlowInput,
         _flow: &FlowContext,
     ) -> FlowResult {
-        let folder = input.str(ICON_FOLDER).unwrap_or_default().trim();
-        if !folder.is_empty() {
-            let path = Path::new(folder);
-            if !path.is_dir() {
-                return FlowResult::error(step(cx), "The icon folder does not exist.")
-                    .field_error(ICON_FOLDER, "Choose an existing folder.");
-            }
-            if list_icon_files(path).is_empty() {
-                return FlowResult::error(step(cx), "The icon folder holds no images.").field_error(
-                    ICON_FOLDER,
-                    "Choose the folder with the PNG files, e.g. one colour folder of the SCK3 pack.",
-                );
-            }
-        }
         FlowResult::complete("Star Citizen")
     }
 }
@@ -69,13 +52,9 @@ fn step(cx: &Context) -> FlowStep {
     FlowStep::new(STEP)
         .title("Star Citizen button faces")
         .description(
-            "Buttons show the icon you pick for them, or their action's name rendered in the \
-             default style. Fonts, styles and label modes of your own go into \
-             %APPDATA%\\icu.veelume.starcitizen (fonts, styles, labels).",
-        )
-        .field(
-            Param::folder(ICON_FOLDER, "Icon folder")
-                .description("Images named after actions, e.g. one colour folder of the SCK3 icon pack. Leave empty for rendered labels only."),
+            "Buttons show the SCK3 icon you pick for them, else their action's own icon from \
+             the pack or its name, in the default style. Fonts, styles and label modes of your \
+             own go into %APPDATA%\\icu.veelume.starcitizen (fonts, styles, labels).",
         )
         .field(choice(STYLE, "Default style", &styles, DEFAULT_STYLE))
         .field(choice(LABEL_MODE, "Default label mode", &modes, DEFAULT_LABEL_MODE))

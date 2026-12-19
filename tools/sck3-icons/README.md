@@ -1,9 +1,12 @@
 # SCK3 icons
 
-How the 782 icons of the StarCitizen Kommand Kontrol Kit (SCK3, MIT, KVT KORP, see
-`LICENSE-SCK3.txt`) became the plugin's bundled icon pack and its action table. The pictures
-themselves are not in the repository; every script that reads them takes the pack's white icon
-folder from `SCK3_ICONS`. Run them from this folder with Pillow (`uv run --with pillow python …`).
+How the icons of the StarCitizen Kommand Kontrol Kit (SCK3, MIT, KVT KORP, see
+`LICENSE-SCK3.txt`) became the plugin's bundled icon pack and its action table: the 782 of
+release 4.0.1 (sheets 1-22), and 61 more from release v3.0 (sheets 23-24): icons 4.0.1 dropped,
+such as LAMP, the aim modes and the turret mouse modes, plus pixel copies of indexed icons. The
+pictures themselves are not in the repository; every script that reads them finds them through
+`sck3.py`, in the folders `SCK3_ICONS` lists (4.0.1's white folder first, then v3.0's, separated
+by `;`). Run them from this folder with Pillow (`uv run --with pillow python …`).
 
 | File | What it is |
 |------|------------|

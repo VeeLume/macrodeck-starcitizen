@@ -13252,5 +13252,1002 @@
    189,
    157
   ]
+ },
+ "23.1": {
+  "file": "flight-movement_Precision-strafe-3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3347,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "23.2": {
+  "file": "flight-movement_Precision-strafe-7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3350,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "23.3": {
+  "file": "on-foot-all_wipe-visor.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.086,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "23.4": {
+  "file": "social-emote_yes-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   36,
+   21,
+   188,
+   209
+  ]
+ },
+ "23.5": {
+  "file": "social-general-chat-cycle-channel.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.106,
+  "ink_box": [
+   27,
+   27,
+   197,
+   209
+  ]
+ },
+ "23.6": {
+  "file": "social-general-chat-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.079,
+  "ink_box": [
+   27,
+   45,
+   197,
+   209
+  ]
+ },
+ "23.7": {
+  "file": "social-general_respwan.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.052,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "23.8": {
+  "file": "vehicles-salvage_salvage-beam-axis-toggle-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   30,
+   41,
+   189,
+   183
+  ]
+ },
+ "23.9": {
+  "file": "vehicles-weapons_cycle-fire-mode-text.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.077,
+  "ink_box": [
+   46,
+   67,
+   172,
+   157
+  ]
+ },
+ "23.10": {
+  "file": "vehicules-salavage_left_nudge-3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3347,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "23.11": {
+  "file": "vehicules-salavage_left_nudge-7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3350,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "23.12": {
+  "file": "vehicules-salavage_right_nudge-1.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3349,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "23.13": {
+  "file": "vehicules-salavage_right_nudge-2.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.039,
+  "ink_box": [
+   79,
+   93,
+   142,
+   224
+  ]
+ },
+ "23.14": {
+  "file": "vehicules-salavage_right_nudge-3.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3347,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "23.15": {
+  "file": "vehicules-salavage_right_nudge-5.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.065,
+  "ink_box": [
+   0,
+   82,
+   208,
+   142
+  ]
+ },
+ "23.16": {
+  "file": "vehicules-salavage_right_nudge-6.png",
+  "size": [
+   288,
+   289
+  ],
+  "frame": "other",
+  "frame_diff": 4266,
+  "grey_fill": 0.0,
+  "white_ink": 0.049,
+  "ink_box": [
+   46,
+   82,
+   224,
+   142
+  ]
+ },
+ "23.17": {
+  "file": "vehicules-salavage_right_nudge-7.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3350,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "23.18": {
+  "file": "vehicules-salavage_right_nudge-8.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 4262,
+  "grey_fill": 0.0,
+  "white_ink": 0.063,
+  "ink_box": [
+   46,
+   0,
+   172,
+   131
+  ]
+ },
+ "23.19": {
+  "file": "vehicules-salavage_right_nudge-9.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 3350,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": null
+ },
+ "23.20": {
+  "file": "flight-movement_automatic-precision-mode-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.88,
+  "white_ink": 0.098,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "23.21": {
+  "file": "flight-power-all-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.877,
+  "white_ink": 0.109,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "23.22": {
+  "file": "flight-power-engine-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.878,
+  "white_ink": 0.103,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "23.23": {
+  "file": "flight-power-shield-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.877,
+  "white_ink": 0.11,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "23.24": {
+  "file": "flight-power-weapon-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.876,
+  "white_ink": 0.109,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "23.25": {
+  "file": "Ground Vehicle Movement Toggle Auto Braking On Idle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4824,
+  "grey_fill": 0.0,
+  "white_ink": 0.175,
+  "ink_box": [
+   32,
+   0,
+   192,
+   224
+  ]
+ },
+ "23.26": {
+  "file": "lights_light-icon-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.7,
+  "white_ink": 0.283,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "23.27": {
+  "file": "on-foot-all-helmet-toggle_belt.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4915,
+  "grey_fill": 0.05,
+  "white_ink": 0.084,
+  "ink_box": [
+   30,
+   4,
+   189,
+   224
+  ]
+ },
+ "23.28": {
+  "file": "on-foot-all-main-first-weapon-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4788,
+  "grey_fill": 0.0,
+  "white_ink": 0.119,
+  "ink_box": [
+   7,
+   30,
+   217,
+   224
+  ]
+ },
+ "23.29": {
+  "file": "on-foot-all-main-secondary-weapon-icon.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 5182,
+  "grey_fill": 0.0,
+  "white_ink": 0.121,
+  "ink_box": [
+   0,
+   39,
+   224,
+   224
+  ]
+ },
+ "23.30": {
+  "file": "on-foot-all-weapon-stance.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4918,
+  "grey_fill": 0.0,
+  "white_ink": 0.169,
+  "ink_box": [
+   11,
+   16,
+   220,
+   224
+  ]
+ },
+ "23.31": {
+  "file": "seat-power_throttle_decrease.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.078,
+  "ink_box": [
+   13,
+   10,
+   205,
+   193
+  ]
+ },
+ "23.32": {
+  "file": "seat-power_throttle_increase.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   13,
+   10,
+   205,
+   203
+  ]
+ },
+ "23.33": {
+  "file": "social-emote-forward.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.069,
+  "ink_box": [
+   0,
+   93,
+   222,
+   131
+  ]
+ },
+ "23.34": {
+  "file": "social-emote-left.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.029,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "23.35": {
+  "file": "social-emote-right.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.045,
+  "ink_box": [
+   30,
+   93,
+   189,
+   131
+  ]
+ },
+ "23.36": {
+  "file": "social-emote-stop.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.036,
+  "ink_box": [
+   46,
+   93,
+   172,
+   131
+  ]
+ },
+ "24.1": {
+  "file": "starmap.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4935,
+  "grey_fill": 0.0,
+  "white_ink": 0.0,
+  "ink_box": [
+   17,
+   0,
+   206,
+   214
+  ]
+ },
+ "24.2": {
+  "file": "turrent-advanced_turret-esp-icon-hold.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.115,
+  "ink_box": [
+   34,
+   8,
+   181,
+   209
+  ]
+ },
+ "24.3": {
+  "file": "turrent-advanced_turret-esp-icon-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.881,
+  "white_ink": 0.108,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "24.4": {
+  "file": "turret - Speed Limiter Abs.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.164,
+  "ink_box": [
+   30,
+   15,
+   189,
+   209
+  ]
+ },
+ "24.5": {
+  "file": "turret-advanced_turret-speed-limiter-text-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.845,
+  "white_ink": 0.13,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "24.6": {
+  "file": "turret-movement-turret-mouse-mode-cycle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.069,
+  "ink_box": [
+   30,
+   29,
+   189,
+   209
+  ]
+ },
+ "24.7": {
+  "file": "turret-movement-turret-mouse-mode-pointer.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.051,
+  "ink_box": [
+   30,
+   41,
+   189,
+   209
+  ]
+ },
+ "24.8": {
+  "file": "turret-movement-turret-mouse-mode-relative.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.033,
+  "ink_box": [
+   63,
+   41,
+   156,
+   209
+  ]
+ },
+ "24.9": {
+  "file": "turret-movement-turret-mouse-mode-vjoy.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.04,
+  "ink_box": [
+   46,
+   41,
+   172,
+   209
+  ]
+ },
+ "24.10": {
+  "file": "vehicle-mining_module01-text-permanent.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.128,
+  "ink_box": [
+   13,
+   41,
+   205,
+   183
+  ]
+ },
+ "24.11": {
+  "file": "vehicles-seat-operator-modes-light-amplification-LAMP-Off.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.152,
+  "ink_box": [
+   19,
+   10,
+   205,
+   209
+  ]
+ },
+ "24.12": {
+  "file": "vehicles-seat-operator-modes-light-amplification-LAMP-On.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.831,
+  "white_ink": 0.151,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "24.13": {
+  "file": "vehicles-seat-operator-modes-light-amplification-LAMP-toggle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.152,
+  "ink_box": [
+   19,
+   10,
+   205,
+   209
+  ]
+ },
+ "24.14": {
+  "file": "vehicles-view-precision-targeting-toggle-camera-tracking.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.126,
+  "ink_box": [
+   27,
+   13,
+   197,
+   209
+  ]
+ },
+ "24.15": {
+  "file": "vehicles-weapons-aim-mode-cycle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 490,
+  "grey_fill": 0.0,
+  "white_ink": 0.095,
+  "ink_box": [
+   46,
+   9,
+   172,
+   224
+  ]
+ },
+ "24.16": {
+  "file": "vehicles-weapons-aim-mode-set-auto.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.094,
+  "ink_box": [
+   46,
+   32,
+   172,
+   209
+  ]
+ },
+ "24.17": {
+  "file": "vehicles-weapons-aim-mode-set-painting.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.1,
+  "ink_box": [
+   30,
+   32,
+   189,
+   209
+  ]
+ },
+ "24.18": {
+  "file": "vehicles-weapons-aim-mode-set-pip.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.076,
+  "ink_box": [
+   63,
+   32,
+   156,
+   209
+  ]
+ },
+ "24.19": {
+  "file": "vehicles-weapons_gimbal-state-locked-unlocked-toggle-off.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 0,
+  "grey_fill": 0.0,
+  "white_ink": 0.121,
+  "ink_box": [
+   46,
+   8,
+   175,
+   209
+  ]
+ },
+ "24.20": {
+  "file": "vehicles-weapons_gimbal-state-locked-unlocked-toggle-on.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "other",
+  "frame_diff": 17386,
+  "grey_fill": 0.843,
+  "white_ink": 0.141,
+  "ink_box": [
+   0,
+   0,
+   224,
+   224
+  ]
+ },
+ "24.21": {
+  "file": "voice-attack.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "standard",
+  "frame_diff": 398,
+  "grey_fill": 0.0,
+  "white_ink": 0.173,
+  "ink_box": [
+   30,
+   7,
+   189,
+   224
+  ]
+ },
+ "24.22": {
+  "file": "VR - Recenter Device.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.067,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
+ },
+ "24.23": {
+  "file": "VR - Toggle On Off.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.118,
+  "ink_box": [
+   43,
+   16,
+   181,
+   211
+  ]
+ },
+ "24.24": {
+  "file": "VR - Toggle Theater Mode.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.082,
+  "ink_box": [
+   0,
+   67,
+   222,
+   157
+  ]
+ },
+ "24.25": {
+  "file": "VR - Visor Toggle.png",
+  "size": [
+   288,
+   288
+  ],
+  "frame": "none",
+  "frame_diff": 4442,
+  "grey_fill": 0.0,
+  "white_ink": 0.069,
+  "ink_box": [
+   30,
+   67,
+   189,
+   157
+  ]
  }
 }

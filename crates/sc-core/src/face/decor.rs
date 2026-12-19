@@ -37,7 +37,7 @@ const ON_SHADE: f32 = 0.5;
 const BOX_STROKE: f32 = 4.0;
 
 /// Which sides of the frame are drawn.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Frame {
     None,
@@ -53,7 +53,7 @@ pub enum Frame {
 }
 
 /// A drawing over the face that is not text.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Ornament {
     #[default]
@@ -73,7 +73,7 @@ pub enum Ornament {
 }
 
 /// The state a face shows.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Look {
     #[default]
@@ -85,7 +85,7 @@ pub enum Look {
 }
 
 /// Everything drawn around a face's text or picture.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Decor {
     pub frame: Frame,
@@ -175,8 +175,11 @@ impl<'a> Painter<'a> {
             }
             Ornament::Cross => {
                 self.paint(color, |p, px| {
-                    let d = segment(p, (0.0, 0.0), (PACK, PACK))
-                        .min(segment(p, (PACK, 0.0), (0.0, PACK)));
+                    let d = segment(p, (0.0, 0.0), (PACK, PACK)).min(segment(
+                        p,
+                        (PACK, 0.0),
+                        (0.0, PACK),
+                    ));
                     stroke(d, 2.3, px)
                 });
             }
@@ -191,7 +194,11 @@ impl<'a> Painter<'a> {
         let half = BOX_STROKE / 2.0;
         let color = self.color;
         self.paint(color, |p, px| {
-            stroke(rect(p, x0 + half, y0 + half, x1 - half, y1 - half), half, px)
+            stroke(
+                rect(p, x0 + half, y0 + half, x1 - half, y1 - half),
+                half,
+                px,
+            )
         });
     }
 
@@ -249,7 +256,10 @@ fn frame_rect(frame: Frame) -> (f32, f32, f32, f32) {
 /// The four copies of the top-left segment `a`–`b`, one per corner.
 fn mirrored_segment(a: (f32, f32), b: (f32, f32)) -> [((f32, f32), (f32, f32)); 4] {
     let m = |p: (f32, f32), fx: bool, fy: bool| {
-        (if fx { PACK - p.0 } else { p.0 }, if fy { PACK - p.1 } else { p.1 })
+        (
+            if fx { PACK - p.0 } else { p.0 },
+            if fy { PACK - p.1 } else { p.1 },
+        )
     };
     [(false, false), (true, false), (false, true), (true, true)]
         .map(|(fx, fy)| (m(a, fx, fy), m(b, fx, fy)))
@@ -295,9 +305,8 @@ pub(crate) fn blend(dst: &mut Rgba<u8>, color: Color, alpha: f32) {
     }
     let da = f32::from(dst.0[3]) / 255.0;
     let oa = sa + da * (1.0 - sa);
-    let mix = |s: u8, d: u8| {
-        ((f32::from(s) * sa + f32::from(d) * da * (1.0 - sa)) / oa).round() as u8
-    };
+    let mix =
+        |s: u8, d: u8| ((f32::from(s) * sa + f32::from(d) * da * (1.0 - sa)) / oa).round() as u8;
     dst.0 = [
         mix(color.r, dst.0[0]),
         mix(color.g, dst.0[1]),
@@ -360,7 +369,11 @@ mod tests {
             ..Decor::default()
         });
         assert_eq!(img.get_pixel(144, 144).0, [127, 127, 127, 255]);
-        assert_eq!(img.get_pixel(6, 144).0, [255, 255, 255, 255], "the frame stays white");
+        assert_eq!(
+            img.get_pixel(6, 144).0,
+            [255, 255, 255, 255],
+            "the frame stays white"
+        );
         assert_eq!(alpha(&img, 1, 1), 0, "nothing outside the corner");
     }
 
@@ -406,6 +419,9 @@ mod tests {
         assert_eq!(d.frame, Frame::OpenLeft);
         assert_eq!(d.ornament, Ornament::BracketsIn);
         assert_eq!(d.look, Look::On);
-        assert_eq!(serde_json::from_str::<Decor>("{}").unwrap(), Decor::default());
+        assert_eq!(
+            serde_json::from_str::<Decor>("{}").unwrap(),
+            Decor::default()
+        );
     }
 }

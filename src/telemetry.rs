@@ -7,7 +7,8 @@
 //! `coupled` and `cruise` never changed, so neither has a variable. The speed
 //! is wrong in quantum travel and nothing in a frame tells it apart. The power
 //! block's `weapons` is weapons and mining head together; each weapon's
-//! `powered` follows the weapon switch.
+//! `powered` follows the weapon switch. A freshly claimed ship sends
+//! `powerplants` on while its power is off: see [`ship_powered`].
 
 use std::sync::Arc;
 
@@ -64,6 +65,36 @@ impl Telemetry {
     pub fn set(&self, link: Link, frame: Option<Box<Frame>>) -> Link {
         self.0.swap(Arc::new(TelemetryData { link, frame })).link
     }
+}
+
+/// Whether the ship's power is on, as the power switch has it.
+///
+/// `powerplants` alone is wrong for a freshly claimed ship: the game sends it
+/// on (with coolers and life support) while the power is off and nothing else
+/// is powered. Power on powers sensors, shields and weapons. So the power is
+/// on when the plants are and one of the systems that only run with it is
+/// too; the radar switched off in the MFD drops `sensors` alone. Seen on LIVE
+/// 4.10, Pisces and Marauder, 2026-12-06.
+///
+/// With all four switched off in the MFD the frame is the claimed ship's, so
+/// it reads off. Kept that way on purpose: remembering past frames to tell
+/// them apart would be harder to understand than this rule.
+fn ship_powered(power: &Power) -> bool {
+    power.powerplants
+        && (power.sensors || power.shield_generators || power.weapons || power.engines)
+}
+
+/// The power plants run but nothing that needs the ship's power does: a
+/// freshly claimed ship, or one with all of it switched off in the MFD. The
+/// two send the same frame, so the power switch may be either way.
+fn power_unclear(power: &Power) -> bool {
+    power.powerplants && !ship_powered(power)
+}
+
+/// Whether the ship's power switch cannot be told from the last frame: see
+/// [`power_unclear`].
+pub fn ship_power_unclear(cx: &Context) -> bool {
+    with_now(cx, |now| now.power().is_some_and(power_unclear)).unwrap_or(false)
 }
 
 // ── The table ───────────────────────────────────────────────────────────────
@@ -277,8 +308,9 @@ const ENTRIES: &[Entry] = &[
     // Systems
     entry("lights", "Ship lights", "Whether the external lights are on", Bool,
         |n| n.vehicle().map(|v| v.lights).into()),
-    entry("power-plants", "Power plants", "Whether they are on", Bool,
-        |n| n.power().map(|p| p.powerplants).into()),
+    entry("power-plants", "Power plants",
+        "On when the power plants and one of sensors, shields, weapons or thrusters are", Bool,
+        |n| n.power().map(ship_powered).into()),
     entry("power-engines", "Engine power", "Whether the thrusters are powered", Bool,
         |n| n.power().map(|p| p.engines).into()),
     entry("power-weapons", "Weapon power", "Whether the seat's weapons are powered", Bool,
@@ -468,6 +500,27 @@ mod tests {
     }
 
     #[test]
+    fn a_freshly_claimed_ship_is_not_powered() {
+        // What a claimed Pisces sends before its power is switched on.
+        let mut power = Power::default();
+        power.powerplants = true;
+        power.coolers = true;
+        power.life_support = true;
+        assert!(!ship_powered(&power));
+        assert!(power_unclear(&power), "or everything off in the MFD");
+        power.sensors = true;
+        power.shield_generators = true;
+        power.weapons = true;
+        assert!(ship_powered(&power));
+        assert!(!power_unclear(&power));
+        power.sensors = false;
+        assert!(ship_powered(&power), "the radar alone is not the power");
+        power.powerplants = false;
+        assert!(!ship_powered(&power));
+        assert!(!power_unclear(&power), "plants off is plainly off");
+    }
+
+    #[test]
     fn weapon_power_counts_the_seats_weapons() {
         let mut frame = seated(CrewRole::Pilot);
         assert_eq!(
@@ -590,6 +643,13 @@ mod tests {
                 }
             };
             let mut now = BTreeMap::new();
+            // What the plugin reads from it, beside the raw fields.
+            if let Some(power) = frame.vehicle.as_ref().and_then(|v| v.power.as_ref()) {
+                now.insert(
+                    "plugin.power-plants".into(),
+                    ship_powered(power).to_string(),
+                );
+            }
             flatten(
                 String::new(),
                 serde_json::to_value(&*frame).unwrap(),

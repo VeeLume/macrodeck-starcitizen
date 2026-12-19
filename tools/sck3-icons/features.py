@@ -3,18 +3,17 @@ import json, os, sys, collections
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The white icons of the SCK3 pack: its folder Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white.
-SRC = os.environ["SCK3_ICONS"]
+from sck3 import src  # the pack's pictures, from SCK3_ICONS
 W, BAND = 288, 28
 index = json.load(open(os.path.join(HERE, "index.json"), encoding="utf-8"))
-ref = Image.open(os.path.join(SRC, "flight-movement_gear-icon.png")).convert("RGBA").getchannel("A")
+ref = Image.open(src("flight-movement_gear-icon.png")).convert("RGBA").getchannel("A")
 ring_pts = [(x, y) for y in range(W) for x in range(W) if x < BAND or y < BAND or x >= W - BAND or y >= W - BAND]
 inner_box = (BAND + 4, BAND + 4, W - BAND - 4, W - BAND - 4)
 r0 = [ref.getpixel(p) > 128 for p in ring_pts]
 
 out = {}
 for label, f in index.items():
-    im = Image.open(os.path.join(SRC, f)).convert("RGBA")
+    im = Image.open(src(f)).convert("RGBA")
     size = im.size
     im = im.crop((0, 0, W, W))
     a = im.getchannel("A")

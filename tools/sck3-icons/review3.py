@@ -13,8 +13,7 @@ import sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The white icons of the SCK3 pack: its folder Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white.
-SRC = os.environ["SCK3_ICONS"]
+from sck3 import src  # the pack's pictures, from SCK3_ICONS
 rows = {r["label"]: r for r in json.load(open(os.path.join(HERE, "styled.json"), encoding="utf-8"))}
 first = {r["label"]: r for r in json.load(open(os.path.join(HERE, "classified.json"), encoding="utf-8"))}
 uncertain = json.load(open(os.path.join(HERE, "uncertain.json"), encoding="utf-8"))
@@ -36,7 +35,7 @@ def b64(im, size):
 
 
 def original(label, size):
-    return b64(Image.open(os.path.join(SRC, rows[label]["file"])).crop((0, 0, 288, 288)), size)
+    return b64(Image.open(src(rows[label]["file"])).crop((0, 0, 288, 288)), size)
 
 
 def rendered(label, size):

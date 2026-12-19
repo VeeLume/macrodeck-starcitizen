@@ -17,8 +17,8 @@
 
 pub mod abbreviations;
 pub mod decor;
-pub mod icons;
 pub mod label_mode;
+pub mod pack;
 pub mod style;
 
 use std::collections::HashMap;
@@ -43,8 +43,6 @@ use self::style::KeyStyle;
 
 /// Pixels per side of a rendered face.
 pub const FACE_SIZE: u32 = 144;
-/// The most bytes Macro Deck takes for one UI resource.
-pub const MAX_IMAGE_BYTES: usize = 2 * 1024 * 1024;
 
 const DEFAULT_FONT: &[u8] = include_bytes!("../../assets/fonts/UAV-OSD-Sans-Mono.ttf");
 const DEFAULT_STYLE: &str = "default";
@@ -327,25 +325,21 @@ impl FaceKit {
     }
 }
 
-/// An icon file's bytes as a face, unchanged: Macro Deck scales it.
-pub fn icon_face(path: &Path) -> Result<Vec<u8>> {
-    let bytes = std::fs::read(path).with_context(|| format!("read {}", path.display()))?;
-    anyhow::ensure!(
-        bytes.len() <= MAX_IMAGE_BYTES,
-        "{} is larger than 2 MiB",
-        path.display()
-    );
-    Ok(bytes)
-}
-
 /// A picture from the pack (any image type) on what `decor` draws: the on
 /// fill or glow under it, the frame and ornament with it, in `color`. The
-/// picture is scaled to the face; it should carry no frame of its own.
+/// picture is scaled to the face and tinted with `color` (the pack's pictures
+/// are white); it should carry no frame of its own.
 pub fn decorate_image(picture: &[u8], color: Color, decor: &Decor) -> Result<Vec<u8>> {
-    let picture = image::load_from_memory(picture)
+    let mut picture = image::load_from_memory(picture)
         .context("decode picture")?
         .resize_exact(FACE_SIZE, FACE_SIZE, image::imageops::FilterType::Lanczos3)
         .to_rgba8();
+    let tint = [color.r, color.g, color.b];
+    for pixel in picture.pixels_mut() {
+        for (channel, t) in pixel.0.iter_mut().zip(tint) {
+            *channel = ((u16::from(*channel) * u16::from(t)) / 255) as u8;
+        }
+    }
     let mut img = decor_image(FACE_SIZE, color, decor);
     overlay(&mut img, &picture);
     encode_png(&img)

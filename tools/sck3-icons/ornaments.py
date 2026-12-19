@@ -2,8 +2,7 @@
 Icons whose only drawing is the ornament become text the plugin draws."""
 import glob, json, os
 from PIL import Image
-# The white icons of the SCK3 pack: its folder Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white.
-SRC = os.environ["SCK3_ICONS"]
+from sck3 import src  # the pack's pictures, from SCK3_ICONS
 manual = {
     "brackets": ["20.17", "20.23", "20.24", "20.25", "20.26"],
     "brackets-wide": [f"2.{i}" for i in range(1, 10)] + ["14.36"],
@@ -29,7 +28,7 @@ for path in sorted(glob.glob("out2/sheet-*.jsonl")):
         f = json.load(open("index.json"))[r["label"]] if False else None
         file = r.get("file") or json.load(open("index.json"))[r["label"]]
         orn = tag.get(r["label"])
-        if orn is None and r["content"] not in ("tile-part", "decor") and diagonals(os.path.join(SRC, file)):
+        if orn is None and r["content"] not in ("tile-part", "decor") and diagonals(src(file)):
             orn = "diagonals"
         r["ornament"] = orn or "none"
         if r["label"] in to_text and r["content"] in ("glyph-text", "glyph", "text"):

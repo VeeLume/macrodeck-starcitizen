@@ -23,8 +23,7 @@ import zipfile
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The white icons of the SCK3 pack: its folder Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white.
-SRC = os.environ["SCK3_ICONS"]
+from sck3 import src  # the pack's pictures, from SCK3_ICONS
 SIZE = 288
 STAMP = "2026-12-03T00:00:00Z"
 ZIP_TIME = (2026, 12, 3, 0, 0, 0)
@@ -99,7 +98,7 @@ def outside(grown):
 
 
 def picture(row, layer):
-    im = Image.open(os.path.join(SRC, row["file"])).convert("RGBA").crop((0, 0, SIZE, SIZE))
+    im = Image.open(src(row["file"])).convert("RGBA").crop((0, 0, SIZE, SIZE))
     raw = im.tobytes()
     data = [tuple(raw[i:i + 4]) for i in range(0, len(raw), 4)]
     if layer:

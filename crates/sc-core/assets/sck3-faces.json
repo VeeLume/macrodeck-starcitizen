@@ -1,0 +1,7663 @@
+{
+"actions": {
+"default::cam_toggle_cinematic": {
+"default": "icon",
+"icons": [
+"camera.cinema-mode"
+],
+"on": [],
+"text": null
+},
+"default::cycle_chat_lobby": {
+"default": "icon",
+"icons": [
+"social.chat-channel-cycle"
+],
+"on": [],
+"text": null
+},
+"default::focus_on_chat_textinput": {
+"default": "text",
+"icons": [
+"social.chat"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CHAT\nFOCUS"
+}
+},
+"default::notification_accept": {
+"default": "icon",
+"icons": [
+"misc.yes",
+"social.accept"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "ACCEPT"
+}
+},
+"default::notification_decline": {
+"default": "icon",
+"icons": [
+"social.reject"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "REJECT"
+}
+},
+"default::pl_exit": {
+"default": "icon",
+"icons": [
+"seat.exit",
+"seat.exit-seat",
+"seat.exit-seat.alt"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "EXIT\nSEAT"
+}
+},
+"default::respawn": {
+"default": "icon",
+"icons": [
+"onfoot.respawn.alt",
+"onfoot.respawn"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "RSPWN"
+}
+},
+"default::toggle_chat": {
+"default": "icon",
+"icons": [
+"social.chat"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CHAT"
+}
+},
+"default::toggle_contact": {
+"default": "icon",
+"icons": [
+"social.comms",
+"mobiglas.commlink",
+"social.comm-link"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "COMM\nLINK"
+}
+},
+"default::ui_toggle_pause": {
+"default": "icon",
+"icons": [
+"ui.pause"
+],
+"on": [],
+"text": null
+},
+"incapacitated::incapacitatedRespawn": {
+"default": "icon",
+"icons": [
+"onfoot.regenerate"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "REGEN"
+}
+},
+"lights_controller::v_lights": {
+"default": "icon",
+"icons": [
+"cockpit.lights",
+"cockpit.lights-off"
+],
+"on": [
+"cockpit.lights-on"
+],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "LIGHT"
+}
+},
+"lights_controller::v_lights_off": {
+"default": "icon",
+"icons": [
+"cockpit.lights-off",
+"cockpit.lights"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LIGHT"
+}
+},
+"lights_controller::v_lights_on": {
+"default": "text",
+"icons": [
+"cockpit.lights"
+],
+"on": [
+"cockpit.lights-on"
+],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "LIGHT"
+}
+},
+"player::combathealtarget": {
+"default": "icon",
+"icons": [
+"onfoot.medpen-inject-other"
+],
+"on": [],
+"text": null
+},
+"player::customize": {
+"default": "icon",
+"icons": [
+"onfoot.weapon-customize"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CUSTM\nWEAPN"
+}
+},
+"player::downedRevivalRequest": {
+"default": "icon",
+"icons": [
+"onfoot.rescue-request"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "REQST\nRESCU"
+}
+},
+"player::drop": {
+"default": "icon",
+"icons": [
+"onfoot.item-drop"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "DROP\nITEM"
+}
+},
+"player::force_respawn": {
+"default": "icon",
+"icons": [
+"onfoot.respawn",
+"onfoot.respawn.alt"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "RSPWN"
+}
+},
+"player::free_thirdperson_camera": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals",
+"text": "FREE\nVIEW"
+}
+},
+"player::holster": {
+"default": "icon",
+"icons": [
+"onfoot.weapon-holster"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "HOLSTR"
+}
+},
+"player::inspect": {
+"default": "icon",
+"icons": [
+"onfoot.item-inspect"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "INSPC\nITEM"
+}
+},
+"player::melee_AttackSyringeStab": {
+"default": "icon",
+"icons": [
+"onfoot.medpen-inject-other"
+],
+"on": [],
+"text": null
+},
+"player::mobiglas": {
+"default": "icon",
+"icons": [
+"mobiglas.toggle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MOBI\nGLASS"
+}
+},
+"player::pl_hud_open_scoreboard": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SCORE"
+}
+},
+"player::selectUnarmedCombat": {
+"default": "icon",
+"icons": [
+"onfoot.unarmed"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "UNARM"
+}
+},
+"player::select_gadget_pit": {
+"default": "icon",
+"icons": [
+"onfoot.gadget",
+"onfoot.multitool"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "GADGT"
+}
+},
+"player::select_meleeweapon_pit": {
+"default": "icon",
+"icons": [
+"onfoot.melee"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "MELEE"
+}
+},
+"player::select_primary_pit": {
+"default": "icon",
+"icons": [
+"onfoot.weapon-primary"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "MAIN\nWEAPN"
+}
+},
+"player::select_secondary_pit": {
+"default": "icon",
+"icons": [
+"onfoot.weapon-secondary"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SECND\nWEAPN"
+}
+},
+"player::select_sidearm_pit": {
+"default": "icon",
+"icons": [
+"onfoot.weapon-sidearm"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SIDE\nARM"
+}
+},
+"player::ship_recall": {
+"default": "icon",
+"icons": [
+"onfoot.ship-recall"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SHIP\nRCALL"
+}
+},
+"player::throw_overhand": {
+"default": "icon",
+"icons": [
+"onfoot.grenade-throw"
+],
+"on": [],
+"text": null
+},
+"player::throw_underhand": {
+"default": "icon",
+"icons": [
+"onfoot.grenade-throw"
+],
+"on": [],
+"text": null
+},
+"player::toggleAttachHelmet": {
+"default": "icon",
+"icons": [
+"onfoot.helmet-belt",
+"onfoot.helmet",
+"onfoot.helmet-off"
+],
+"on": [
+"onfoot.helmet-on"
+],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "HELMT\nOFF"
+}
+},
+"player::toggleEquipHelmet": {
+"default": "icon",
+"icons": [
+"onfoot.helmet",
+"onfoot.helmet-off",
+"onfoot.helmet-belt"
+],
+"on": [
+"onfoot.helmet-on"
+],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "HELMT\nOFF"
+}
+},
+"player::toggle_flashlight": {
+"default": "icon",
+"icons": [
+"onfoot.flashlight"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "FLASH\nLIGHT"
+}
+},
+"player::toggle_lowered": {
+"default": "icon",
+"icons": [
+"onfoot.weapon-stance"
+],
+"on": [],
+"text": null
+},
+"player::v_starmap": {
+"default": "icon",
+"icons": [
+"mobiglas.starmap"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MAP"
+}
+},
+"player::visor_wipe": {
+"default": "icon",
+"icons": [
+"onfoot.visor-wipe"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "WIPE\nVISOR"
+}
+},
+"player::weapon_auxiliary_action": {
+"default": "icon",
+"icons": [
+"onfoot.weapon-underbarrel"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "UNDER\nBAREL\nACTIO"
+}
+},
+"player::weapon_change_firemode": {
+"default": "icon",
+"icons": [
+"onfoot.weapon-fire-mode",
+"weapons.fire-mode"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "WEAPN\nFIRE\nMODE"
+}
+},
+"player::weapon_zeroing_decrease": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "open-right",
+"look": "plain",
+"ornament": "none",
+"text": "[ZERO]\nWEAPN\n-"
+}
+},
+"player::weapon_zeroing_increase": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "open-left",
+"look": "plain",
+"ornament": "none",
+"text": "[ZERO]\nWEAPN\n+"
+}
+},
+"player_choice::pc_item_secondary": {
+"default": "icon",
+"icons": [
+"onfoot.item-store"
+],
+"on": [],
+"text": null
+},
+"player_choice::pc_pit_emotes": {
+"default": "icon",
+"icons": [
+"emote.menu"
+],
+"on": [],
+"text": null
+},
+"player_choice::pc_pit_inventory": {
+"default": "icon",
+"icons": [
+"mobiglas.inventory"
+],
+"on": [],
+"text": null
+},
+"player_choice::pc_pit_item_drop": {
+"default": "icon",
+"icons": [
+"onfoot.item-drop"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "DROP\nITEM"
+}
+},
+"player_choice::pc_pit_remote_turrets": {
+"default": "icon",
+"icons": [
+"turret.remote"
+],
+"on": [],
+"text": null
+},
+"player_choice::pc_qs_grenades": {
+"default": "icon",
+"icons": [
+"onfoot.grenade-throw"
+],
+"on": [],
+"text": null
+},
+"player_emotes::emote_agree": {
+"default": "icon",
+"icons": [
+"emote.agree"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "AGREE"
+}
+},
+"player_emotes::emote_angry": {
+"default": "icon",
+"icons": [
+"emote.angry"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "ANGRY"
+}
+},
+"player_emotes::emote_atease": {
+"default": "icon",
+"icons": [
+"emote.at-ease"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "AT\nEASE"
+}
+},
+"player_emotes::emote_attention": {
+"default": "icon",
+"icons": [
+"emote.attention"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "ATTEN-\nTION"
+}
+},
+"player_emotes::emote_blah": {
+"default": "icon",
+"icons": [
+"emote.blah"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "BLAH"
+}
+},
+"player_emotes::emote_bored": {
+"default": "icon",
+"icons": [
+"emote.bored"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "BORED"
+}
+},
+"player_emotes::emote_bow": {
+"default": "icon",
+"icons": [
+"emote.bow"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "BOW"
+}
+},
+"player_emotes::emote_burp": {
+"default": "icon",
+"icons": [
+"emote.burp"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "BURP"
+}
+},
+"player_emotes::emote_cheer": {
+"default": "icon",
+"icons": [
+"emote.cheer"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CHEER"
+}
+},
+"player_emotes::emote_chicken": {
+"default": "icon",
+"icons": [
+"emote.chicken"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CHICKEN"
+}
+},
+"player_emotes::emote_clap": {
+"default": "icon",
+"icons": [
+"emote.clap"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CLAP"
+}
+},
+"player_emotes::emote_come": {
+"default": "icon",
+"icons": [
+"emote.come"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "COME"
+}
+},
+"player_emotes::emote_cry": {
+"default": "icon",
+"icons": [
+"emote.cry"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CRY"
+}
+},
+"player_emotes::emote_cs_forward": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "FORWARD"
+}
+},
+"player_emotes::emote_cs_left": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LEFT"
+}
+},
+"player_emotes::emote_cs_no": {
+"default": "icon",
+"icons": [
+"misc.no"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "NO"
+}
+},
+"player_emotes::emote_cs_right": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "RIGHT"
+}
+},
+"player_emotes::emote_cs_stop": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "STOP"
+}
+},
+"player_emotes::emote_cs_yes": {
+"default": "icon",
+"icons": [
+"misc.yes"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "YES"
+}
+},
+"player_emotes::emote_dance": {
+"default": "icon",
+"icons": [
+"emote.dance"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "DANCE"
+}
+},
+"player_emotes::emote_disagree": {
+"default": "icon",
+"icons": [
+"emote.disagree",
+"misc.no"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "DISA-\nGREE"
+}
+},
+"player_emotes::emote_failure": {
+"default": "icon",
+"icons": [
+"emote.failure"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "FAILURE"
+}
+},
+"player_emotes::emote_flex": {
+"default": "icon",
+"icons": [
+"emote.flex"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "FLEX"
+}
+},
+"player_emotes::emote_flirt": {
+"default": "icon",
+"icons": [
+"emote.flirt"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "FLIRT"
+}
+},
+"player_emotes::emote_gasp": {
+"default": "icon",
+"icons": [
+"emote.gasp"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "GASP"
+}
+},
+"player_emotes::emote_gloat": {
+"default": "icon",
+"icons": [
+"emote.gloat"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "GLOAT"
+}
+},
+"player_emotes::emote_greet": {
+"default": "icon",
+"icons": [
+"emote.greet"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "GREET"
+}
+},
+"player_emotes::emote_laugh": {
+"default": "icon",
+"icons": [
+"emote.laugh"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LAUGH"
+}
+},
+"player_emotes::emote_launch": {
+"default": "icon",
+"icons": [
+"emote.launch"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CONFIRM\nLAUNCH"
+}
+},
+"player_emotes::emote_point": {
+"default": "icon",
+"icons": [
+"emote.point"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "POINT"
+}
+},
+"player_emotes::emote_rude": {
+"default": "icon",
+"icons": [
+"emote.rude"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "RUDE"
+}
+},
+"player_emotes::emote_salute": {
+"default": "icon",
+"icons": [
+"emote.salute"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SALUTE"
+}
+},
+"player_emotes::emote_sit": {
+"default": "icon",
+"icons": [
+"emote.sit"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SIT"
+}
+},
+"player_emotes::emote_sleep": {
+"default": "icon",
+"icons": [
+"emote.sleep"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SLEEP"
+}
+},
+"player_emotes::emote_smell": {
+"default": "icon",
+"icons": [
+"emote.smell"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SMELL"
+}
+},
+"player_emotes::emote_taunt": {
+"default": "icon",
+"icons": [
+"emote.taunt"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "TAUNT"
+}
+},
+"player_emotes::emote_threaten": {
+"default": "icon",
+"icons": [
+"emote.threaten"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "THREAT-\nEN"
+}
+},
+"player_emotes::emote_wait": {
+"default": "icon",
+"icons": [
+"emote.wait"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "WAIT"
+}
+},
+"player_emotes::emote_wave": {
+"default": "icon",
+"icons": [
+"emote.wave"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "WAVE"
+}
+},
+"player_emotes::emote_whistle": {
+"default": "icon",
+"icons": [
+"emote.whistle"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "WHISTLE"
+}
+},
+"player_input_optical_tracking::foip_cyclechannel": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nAUDIO\nCHAN"
+}
+},
+"player_input_optical_tracking::foip_pushtotalk": {
+"default": "icon",
+"icons": [
+"voip.push-to-talk",
+"voip.push-to-talk.alt"
+],
+"on": [],
+"text": null
+},
+"player_input_optical_tracking::foip_pushtotalk_proximity": {
+"default": "icon",
+"icons": [
+"voip.push-to-talk-proximity"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "VOIP\nPTT\nPROX"
+}
+},
+"player_input_optical_tracking::foip_recalibrate": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "FOIP\nRECAL"
+}
+},
+"player_input_optical_tracking::foip_viewownplayer": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "FOIP\nSELFI\nCAM"
+}
+},
+"player_input_optical_tracking::headtrack_camera_enabled": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "HEAD\nTRACK\n3RDP"
+}
+},
+"player_input_optical_tracking::headtrack_enabled": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "ENABL\nHEAD\nTRACK"
+}
+},
+"player_input_optical_tracking::headtrack_hold": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "HEAD\nTRACK\nHOLD"
+}
+},
+"player_input_optical_tracking::headtrack_recenter_device": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "HEAD\nTRACK\nRCNTR"
+}
+},
+"player_input_optical_tracking::hmd_lens_display_toggle": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "VR\nVISOR"
+}
+},
+"player_input_optical_tracking::hmd_recenter": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "VR\nRCNTR"
+}
+},
+"player_input_optical_tracking::hmd_theater_mode_toggle": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "VR\nTHEATER"
+}
+},
+"player_input_optical_tracking::hmd_toggle": {
+"default": "icon",
+"icons": [
+"voip.vr"
+],
+"on": [],
+"text": null
+},
+"seat_general::v_eject": {
+"default": "icon",
+"icons": [
+"seat.eject.alt",
+"seat.eject"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "EJECT"
+}
+},
+"seat_general::v_emergency_exit": {
+"default": "icon",
+"icons": [
+"seat.emergency-exit",
+"seat.exit",
+"seat.exit-seat",
+"seat.exit-seat.alt"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "EMRCY\nEXIT"
+}
+},
+"seat_general::v_enter_remote_turret_1": {
+"default": "icon",
+"icons": [
+"turret.remote.highlight",
+"turret.remote-01",
+"turret.remote"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ENTER\nREMOT\nTURET\n-1-"
+}
+},
+"seat_general::v_enter_remote_turret_2": {
+"default": "icon",
+"icons": [
+"turret.remote-02",
+"turret.remote.highlight"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ENTER\nREMOT\nTURET\n-2-"
+}
+},
+"seat_general::v_enter_remote_turret_3": {
+"default": "icon",
+"icons": [
+"turret.remote-03",
+"turret.remote.highlight"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ENTER\nREMOT\nTURET\n-3-"
+}
+},
+"seat_general::v_light_amplification_off": {
+"default": "icon",
+"icons": [
+"seat.light-amplification"
+],
+"on": [],
+"text": null
+},
+"seat_general::v_light_amplification_on": {
+"default": "icon",
+"icons": [
+"seat.light-amplification"
+],
+"on": [],
+"text": null
+},
+"seat_general::v_light_amplification_toggle": {
+"default": "icon",
+"icons": [
+"seat.light-amplification"
+],
+"on": [],
+"text": null
+},
+"seat_general::v_operator_mode_cycle_back": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nMODE"
+}
+},
+"seat_general::v_operator_mode_cycle_forward": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nMODE"
+}
+},
+"seat_general::v_set_flight_mode": {
+"default": "text",
+"icons": [
+"seat.flight-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SET\n[FLT]\nMODE"
+}
+},
+"seat_general::v_set_guns_mode": {
+"default": "text",
+"icons": [
+"seat.guns-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SET\n[GUNS]\nMODE"
+}
+},
+"seat_general::v_set_mining_mode": {
+"default": "text",
+"icons": [
+"seat.mining-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SET\n[MING]\nMODE"
+}
+},
+"seat_general::v_set_missile_mode": {
+"default": "text",
+"icons": [
+"seat.missile-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SET\n[MISL]\nMODE"
+}
+},
+"seat_general::v_set_quantum_mode": {
+"default": "text",
+"icons": [
+"seat.quantum-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SET\n[QT]\nMODE"
+}
+},
+"seat_general::v_set_salvage_mode": {
+"default": "icon",
+"icons": [
+"seat.salvage-mode",
+"seat.salvage-mode.highlight"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SET\n[SLV]\nMODE"
+}
+},
+"seat_general::v_set_scan_mode": {
+"default": "text",
+"icons": [
+"seat.scan-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SET\n[SCN]\nMODE"
+}
+},
+"seat_general::v_toggle_flight_mode": {
+"default": "icon",
+"icons": [
+"seat.flight-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FLGHT\nMODE"
+}
+},
+"seat_general::v_toggle_guns_mode": {
+"default": "icon",
+"icons": [
+"seat.guns-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GUNS\nMODE"
+}
+},
+"seat_general::v_toggle_mining_mode": {
+"default": "icon",
+"icons": [
+"seat.mining-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MINNG\nMODE"
+}
+},
+"seat_general::v_toggle_missile_mode": {
+"default": "icon",
+"icons": [
+"seat.missile-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MISSL\nMODE"
+}
+},
+"seat_general::v_toggle_quantum_mode": {
+"default": "icon",
+"icons": [
+"seat.quantum-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "QT\nMODE"
+}
+},
+"seat_general::v_toggle_salvage_mode": {
+"default": "icon",
+"icons": [
+"seat.salvage-mode.highlight",
+"seat.salvage-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SALVG\nMODE"
+}
+},
+"seat_general::v_toggle_scan_mode": {
+"default": "icon",
+"icons": [
+"seat.scan-mode",
+"scanning.scan"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SCAN\nMODE"
+}
+},
+"seat_general::v_view_look_behind": {
+"default": "icon",
+"icons": [
+"view.look-behind"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "REAR\nCAM"
+}
+},
+"spaceship_defensive::v_weapon_countermeasure_decoy_burst_decrease": {
+"default": "icon",
+"icons": [
+"defense.decoy-size-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DECOY\nSIZE\n-"
+}
+},
+"spaceship_defensive::v_weapon_countermeasure_decoy_burst_increase": {
+"default": "icon",
+"icons": [
+"defense.decoy-size-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DECOY\nSIZE\n+"
+}
+},
+"spaceship_defensive::v_weapon_countermeasure_decoy_launch": {
+"default": "icon",
+"icons": [
+"defense.decoy"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DECOY"
+}
+},
+"spaceship_defensive::v_weapon_countermeasure_decoy_launch_panic": {
+"default": "icon",
+"icons": [
+"defense.decoy-panic",
+"defense.decoy"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DECOY\nPANIC\n!"
+}
+},
+"spaceship_defensive::v_weapon_countermeasure_noise_launch": {
+"default": "icon",
+"icons": [
+"defense.noise"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "NOISE"
+}
+},
+"spaceship_docking::v_dock_toggle_view": {
+"default": "icon",
+"icons": [
+"flight.docking-camera"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DOCK\nCAM"
+}
+},
+"spaceship_docking::v_toggle_docking_request": {
+"default": "icon",
+"icons": [
+"flight.docking-request",
+"flight.docking-request.alt",
+"flight.docking-request.highlight"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DOCK\nMODE"
+}
+},
+"spaceship_general::v_close_all_doors": {
+"default": "icon",
+"icons": [
+"cockpit.doors-close"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CLOSE\nDOORS"
+}
+},
+"spaceship_general::v_cooler_throttle_down": {
+"default": "icon",
+"icons": [
+"cockpit.cooler-rate-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "COOLR\nRATE\n-"
+}
+},
+"spaceship_general::v_cooler_throttle_up": {
+"default": "icon",
+"icons": [
+"cockpit.cooler-rate-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "COOLR\nRATE\n+"
+}
+},
+"spaceship_general::v_flightready": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FLGHT\nSYSTM\nREADY"
+}
+},
+"spaceship_general::v_lock_all_doors": {
+"default": "icon",
+"icons": [
+"cockpit.doors-lock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LOCK\nDOORS"
+}
+},
+"spaceship_general::v_lock_all_ports": {
+"default": "icon",
+"icons": [
+"cockpit.ports-lock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LOCK\nPORT"
+}
+},
+"spaceship_general::v_open_all_doors": {
+"default": "icon",
+"icons": [
+"cockpit.doors-open"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "OPEN\nDOORS"
+}
+},
+"spaceship_general::v_self_destruct": {
+"default": "icon",
+"icons": [
+"cockpit.self-destruct"
+],
+"on": [],
+"text": null
+},
+"spaceship_general::v_toggle_all_doors": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "OPEN/\nCLOSE\nDOORS"
+}
+},
+"spaceship_general::v_toggle_all_portlocks": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LOCK/\nUNLCK\nPORT"
+}
+},
+"spaceship_general::v_unlock_all_doors": {
+"default": "icon",
+"icons": [
+"cockpit.doors-unlock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "UNLCK\nDOORS"
+}
+},
+"spaceship_general::v_unlock_all_ports": {
+"default": "icon",
+"icons": [
+"cockpit.ports-unlock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "UNLCK\nPORT"
+}
+},
+"spaceship_hud::mobiglas": {
+"default": "text",
+"icons": [
+"mobiglas.toggle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MOBI\nGLASS"
+}
+},
+"spaceship_hud::v_comm_open_chat": {
+"default": "icon",
+"icons": [
+"social.chat"
+],
+"on": [],
+"text": null
+},
+"spaceship_hud::v_cycle_pitch_ladder_mode": {
+"default": "icon",
+"icons": [
+"flight.pitch-ladder-mode"
+],
+"on": [],
+"text": null
+},
+"spaceship_hud::v_hud_open_scoreboard": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SCORE"
+}
+},
+"spaceship_hud::v_starmap": {
+"default": "text",
+"icons": [
+"mobiglas.starmap"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MAP"
+}
+},
+"spaceship_hud::visor_wipe": {
+"default": "text",
+"icons": [
+"onfoot.visor-wipe"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "WIPE\nVISOR"
+}
+},
+"spaceship_mining::v_decrease_mining_throttle": {
+"default": "text",
+"icons": [
+"misc.minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LASER\nPOWER\n-"
+}
+},
+"spaceship_mining::v_increase_mining_throttle": {
+"default": "text",
+"icons": [
+"misc.plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LASER\nPOWER\n+"
+}
+},
+"spaceship_mining::v_jettison_volatile_cargo": {
+"default": "icon",
+"icons": [
+"mining.cargo-jettison"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "JTSON\nCARGO"
+}
+},
+"spaceship_mining::v_mining_use_consumable1": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MODUL\n-01-"
+}
+},
+"spaceship_mining::v_mining_use_consumable2": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MODUL\n-02-"
+}
+},
+"spaceship_mining::v_mining_use_consumable3": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MODUL\n-03-"
+}
+},
+"spaceship_mining::v_toggle_mining_laser_fire": {
+"default": "icon",
+"icons": [
+"mining.laser-fire"
+],
+"on": [],
+"text": null
+},
+"spaceship_mining::v_toggle_mining_laser_type": {
+"default": "icon",
+"icons": [
+"mining.laser-type-switch"
+],
+"on": [],
+"text": null
+},
+"spaceship_missiles::v_weapon_bombing_hud_range_decrease": {
+"default": "icon",
+"icons": [
+"missiles.hud-range-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "HUD\nRANGE\n-"
+}
+},
+"spaceship_missiles::v_weapon_bombing_hud_range_increase": {
+"default": "icon",
+"icons": [
+"missiles.hud-range-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "HUD\nRANGE\n+"
+}
+},
+"spaceship_missiles::v_weapon_bombing_hud_range_reset": {
+"default": "icon",
+"icons": [
+"missiles.hud-range-reset"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals",
+"text": "HUD\nRSET"
+}
+},
+"spaceship_missiles::v_weapon_bombing_toggle_desired_impact_point": {
+"default": "icon",
+"icons": [
+"missiles.bomb-impact-point"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "BOMB\nIMPCT\nPOINT"
+}
+},
+"spaceship_missiles::v_weapon_bombing_toggle_desired_impact_point_hold": {
+"default": "icon",
+"icons": [
+"missiles.bomb-impact-point"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "BOMB\nIMPCT\nPOINT"
+}
+},
+"spaceship_missiles::v_weapon_cycle_missile_back": {
+"default": "icon",
+"icons": [
+"missiles.type-prev"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MISSL\nTYPE\n◄"
+}
+},
+"spaceship_missiles::v_weapon_cycle_missile_fwd": {
+"default": "icon",
+"icons": [
+"missiles.type-next"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MISSL\nTYPE\n►"
+}
+},
+"spaceship_missiles::v_weapon_decrease_max_missiles": {
+"default": "icon",
+"icons": [
+"missiles.count-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MISSL\nNUMBR\n▼"
+}
+},
+"spaceship_missiles::v_weapon_increase_max_missiles": {
+"default": "icon",
+"icons": [
+"missiles.count-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MISSL\nNUMBR\n▲"
+}
+},
+"spaceship_missiles::v_weapon_launch_missile": {
+"default": "icon",
+"icons": [
+"missiles.launch"
+],
+"on": [],
+"text": null
+},
+"spaceship_missiles::v_weapon_launch_missile_cinematic": {
+"default": "icon",
+"icons": [
+"missiles.cinematic-camera"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MISSL\nCAM"
+}
+},
+"spaceship_missiles::v_weapon_launch_missile_cinematic_hold": {
+"default": "icon",
+"icons": [
+"missiles.cinematic-camera"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MISSL\nCAM"
+}
+},
+"spaceship_missiles::v_weapon_reset_max_missiles": {
+"default": "icon",
+"icons": [
+"missiles.count-reset"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals",
+"text": "MISSL\nNUM\nRSET"
+}
+},
+"spaceship_missiles::v_weapon_toggle_launch_missile": {
+"default": "icon",
+"icons": [
+"missiles.launch"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_accel_range_decrement": {
+"default": "icon",
+"icons": [
+"flight.acceleration-limit-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ACCEL\nLIMIT\n-"
+}
+},
+"spaceship_movement::v_accel_range_down": {
+"default": "icon",
+"icons": [
+"flight.acceleration-limit-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ACCEL\nLIMIT\n-"
+}
+},
+"spaceship_movement::v_accel_range_increment": {
+"default": "icon",
+"icons": [
+"flight.acceleration-limit-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ACCEL\nLIMIT\n+"
+}
+},
+"spaceship_movement::v_accel_range_up": {
+"default": "icon",
+"icons": [
+"flight.acceleration-limit-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ACCEL\nLIMIT\n+"
+}
+},
+"spaceship_movement::v_atc_loading_area_request": {
+"default": "icon",
+"icons": [
+"flight.loading-area-request"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "REQST\nLOAD"
+}
+},
+"spaceship_movement::v_atc_request": {
+"default": "icon",
+"icons": [
+"flight.atc-call",
+"flight.landing-request"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CALL\nATC"
+}
+},
+"spaceship_movement::v_auto_precision_mode_off": {
+"default": "icon",
+"icons": [
+"flight.precision-mode-auto"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_auto_precision_mode_on": {
+"default": "icon",
+"icons": [
+"flight.precision-mode-auto"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_auto_precision_mode_toggle": {
+"default": "icon",
+"icons": [
+"flight.precision-mode",
+"flight.precision-mode-auto"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_autoland": {
+"default": "icon",
+"icons": [
+"flight.autoland"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "AUTO\nLAND"
+}
+},
+"spaceship_movement::v_deploy_landing_system": {
+"default": "icon",
+"icons": [
+"flight.gear-down"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GEAR\nDOWN"
+}
+},
+"spaceship_movement::v_flight_advanced_hud_off": {
+"default": "icon",
+"icons": [
+"flight.advanced-hud"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_flight_advanced_hud_on": {
+"default": "icon",
+"icons": [
+"flight.advanced-hud"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_flight_advanced_hud_toggle": {
+"default": "icon",
+"icons": [
+"flight.advanced-hud"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_ifcs_esp_hold": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[ESP]"
+}
+},
+"spaceship_movement::v_ifcs_gravity_compensation_off": {
+"default": "icon",
+"icons": [
+"flight.gravity-compensation"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_ifcs_gravity_compensation_on": {
+"default": "icon",
+"icons": [
+"flight.gravity-compensation"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_ifcs_gravity_compensation_toggle": {
+"default": "icon",
+"icons": [
+"flight.gravity-compensation"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_ifcs_gsafe_off": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[GSAF]"
+}
+},
+"spaceship_movement::v_ifcs_gsafe_on": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[GSAF]"
+}
+},
+"spaceship_movement::v_ifcs_proximity_assist_off": {
+"default": "icon",
+"icons": [
+"flight.proximity-assist"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_ifcs_proximity_assist_on": {
+"default": "icon",
+"icons": [
+"flight.proximity-assist"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_ifcs_proximity_assist_toggle": {
+"default": "icon",
+"icons": [
+"flight.proximity-assist"
+],
+"on": [],
+"text": null
+},
+"spaceship_movement::v_ifcs_speed_limiter_decrement": {
+"default": "icon",
+"icons": [
+"flight.speed-limiter-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT\n-"
+}
+},
+"spaceship_movement::v_ifcs_speed_limiter_down": {
+"default": "icon",
+"icons": [
+"flight.speed-limiter-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT\n-"
+}
+},
+"spaceship_movement::v_ifcs_speed_limiter_increment": {
+"default": "icon",
+"icons": [
+"flight.speed-limiter-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT\n+"
+}
+},
+"spaceship_movement::v_ifcs_speed_limiter_off": {
+"default": "icon",
+"icons": [
+"flight.speed-limiter"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT"
+}
+},
+"spaceship_movement::v_ifcs_speed_limiter_on": {
+"default": "icon",
+"icons": [
+"flight.speed-limiter"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT"
+}
+},
+"spaceship_movement::v_ifcs_speed_limiter_toggle": {
+"default": "icon",
+"icons": [
+"flight.speed-limiter"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT"
+}
+},
+"spaceship_movement::v_ifcs_speed_limiter_up": {
+"default": "icon",
+"icons": [
+"flight.speed-limiter-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT\n+"
+}
+},
+"spaceship_movement::v_ifcs_throttle_set_normal": {
+"default": "icon",
+"icons": [
+"flight.cruise-control"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CRUIS\nCTRL"
+}
+},
+"spaceship_movement::v_ifcs_throttle_set_sticky": {
+"default": "icon",
+"icons": [
+"flight.cruise-control"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "CRUIS\nCTRL"
+}
+},
+"spaceship_movement::v_ifcs_throttle_swap_mode": {
+"default": "icon",
+"icons": [
+"flight.cruise-control"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "CRUIS\nCTRL"
+}
+},
+"spaceship_movement::v_ifcs_toggle_esp": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[ESP]"
+}
+},
+"spaceship_movement::v_ifcs_toggle_gforce_safety": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[GSAF]"
+}
+},
+"spaceship_movement::v_ifcs_vector_decoupling_off": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[CPLD]"
+}
+},
+"spaceship_movement::v_ifcs_vector_decoupling_on": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[CPLD]"
+}
+},
+"spaceship_movement::v_ifcs_vector_decoupling_toggle": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[CPLD]"
+}
+},
+"spaceship_movement::v_lock_rotation": {
+"default": "icon",
+"icons": [
+"flight.pitch-yaw-lock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "LOCK\nPITCH\nYAW"
+}
+},
+"spaceship_movement::v_master_mode_cycle": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[NAV]\n[SCM]\nMASTER\nMODE"
+}
+},
+"spaceship_movement::v_master_mode_cycle_long": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[NAV]\n[SCM]\nMASTER\nMODE"
+}
+},
+"spaceship_movement::v_master_mode_set_nav": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MASTR\n[NAV]\nMODE"
+}
+},
+"spaceship_movement::v_master_mode_set_scm": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MASTR\n[SCM]\nMODE"
+}
+},
+"spaceship_movement::v_retract_landing_system": {
+"default": "icon",
+"icons": [
+"flight.gear-up"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GEAR\nUP"
+}
+},
+"spaceship_movement::v_toggle_jump_request": {
+"default": "icon",
+"icons": [
+"flight.jump-drive",
+"flight.jump-drive-request"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "RQST\nJUMP"
+}
+},
+"spaceship_movement::v_toggle_landing_system": {
+"default": "icon",
+"icons": [
+"flight.gear-up"
+],
+"on": [
+"flight.gear-down"
+],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[GEAR]"
+}
+},
+"spaceship_movement::v_toggle_relative_mouse_mode": {
+"default": "text",
+"icons": [
+"weapons.mouse-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nMOUSE\nMODE"
+}
+},
+"spaceship_movement::v_transform_cycle": {
+"default": "icon",
+"icons": [
+"flight.configuration-cycle",
+"flight.configuration-retract"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nCONFG"
+}
+},
+"spaceship_movement::v_transform_deploy": {
+"default": "icon",
+"icons": [
+"flight.configuration-deploy",
+"flight.configuration-cycle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "EXPND"
+}
+},
+"spaceship_movement::v_transform_retract": {
+"default": "icon",
+"icons": [
+"flight.configuration-retract",
+"flight.configuration-cycle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "RTRCT"
+}
+},
+"spaceship_movement::v_vtol_off": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[VTOL]"
+}
+},
+"spaceship_movement::v_vtol_on": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[VTOL]"
+}
+},
+"spaceship_movement::v_vtol_toggle": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[VTOL]"
+}
+},
+"spaceship_power::v_engineering_assignment_engine_decrease": {
+"default": "icon",
+"icons": [
+"power.capacitor-engines-minus",
+"power.capacitor-engines-minus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_engine_increase": {
+"default": "icon",
+"icons": [
+"power.capacitor-engines-plus",
+"power.capacitor-engines-plus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_engine_max": {
+"default": "icon",
+"icons": [
+"power.capacitor-engines-plus",
+"power.capacitor-engines-plus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_engine_min": {
+"default": "icon",
+"icons": [
+"power.capacitor-engines-minus",
+"power.capacitor-engines-minus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_shields_decrease": {
+"default": "icon",
+"icons": [
+"power.capacitor-shields-minus",
+"power.capacitor-shields-minus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_shields_increase": {
+"default": "icon",
+"icons": [
+"power.capacitor-shields-plus",
+"power.capacitor-shields-plus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_shields_max": {
+"default": "icon",
+"icons": [
+"power.capacitor-shields-plus",
+"power.capacitor-shields-plus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_shields_min": {
+"default": "icon",
+"icons": [
+"power.capacitor-shields-minus",
+"power.capacitor-shields-minus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_weapons_decrease": {
+"default": "icon",
+"icons": [
+"power.capacitor-weapons-minus",
+"power.capacitor-weapons-minus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_weapons_increase": {
+"default": "icon",
+"icons": [
+"power.capacitor-weapons-plus",
+"power.capacitor-weapons-plus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_weapons_max": {
+"default": "icon",
+"icons": [
+"power.capacitor-weapons-plus",
+"power.capacitor-weapons-plus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_engineering_assignment_weapons_min": {
+"default": "icon",
+"icons": [
+"power.capacitor-weapons-minus",
+"power.capacitor-weapons-minus.alt"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_power_set_off": {
+"default": "text",
+"icons": [
+"power.ship-power"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "POWER"
+}
+},
+"spaceship_power::v_power_set_on": {
+"default": "text",
+"icons": [
+"power.ship-power"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "POWER"
+}
+},
+"spaceship_power::v_power_set_shields_off": {
+"default": "text",
+"icons": [
+"power.shields"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SHIELD"
+}
+},
+"spaceship_power::v_power_set_shields_on": {
+"default": "text",
+"icons": [
+"power.shields"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "SHIELD"
+}
+},
+"spaceship_power::v_power_set_thrusters_off": {
+"default": "text",
+"icons": [
+"power.engines"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ENGIN"
+}
+},
+"spaceship_power::v_power_set_thrusters_on": {
+"default": "text",
+"icons": [
+"power.engines"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "ENGIN"
+}
+},
+"spaceship_power::v_power_set_weapons_off": {
+"default": "text",
+"icons": [
+"power.weapons"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "WEAPN"
+}
+},
+"spaceship_power::v_power_set_weapons_on": {
+"default": "text",
+"icons": [
+"power.weapons"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "WEAPN"
+}
+},
+"spaceship_power::v_power_throttle_down": {
+"default": "icon",
+"icons": [
+"power.throttle-minus"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_power_throttle_max": {
+"default": "icon",
+"icons": [
+"power.throttle-max"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_power_throttle_min": {
+"default": "icon",
+"icons": [
+"power.throttle-min"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_power_throttle_up": {
+"default": "icon",
+"icons": [
+"power.throttle-plus"
+],
+"on": [],
+"text": null
+},
+"spaceship_power::v_power_toggle": {
+"default": "icon",
+"icons": [
+"power.ship-power"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "POWER"
+}
+},
+"spaceship_power::v_power_toggle_shields": {
+"default": "icon",
+"icons": [
+"power.capacitor-shields",
+"power.shields"
+],
+"on": [
+"power.capacitor-shields.on"
+],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SHIELD"
+}
+},
+"spaceship_power::v_power_toggle_thrusters": {
+"default": "icon",
+"icons": [
+"power.capacitor-engines",
+"power.engines"
+],
+"on": [
+"power.capacitor-engines.on"
+],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ENGIN"
+}
+},
+"spaceship_power::v_power_toggle_weapons": {
+"default": "icon",
+"icons": [
+"power.capacitor-weapons",
+"power.weapons"
+],
+"on": [
+"power.capacitor-weapons.on"
+],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "WEAPN"
+}
+},
+"spaceship_quantum::v_toggle_qdrive_engagement": {
+"default": "text",
+"icons": [
+"flight.jump-drive"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "JUMP"
+}
+},
+"spaceship_radar::v_invoke_ping": {
+"default": "icon",
+"icons": [
+"scanning.ping",
+"scanning.ping.alt",
+"scanning.ping.alt2"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "PING"
+}
+},
+"spaceship_salvage::tractor_beam_vehicle_decrease_distance": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TRCTR\nBEAM\n-"
+}
+},
+"spaceship_salvage::tractor_beam_vehicle_increase_distance": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TRCTR\nBEAM\n+"
+}
+},
+"spaceship_salvage::v_salvage_cycle_modifiers_focused": {
+"default": "icon",
+"icons": [
+"salvage.modifier-focused-cycle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nF\nMODIF"
+}
+},
+"spaceship_salvage::v_salvage_cycle_modifiers_left": {
+"default": "icon",
+"icons": [
+"salvage.modifier-left-cycle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nL\nMODIF"
+}
+},
+"spaceship_salvage::v_salvage_cycle_modifiers_right": {
+"default": "icon",
+"icons": [
+"salvage.modifier-right-cycle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nR\nMODIF"
+}
+},
+"spaceship_salvage::v_salvage_cycle_modifiers_structural": {
+"default": "icon",
+"icons": [
+"salvage.cut-mode",
+"salvage.modifier-structural-cycle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nSTRCT\nMODIF"
+}
+},
+"spaceship_salvage::v_salvage_decrease_beam_spacing": {
+"default": "icon",
+"icons": [
+"salvage.beam-spacing-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "BEAM\nSPACG\n-"
+}
+},
+"spaceship_salvage::v_salvage_focus_all_heads": {
+"default": "icon",
+"icons": [
+"salvage.head-all-focus",
+"salvage.head-focus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FOCUS\nALL"
+}
+},
+"spaceship_salvage::v_salvage_focus_disintegrate": {
+"default": "icon",
+"icons": [
+"salvage.disintegrate-mode",
+"salvage.disintegrate-focus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FOCUS\nDSNTG"
+}
+},
+"spaceship_salvage::v_salvage_focus_fracture": {
+"default": "icon",
+"icons": [
+"salvage.fracture-focus",
+"salvage.fracture-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FOCUS\nFRACT"
+}
+},
+"spaceship_salvage::v_salvage_focus_left": {
+"default": "icon",
+"icons": [
+"salvage.head-left-focus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FOCUS\nL"
+}
+},
+"spaceship_salvage::v_salvage_focus_right": {
+"default": "icon",
+"icons": [
+"salvage.head-right-focus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FOCUS\nR"
+}
+},
+"spaceship_salvage::v_salvage_increase_beam_spacing": {
+"default": "icon",
+"icons": [
+"salvage.beam-spacing-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "BEAM\nSPACG\n+"
+}
+},
+"spaceship_salvage::v_salvage_nudge_left__left": {
+"default": "icon",
+"icons": [
+"salvage.tool-nudge"
+],
+"on": [],
+"text": null
+},
+"spaceship_salvage::v_salvage_nudge_right__right": {
+"default": "icon",
+"icons": [
+"salvage.tool-nudge"
+],
+"on": [],
+"text": null
+},
+"spaceship_salvage::v_salvage_nudge_up__left": {
+"default": "icon",
+"icons": [
+"salvage.tool-nudge"
+],
+"on": [],
+"text": null
+},
+"spaceship_salvage::v_salvage_nudge_up__right": {
+"default": "icon",
+"icons": [
+"salvage.tool-nudge"
+],
+"on": [],
+"text": null
+},
+"spaceship_salvage::v_salvage_reset_gimbal": {
+"default": "icon",
+"icons": [
+"salvage.gimbal-reset"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals",
+"text": "RSET\nGIMBL"
+}
+},
+"spaceship_salvage::v_salvage_toggle_beam_spacing_axis": {
+"default": "icon",
+"icons": [
+"salvage.beam-axis"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SALVG\nBEAM\nAXIS"
+}
+},
+"spaceship_salvage::v_salvage_toggle_fire_disintegrate": {
+"default": "icon",
+"icons": [
+"salvage.disintegrate-fire",
+"salvage.disintegrate-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FIRE\nDSNTG"
+}
+},
+"spaceship_salvage::v_salvage_toggle_fire_focused": {
+"default": "icon",
+"icons": [
+"salvage.head-focused-fire"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FIRE\nFOCUS"
+}
+},
+"spaceship_salvage::v_salvage_toggle_fire_fracture": {
+"default": "icon",
+"icons": [
+"salvage.fracture-fire",
+"salvage.fracture-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FIRE\nFRACT"
+}
+},
+"spaceship_salvage::v_salvage_toggle_fire_left": {
+"default": "icon",
+"icons": [
+"salvage.head-left-fire"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FIRE\nL"
+}
+},
+"spaceship_salvage::v_salvage_toggle_fire_right": {
+"default": "icon",
+"icons": [
+"salvage.head-right-fire"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FIRE\nR"
+}
+},
+"spaceship_salvage::v_salvage_toggle_gimbal_mode": {
+"default": "icon",
+"icons": [
+"salvage.gimbal-free",
+"salvage.gimbal"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "GIMBL"
+}
+},
+"spaceship_scanning::v_dec_scan_focus_level": {
+"default": "icon",
+"icons": [
+"scanning.scan-angle-minus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SCAN\nANGLE\n-"
+}
+},
+"spaceship_scanning::v_inc_scan_focus_level": {
+"default": "icon",
+"icons": [
+"scanning.scan-angle-plus"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SCAN\nANGLE\n+"
+}
+},
+"spaceship_scanning::v_scanning_trigger_scan": {
+"default": "icon",
+"icons": [
+"scanning.scan"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SCAN"
+}
+},
+"spaceship_target_hailing::v_target_hail": {
+"default": "icon",
+"icons": [
+"social.hail"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "HAIL"
+}
+},
+"spaceship_targeting::v_auto_targeting_disable_short": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "AUTO\nTGT"
+}
+},
+"spaceship_targeting::v_auto_targeting_enable_short": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "AUTO\nTGT"
+}
+},
+"spaceship_targeting::v_auto_targeting_toggle_long": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "AUTO\nTGT"
+}
+},
+"spaceship_targeting::v_auto_targeting_toggle_short": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "AUTO\nTGT"
+}
+},
+"spaceship_targeting::v_look_ahead_enable": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LOOK\nAHEAD"
+}
+},
+"spaceship_targeting::v_look_ahead_start_target_tracking": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets-in",
+"text": "TGT\nTRACK"
+}
+},
+"spaceship_targeting::v_target_lock_selected": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "crosshair",
+"text": "TGT"
+}
+},
+"spaceship_targeting::v_target_pin_selected": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "PIN\nTGT"
+}
+},
+"spaceship_targeting::v_target_pin_selected_hold": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "PIN\nTGT"
+}
+},
+"spaceship_targeting::v_target_remove_all_pins": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals",
+"text": "RESET\nPIN"
+}
+},
+"spaceship_targeting::v_target_toggle_lock_index_1": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "crosshair",
+"text": "LOCK\n01"
+}
+},
+"spaceship_targeting::v_target_toggle_lock_index_2": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "crosshair",
+"text": "LOCK\n02"
+}
+},
+"spaceship_targeting::v_target_toggle_lock_index_3": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "crosshair",
+"text": "LOCK\n03"
+}
+},
+"spaceship_targeting::v_target_toggle_pin_index_1": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "PIN\n01"
+}
+},
+"spaceship_targeting::v_target_toggle_pin_index_1_hold": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "PIN\n01"
+}
+},
+"spaceship_targeting::v_target_toggle_pin_index_2": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "PIN\n02"
+}
+},
+"spaceship_targeting::v_target_toggle_pin_index_2_hold": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "PIN\n02"
+}
+},
+"spaceship_targeting::v_target_toggle_pin_index_3": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "PIN\n03"
+}
+},
+"spaceship_targeting::v_target_toggle_pin_index_3_hold": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets",
+"text": "PIN\n03"
+}
+},
+"spaceship_targeting::v_target_tracking_auto_zoom": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "brackets-in",
+"text": "AUTO\nZOOM"
+}
+},
+"spaceship_targeting::v_target_unlock": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "cross",
+"text": "TGT"
+}
+},
+"spaceship_targeting::v_target_unpin_selected": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "cross",
+"text": "TGT"
+}
+},
+"spaceship_targeting_advanced::v_target_cycle_all_back": {
+"default": "icon",
+"icons": [
+"targeting.cycle-all-prev"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_all_fwd": {
+"default": "icon",
+"icons": [
+"targeting.cycle-all-next"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_attacker_back": {
+"default": "icon",
+"icons": [
+"targeting.cycle-attacker-prev"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_attacker_fwd": {
+"default": "icon",
+"icons": [
+"targeting.cycle-attacker-next"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_friendly_back": {
+"default": "icon",
+"icons": [
+"targeting.cycle-friendly-prev"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_friendly_fwd": {
+"default": "icon",
+"icons": [
+"targeting.cycle-friendly-next"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_hostile_back": {
+"default": "icon",
+"icons": [
+"targeting.cycle-hostile-prev"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_hostile_fwd": {
+"default": "icon",
+"icons": [
+"targeting.cycle-hostile-next"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_in_view_back": {
+"default": "icon",
+"icons": [
+"targeting.cycle-visible-prev"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_in_view_fwd": {
+"default": "icon",
+"icons": [
+"targeting.cycle-visible-next"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_in_view_reset": {
+"default": "icon",
+"icons": [
+"targeting.target-under-reticle"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_pinned_back": {
+"default": "icon",
+"icons": [
+"targeting.cycle-pinned-prev"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_pinned_fwd": {
+"default": "icon",
+"icons": [
+"targeting.cycle-pinned-next"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_pinned_reset": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals",
+"text": "RESET\nPIN"
+}
+},
+"spaceship_targeting_advanced::v_target_cycle_subitem_back": {
+"default": "icon",
+"icons": [
+"targeting.cycle-subtarget-prev"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_cycle_subitem_fwd": {
+"default": "icon",
+"icons": [
+"targeting.cycle-subtarget-next"
+],
+"on": [],
+"text": null
+},
+"spaceship_targeting_advanced::v_target_under_reticle": {
+"default": "icon",
+"icons": [
+"targeting.target-under-reticle"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "crosshair",
+"text": "TGT"
+}
+},
+"spaceship_view::v_ads_cycle_tracking": {
+"default": "icon",
+"icons": [
+"view.precision-targeting-tracking"
+],
+"on": [],
+"text": null
+},
+"spaceship_view::v_ads_hold": {
+"default": "icon",
+"icons": [
+"turret.instant-zoom",
+"weapons.precision-targeting"
+],
+"on": [],
+"text": null
+},
+"spaceship_view::v_ads_stable_max_zoom_hold": {
+"default": "icon",
+"icons": [
+"turret.instant-zoom"
+],
+"on": [],
+"text": null
+},
+"spaceship_view::v_ads_toggle": {
+"default": "icon",
+"icons": [
+"weapons.precision-targeting",
+"turret.instant-zoom"
+],
+"on": [],
+"text": null
+},
+"spaceship_view::v_view_cycle_fwd": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nCAM\nVIEW"
+}
+},
+"spaceship_view::v_view_dynamic_zoom_abs_toggle": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DYNMC\nZOOM"
+}
+},
+"spaceship_view::v_view_dynamic_zoom_rel": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DYNMC\nZOOM"
+}
+},
+"spaceship_view::v_view_dynamic_zoom_rel_in": {
+"default": "icon",
+"icons": [
+"turret.zoom-in",
+"turret.zoom-in.alt"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TURET\nZOOM\nIN"
+}
+},
+"spaceship_view::v_view_dynamic_zoom_rel_out": {
+"default": "icon",
+"icons": [
+"turret.zoom-out",
+"turret.zoom-out.alt"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TURET\nZOOM\nOUT"
+}
+},
+"spaceship_view::v_view_freelook_mode": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FREE\nLOOK"
+}
+},
+"spaceship_view::v_view_mode": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nCAM\nORBIT"
+}
+},
+"spaceship_view::v_view_zoom_in": {
+"default": "text",
+"icons": [
+"turret.zoom-in",
+"turret.zoom-in.alt"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ZOOM\nIN"
+}
+},
+"spaceship_view::v_view_zoom_out": {
+"default": "text",
+"icons": [
+"turret.zoom-out",
+"turret.zoom-out.alt"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ZOOM\nOUT"
+}
+},
+"spaceship_weapons::v_weapon_aim_type_cycle": {
+"default": "icon",
+"icons": [
+"weapons.gimbal-mode-cycle",
+"weapons.aim-mode-cycle",
+"weapons.aim-assist"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nGIMBL\nMODE"
+}
+},
+"spaceship_weapons::v_weapon_aim_type_set_auto": {
+"default": "icon",
+"icons": [
+"weapons.aim-assist",
+"weapons.gimbal-auto",
+"weapons.aim-mode-auto"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GIMBL\nAUTO"
+}
+},
+"spaceship_weapons::v_weapon_aim_type_set_painting": {
+"default": "icon",
+"icons": [
+"weapons.aim-mode-painting"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_aim_type_set_pip_aiming": {
+"default": "icon",
+"icons": [
+"weapons.aim-mode-pip"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_convergence_distance_rel_decrease": {
+"default": "icon",
+"icons": [
+"weapons.convergence-distance-minus"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_convergence_distance_rel_increase": {
+"default": "icon",
+"icons": [
+"weapons.convergence-distance-plus"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_convergence_distance_set_default": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals",
+"text": "CNVRG\nDIST\nRSET"
+}
+},
+"spaceship_weapons::v_weapon_gimbals_state_set_locked": {
+"default": "icon",
+"icons": [
+"weapons.gimbal-lock",
+"weapons.gimbal-fixed",
+"weapons.gimbal-state"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GIMBL\nFIXED"
+}
+},
+"spaceship_weapons::v_weapon_gimbals_state_set_unlocked": {
+"default": "icon",
+"icons": [
+"weapons.gimbal-manual"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GIMBL\nMNUAL"
+}
+},
+"spaceship_weapons::v_weapon_gimbals_state_toggle": {
+"default": "icon",
+"icons": [
+"weapons.gimbal-state",
+"weapons.gimbal-mode-cycle",
+"weapons.gimbal-lock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GIMBL\nFIX/\nAUTO"
+}
+},
+"spaceship_weapons::v_weapon_gimbals_unlocked_cycle_source": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GIMBL\nMNUAL\nCYCLE"
+}
+},
+"spaceship_weapons::v_weapon_pip_combination_type_set_combined_weapon_group": {
+"default": "icon",
+"icons": [
+"weapons.pip-type"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_combination_type_set_single": {
+"default": "icon",
+"icons": [
+"weapons.pip-type"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_combination_type_toggle": {
+"default": "icon",
+"icons": [
+"weapons.pip-type"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_fade_off": {
+"default": "icon",
+"icons": [
+"weapons.pip-fade"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_fade_on": {
+"default": "icon",
+"icons": [
+"weapons.pip-fade"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_fade_toggle": {
+"default": "icon",
+"icons": [
+"weapons.pip-fade"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_prec_line_off": {
+"default": "icon",
+"icons": [
+"weapons.pip-precision-line"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_prec_line_on": {
+"default": "icon",
+"icons": [
+"weapons.pip-precision-line"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_prec_line_toggle": {
+"default": "icon",
+"icons": [
+"weapons.pip-precision-line"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_pip_set_lag": {
+"default": "icon",
+"icons": [
+"weapons.pip-lag"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "PIP\nLAG"
+}
+},
+"spaceship_weapons::v_weapon_pip_set_lead": {
+"default": "icon",
+"icons": [
+"weapons.pip-lead"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "PIP\nLEAD"
+}
+},
+"spaceship_weapons::v_weapon_pip_toggle_lead_lag": {
+"default": "icon",
+"icons": [
+"weapons.pip-lead-lag-toggle"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_preset_emp": {
+"default": "icon",
+"icons": [
+"weapons.emp"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_preset_qid": {
+"default": "icon",
+"icons": [
+"weapons.quantum-interdiction"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_preset_qid_jammer": {
+"default": "icon",
+"icons": [
+"weapons.quantum-jammer"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_preset_qid_pulse": {
+"default": "icon",
+"icons": [
+"weapons.quantum-snare-pulse"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_staggered_fire_off": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[STGR]\nFIRE\nMODE"
+}
+},
+"spaceship_weapons::v_weapon_staggered_fire_on": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[STGR]\nFIRE\nMODE"
+}
+},
+"spaceship_weapons::v_weapon_staggered_fire_toggle": {
+"default": "icon",
+"icons": [
+"weapons.fire-mode",
+"turret.fire-mode"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "[STGR]\nFIRE\nMODE"
+}
+},
+"spaceship_weapons::v_weapon_suppress_aim_assists_hold": {
+"default": "icon",
+"icons": [
+"weapons.aim-assist-off",
+"weapons.aim-assist"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "AIM\nASIST\nOFF"
+}
+},
+"spaceship_weapons::v_weapon_ui_scale_on": {
+"default": "icon",
+"icons": [
+"weapons.gunnery-ui-plus"
+],
+"on": [],
+"text": null
+},
+"spaceship_weapons::v_weapon_ui_scale_toggle": {
+"default": "icon",
+"icons": [
+"weapons.gunnery-ui-plus"
+],
+"on": [],
+"text": null
+},
+"spectator::spectate_toggle_freecam": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals",
+"text": "FREE\nVIEW"
+}
+},
+"stopwatch::stopwatch_reset": {
+"default": "text",
+"icons": [
+"misc.stopwatch"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "STOP\nWATCH\nRESET"
+}
+},
+"stopwatch::stopwatch_trigger": {
+"default": "icon",
+"icons": [
+"misc.stopwatch",
+"misc.stopwatch-start-stop"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "STOP\nWATCH\nSTART\n/STOP"
+}
+},
+"tractor_beam::tractor_beam_decrease_distance": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TRCTR\nBEAM\n-"
+}
+},
+"tractor_beam::tractor_beam_increase_distance": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TRCTR\nBEAM\n+"
+}
+},
+"turret_advanced::turret_change_position": {
+"default": "icon",
+"icons": [
+"turret.position-change"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CHANG\nPOS"
+}
+},
+"turret_advanced::turret_esp_hold": {
+"default": "icon",
+"icons": [
+"turret.esp-hold",
+"turret.esp"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TURET\nESP"
+}
+},
+"turret_advanced::turret_esp_toggle": {
+"default": "icon",
+"icons": [
+"turret.esp"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TURET\nESP"
+}
+},
+"turret_advanced::turret_limiter_abs": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TURET\nSPEED\nLIMIT\nABS"
+}
+},
+"turret_advanced::turret_limiter_rel_decrease": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT\n-"
+}
+},
+"turret_advanced::turret_limiter_rel_increase": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "SPEED\nLIMIT\n+"
+}
+},
+"turret_advanced::turret_limiter_toggle": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "TURET\nSPEED\nLIMIT"
+}
+},
+"turret_advanced::turret_recenter": {
+"default": "icon",
+"icons": [
+"turret.recenter"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CENTR"
+}
+},
+"turret_movement::turret_gyromode": {
+"default": "icon",
+"icons": [
+"turret.gyro-stabilization",
+"turret.gyro-stabilization.alt"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "GYRO"
+}
+},
+"turret_movement::turret_mouse_mode_cycle": {
+"default": "icon",
+"icons": [
+"turret.mouse-mode-cycle",
+"turret.mouse-mode",
+"weapons.mouse-mode"
+],
+"on": [],
+"text": null
+},
+"turret_movement::turret_mouse_mode_set_1to1": {
+"default": "icon",
+"icons": [
+"turret.mouse-mode-relative"
+],
+"on": [],
+"text": null
+},
+"turret_movement::turret_mouse_mode_set_pointer": {
+"default": "icon",
+"icons": [
+"turret.mouse-mode-pointer"
+],
+"on": [],
+"text": null
+},
+"turret_movement::turret_mouse_mode_set_vjoy": {
+"default": "icon",
+"icons": [
+"turret.mouse-mode-vjoy",
+"turret.mouse-mode"
+],
+"on": [],
+"text": null
+},
+"turret_movement::turret_remote_cycle_next": {
+"default": "icon",
+"icons": [
+"turret.remote-next"
+],
+"on": [],
+"text": null
+},
+"turret_movement::turret_remote_cycle_prev": {
+"default": "icon",
+"icons": [
+"turret.remote-prev"
+],
+"on": [],
+"text": null
+},
+"turret_movement::turret_remote_exit": {
+"default": "icon",
+"icons": [
+"turret.remote-exit",
+"turret.remote"
+],
+"on": [],
+"text": null
+},
+"turret_movement::turret_toggle_mouse_mode": {
+"default": "icon",
+"icons": [
+"turret.mouse-mode",
+"weapons.mouse-mode",
+"turret.mouse-mode-cycle"
+],
+"on": [],
+"text": null
+},
+"ui_notification::ui_notification_accept": {
+"default": "icon",
+"icons": [
+"social.accept"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "ACCEPT"
+}
+},
+"ui_notification::ui_notification_decline": {
+"default": "icon",
+"icons": [
+"social.reject"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "REJECT"
+}
+},
+"ui_notification::ui_notification_ignore": {
+"default": "icon",
+"icons": [
+"social.ignore"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "IGNORE"
+}
+},
+"vehicle_driver::v_lock_rotation": {
+"default": "icon",
+"icons": [
+"flight.pitch-yaw-lock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "on",
+"ornament": "none",
+"text": "LOCK\nPITCH\nYAW"
+}
+},
+"vehicle_driver::v_mgv_switch_brake_on_idle": {
+"default": "icon",
+"icons": [
+"flight.auto-brake-idle"
+],
+"on": [],
+"text": null
+},
+"vehicle_driver::v_view_dynamic_zoom_abs_toggle": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DYNMC\nZOOM"
+}
+},
+"vehicle_driver::v_view_dynamic_zoom_rel": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "DYNMC\nZOOM"
+}
+},
+"vehicle_driver::v_view_dynamic_zoom_rel_in": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "brackets-in",
+"text": "DYN\nZOOM\nIN"
+}
+},
+"vehicle_driver::v_view_dynamic_zoom_rel_out": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "brackets-wide",
+"text": "DYN\nZOOM\nOUT"
+}
+},
+"vehicle_general::mobiglas": {
+"default": "icon",
+"icons": [
+"mobiglas.toggle"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MOBI\nGLASS"
+}
+},
+"vehicle_general::v_close_all_doors": {
+"default": "icon",
+"icons": [
+"cockpit.doors-close"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CLOSE\nDOORS"
+}
+},
+"vehicle_general::v_flightready": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FLGHT\nSYSTM\nREADY"
+}
+},
+"vehicle_general::v_lock_all_doors": {
+"default": "icon",
+"icons": [
+"cockpit.doors-lock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LOCK\nDOORS"
+}
+},
+"vehicle_general::v_lock_all_ports": {
+"default": "icon",
+"icons": [
+"cockpit.ports-lock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LOCK\nPORT"
+}
+},
+"vehicle_general::v_open_all_doors": {
+"default": "icon",
+"icons": [
+"cockpit.doors-open"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "OPEN\nDOORS"
+}
+},
+"vehicle_general::v_starmap": {
+"default": "icon",
+"icons": [
+"mobiglas.starmap"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "MAP"
+}
+},
+"vehicle_general::v_toggle_all_doors": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "OPEN/\nCLOSE\nDOORS"
+}
+},
+"vehicle_general::v_toggle_all_portlocks": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "LOCK/\nUNLCK\nPORT"
+}
+},
+"vehicle_general::v_unlock_all_doors": {
+"default": "icon",
+"icons": [
+"cockpit.doors-unlock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "UNLCK\nDOORS"
+}
+},
+"vehicle_general::v_unlock_all_ports": {
+"default": "icon",
+"icons": [
+"cockpit.ports-unlock"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "UNLCK\nPORT"
+}
+},
+"vehicle_general::v_view_cycle_fwd": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "CYCLE\nCAM\nVIEW"
+}
+},
+"vehicle_general::v_view_freelook_mode": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "FREE\nLOOK"
+}
+},
+"vehicle_general::v_view_zoom_in": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ZOOM\nIN"
+}
+},
+"vehicle_general::v_view_zoom_out": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "full",
+"look": "plain",
+"ornament": "none",
+"text": "ZOOM\nOUT"
+}
+},
+"vehicle_general::visor_wipe": {
+"default": "icon",
+"icons": [
+"onfoot.visor-wipe"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "WIPE\nVISOR"
+}
+},
+"vehicle_mfd::v_mfd_interact_cycle_backwards_long": {
+"default": "icon",
+"icons": [
+"mfd.page-prev"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_interact_cycle_backwards_short": {
+"default": "icon",
+"icons": [
+"mfd.page-prev"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_interact_cycle_forwards_long": {
+"default": "icon",
+"icons": [
+"mfd.page-next"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_interact_cycle_forwards_short": {
+"default": "icon",
+"icons": [
+"mfd.page-next"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_movement_down_long": {
+"default": "icon",
+"icons": [
+"mfd.down"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_movement_down_short": {
+"default": "icon",
+"icons": [
+"mfd.down"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_movement_left_long": {
+"default": "icon",
+"icons": [
+"mfd.left"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_movement_left_short": {
+"default": "icon",
+"icons": [
+"mfd.left"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_movement_right_long": {
+"default": "icon",
+"icons": [
+"mfd.right"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_movement_right_short": {
+"default": "icon",
+"icons": [
+"mfd.right"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_movement_up_long": {
+"default": "icon",
+"icons": [
+"mfd.up"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_movement_up_short": {
+"default": "icon",
+"icons": [
+"mfd.up"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_quick_action_repair_all": {
+"default": "icon",
+"icons": [
+"mobiglas.vehicle-repair"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_comms_long": {
+"default": "icon",
+"icons": [
+"mfd.comms"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_comms_short": {
+"default": "icon",
+"icons": [
+"mfd.comms",
+"social.comms"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_configuration_long": {
+"default": "icon",
+"icons": [
+"mfd.configuration"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_configuration_short": {
+"default": "icon",
+"icons": [
+"mfd.configuration"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_diagnostics_long": {
+"default": "icon",
+"icons": [
+"mfd.diagnostics"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_diagnostics_short": {
+"default": "icon",
+"icons": [
+"mfd.diagnostics"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_ifcs_long": {
+"default": "icon",
+"icons": [
+"mfd.ifcs"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_ifcs_short": {
+"default": "icon",
+"icons": [
+"mfd.ifcs"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_resource_network_long": {
+"default": "icon",
+"icons": [
+"mfd.resource-network"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_resource_network_short": {
+"default": "icon",
+"icons": [
+"mfd.resource-network"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_scanning_long": {
+"default": "icon",
+"icons": [
+"mfd.scanning"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_scanning_short": {
+"default": "icon",
+"icons": [
+"mfd.scanning"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_self_status_long": {
+"default": "icon",
+"icons": [
+"mfd.self-status"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_self_status_short": {
+"default": "icon",
+"icons": [
+"mfd.self-status"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_target_status_long": {
+"default": "icon",
+"icons": [
+"mfd.target-status"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_select_view_target_status_short": {
+"default": "icon",
+"icons": [
+"mfd.target-status"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_cast_left_long": {
+"default": "icon",
+"icons": [
+"mfd.cast-left"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_cast_left_short": {
+"default": "icon",
+"icons": [
+"mfd.cast-left"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_cast_right_long": {
+"default": "icon",
+"icons": [
+"mfd.cast-right"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_cast_right_short": {
+"default": "icon",
+"icons": [
+"mfd.cast-right"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_10_long": {
+"default": "icon",
+"icons": [
+"mfd.display-10"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_10_short": {
+"default": "icon",
+"icons": [
+"mfd.display-10"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_1_long": {
+"default": "icon",
+"icons": [
+"mfd.display-01"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_1_short": {
+"default": "icon",
+"icons": [
+"mfd.display-01"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_2_long": {
+"default": "icon",
+"icons": [
+"mfd.display-02"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_2_short": {
+"default": "icon",
+"icons": [
+"mfd.display-02"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_3_long": {
+"default": "icon",
+"icons": [
+"mfd.display-03"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_3_short": {
+"default": "icon",
+"icons": [
+"mfd.display-03"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_4_long": {
+"default": "icon",
+"icons": [
+"mfd.display-04"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_4_short": {
+"default": "icon",
+"icons": [
+"mfd.display-04"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_5_long": {
+"default": "icon",
+"icons": [
+"mfd.display-05"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_5_short": {
+"default": "icon",
+"icons": [
+"mfd.display-05"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_6_long": {
+"default": "icon",
+"icons": [
+"mfd.display-06"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_6_short": {
+"default": "icon",
+"icons": [
+"mfd.display-06"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_7_long": {
+"default": "icon",
+"icons": [
+"mfd.display-07"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_7_short": {
+"default": "icon",
+"icons": [
+"mfd.display-07"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_8_long": {
+"default": "icon",
+"icons": [
+"mfd.display-08"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_8_short": {
+"default": "icon",
+"icons": [
+"mfd.display-08"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_9_long": {
+"default": "icon",
+"icons": [
+"mfd.display-09"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_9_short": {
+"default": "icon",
+"icons": [
+"mfd.display-09"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_primary_long": {
+"default": "icon",
+"icons": [
+"mfd.primary"
+],
+"on": [],
+"text": null
+},
+"vehicle_mfd::v_mfd_soft_select_mfd_primary_short": {
+"default": "icon",
+"icons": [
+"mfd.primary"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_enable_camview_mode": {
+"default": "icon",
+"icons": [
+"camera.control"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals",
+"text": "HOLD\nADVANCED\nCAMERA\nCONTROLS"
+}
+},
+"view_director_mode::view_fov_in": {
+"default": "icon",
+"icons": [
+"camera.fov-minus"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_fov_out": {
+"default": "icon",
+"icons": [
+"camera.fov-plus"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_fstop_in": {
+"default": "icon",
+"icons": [
+"camera.depth-of-field-plus"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_fstop_out": {
+"default": "icon",
+"icons": [
+"camera.depth-of-field-minus"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_load_view_1": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n01"
+}
+},
+"view_director_mode::view_load_view_2": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n02"
+}
+},
+"view_director_mode::view_load_view_3": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n03"
+}
+},
+"view_director_mode::view_load_view_4": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n04"
+}
+},
+"view_director_mode::view_load_view_5": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n05"
+}
+},
+"view_director_mode::view_load_view_6": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n06"
+}
+},
+"view_director_mode::view_load_view_7": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n07"
+}
+},
+"view_director_mode::view_load_view_8": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n08"
+}
+},
+"view_director_mode::view_load_view_9": {
+"default": "text",
+"icons": [
+"camera.view-load"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "LOAD\nVIEW\n09"
+}
+},
+"view_director_mode::view_move_target_X_neg": {
+"default": "icon",
+"icons": [
+"camera.offset-left",
+"camera.offset-left.text"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_move_target_X_pos": {
+"default": "icon",
+"icons": [
+"camera.offset-right",
+"camera.offset-right.text"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_move_target_Y_neg": {
+"default": "icon",
+"icons": [
+"camera.offset-back",
+"camera.offset-back.text"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_move_target_Y_pos": {
+"default": "icon",
+"icons": [
+"camera.offset-forward",
+"camera.offset-forward.text"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_move_target_Z_neg": {
+"default": "icon",
+"icons": [
+"camera.offset-down",
+"camera.offset-down.text"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_move_target_Z_pos": {
+"default": "icon",
+"icons": [
+"camera.offset-up",
+"camera.offset-up.text"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_reset_saved": {
+"default": "text",
+"icons": [],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "CLEAR\nSAVED\nVIEW"
+}
+},
+"view_director_mode::view_restore_defaults": {
+"default": "icon",
+"icons": [
+"camera.reset"
+],
+"on": [],
+"text": null
+},
+"view_director_mode::view_save_view_1": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n01"
+}
+},
+"view_director_mode::view_save_view_2": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n02"
+}
+},
+"view_director_mode::view_save_view_3": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n03"
+}
+},
+"view_director_mode::view_save_view_4": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n04"
+}
+},
+"view_director_mode::view_save_view_5": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n05"
+}
+},
+"view_director_mode::view_save_view_6": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n06"
+}
+},
+"view_director_mode::view_save_view_7": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n07"
+}
+},
+"view_director_mode::view_save_view_8": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n08"
+}
+},
+"view_director_mode::view_save_view_9": {
+"default": "text",
+"icons": [
+"camera.view-save"
+],
+"on": [],
+"text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none",
+"text": "SAVE\nVIEW\n09"
+}
+},
+"view_director_mode::view_switch_to_alternative": {
+"default": "icon",
+"icons": [
+"camera.control"
+],
+"on": [],
+"text": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals",
+"text": "HOLD\nADVANCED\nCAMERA\nCONTROLS"
+}
+}
+},
+"icons": {
+"camera.cinema-mode": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.control": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"camera.depth-of-field-minus": {
+"frame": "open-right",
+"look": "plain",
+"ornament": "none"
+},
+"camera.depth-of-field-plus": {
+"frame": "open-left",
+"look": "plain",
+"ornament": "none"
+},
+"camera.file-location-open": {
+"frame": "full",
+"look": "highlight",
+"ornament": "none"
+},
+"camera.fov-minus": {
+"frame": "open-right",
+"look": "plain",
+"ornament": "none"
+},
+"camera.fov-plus": {
+"frame": "open-left",
+"look": "plain",
+"ornament": "none"
+},
+"camera.free": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"camera.free.text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-back": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-back.text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-down": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-down.text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-forward": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-forward.text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-left": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-left.text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-right": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-right.text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-up": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.offset-up.text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.perspective": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"camera.perspective.text": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.record": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"camera.record-stop": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"camera.reset": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.screenshot": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.view-load": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"camera.view-save": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.cooler-rate-minus": {
+"frame": "open-right",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.cooler-rate-plus": {
+"frame": "open-left",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.doors-close": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.doors-lock": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.doors-open": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.doors-unlock": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.lights": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.lights-off": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.lights-on": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.ports-lock": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.ports-unlock": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"cockpit.self-destruct": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"defense.decoy": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"defense.decoy-panic": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"defense.decoy-size-minus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"defense.decoy-size-plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"defense.noise": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"emote.agree": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.angry": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.at-ease": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.attention": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.blah": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.bored": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.bow": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.burp": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.cheer": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.chicken": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.clap": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.come": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.cry": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.dance": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.disagree": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.failure": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.flex": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.flirt": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.gasp": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.gloat": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.greet": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.laugh": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.launch": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.menu": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.point": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.rude": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.salute": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.sit": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.sleep": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.smell": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.taunt": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.threaten": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.wait": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.wave": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"emote.whistle": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"flight.acceleration-limit-minus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.acceleration-limit-plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.advanced-hud": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.atc-call": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.auto-brake-idle": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"flight.autoland": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.configuration-cycle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.configuration-deploy": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.configuration-retract": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.cruise-control": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.docking-camera": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.docking-request": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.docking-request.alt": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.docking-request.highlight": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"flight.gear-down": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.gear-up": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.gravity-compensation": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.jump-drive": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.jump-drive-request": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.landing-request": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.loading-area-request": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.pitch-ladder-mode": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"flight.pitch-yaw-lock": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.precision-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.precision-mode-auto": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.proximity-assist": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.speed-limiter": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.speed-limiter-minus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.speed-limiter-plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"flight.speed-limiter-reset-scm": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals"
+},
+"flight.target-velocity-match": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.cast-left": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.cast-right": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.comms": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.configuration": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.diagnostics": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-01": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-02": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-03": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-04": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-05": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-06": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-07": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-08": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-09": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.display-10": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.down": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.ifcs": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.left": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.page-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.page-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.primary": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.resource-network": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.right": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.scanning": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.self-status": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.target-status": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mfd.up": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mining.cargo-jettison": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mining.laser-fire": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mining.laser-type-switch": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"misc.minus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"misc.no": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"misc.plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"misc.stopwatch": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"misc.stopwatch-start-stop": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"misc.voice-attack": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"misc.volume-minus": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"misc.volume-plus": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"misc.yes": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.bomb-impact-point": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.cinematic-camera": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.count-minus": {
+"frame": "open-right",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.count-plus": {
+"frame": "open-left",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.count-reset": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals"
+},
+"missiles.hud-range-minus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.hud-range-plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.hud-range-reset": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals"
+},
+"missiles.launch": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.type-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"missiles.type-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.asset-manager": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.commlink": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.contract-manager": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.inventory": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.journal": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.reputation": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.starmap": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.toggle": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.vehicle-loadout": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.vehicle-repair": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"mobiglas.wallet": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"nav.close": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"nav.comms": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.emote": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.engineering": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.fight": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.flight": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.fps": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.help": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"nav.home": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.hud-pip-gimbal": {
+"frame": "full",
+"look": "highlight",
+"ornament": "none"
+},
+"nav.links": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.links.alt": {
+"frame": "full",
+"look": "highlight",
+"ornament": "none"
+},
+"nav.mfd": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.minus": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"nav.next": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"nav.on-foot": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.pip-settings": {
+"frame": "full",
+"look": "highlight",
+"ornament": "none"
+},
+"nav.plus": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"nav.precision-movement": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.prev": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"nav.quit": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.settings": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"nav.settings.highlight": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.takeoff-landing": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"nav.targeting": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"onfoot.flashlight": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.gadget": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.grenade-throw": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.helmet": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.helmet-belt": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.helmet-off": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.helmet-on": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.item-drop": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.item-inspect": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.item-store": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.medpen-inject-other": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.medpen-inject-self": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.melee": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.multitool": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.regenerate": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.rescue-request": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.respawn": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.respawn.alt": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.ship-recall": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.unarmed": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.visor-wipe": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.weapon-customize": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.weapon-fire-mode": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.weapon-holster": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.weapon-primary": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.weapon-secondary": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.weapon-sidearm": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.weapon-stance": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"onfoot.weapon-underbarrel": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"power.capacitor-engines": {
+"frame": "open-top",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-engines-minus": {
+"frame": "sides",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-engines-minus.alt": {
+"frame": "sides",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-engines-plus": {
+"frame": "open-bottom",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-engines-plus.alt": {
+"frame": "open-bottom",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-engines.on": {
+"frame": "open-top",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-shields": {
+"frame": "open-top",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-shields-minus": {
+"frame": "sides",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-shields-minus.alt": {
+"frame": "sides",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-shields-plus": {
+"frame": "open-bottom",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-shields-plus.alt": {
+"frame": "open-bottom",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-shields.on": {
+"frame": "open-top",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-weapons": {
+"frame": "open-top",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-weapons-minus": {
+"frame": "sides",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-weapons-minus.alt": {
+"frame": "sides",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-weapons-plus": {
+"frame": "open-bottom",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-weapons-plus.alt": {
+"frame": "open-bottom",
+"look": "highlight",
+"ornament": "none"
+},
+"power.capacitor-weapons.on": {
+"frame": "open-top",
+"look": "highlight",
+"ornament": "none"
+},
+"power.engines": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"power.shields": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"power.ship-power": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"power.throttle-max": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"power.throttle-min": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"power.throttle-minus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"power.throttle-plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"power.weapons": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.beam-axis": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.beam-spacing-minus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.beam-spacing-plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.cut-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.disintegrate-fire": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.disintegrate-focus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.disintegrate-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.fracture-fire": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.fracture-focus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.fracture-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.gimbal": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.gimbal-free": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.gimbal-reset": {
+"frame": "full",
+"look": "plain",
+"ornament": "diagonals"
+},
+"salvage.head-all-focus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.head-focus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.head-focused-fire": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.head-left-fire": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.head-left-focus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.head-right-fire": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.head-right-focus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.modifier-focused-cycle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.modifier-left-cycle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.modifier-right-cycle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.modifier-structural-cycle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.tool-nudge": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"salvage.tractor-beam": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"scanning.ping": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"scanning.ping.alt": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"scanning.ping.alt2": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"scanning.scan": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"scanning.scan-angle-minus": {
+"frame": "open-right",
+"look": "plain",
+"ornament": "none"
+},
+"scanning.scan-angle-plus": {
+"frame": "open-left",
+"look": "plain",
+"ornament": "none"
+},
+"seat.bomb-mode": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"seat.eject": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"seat.eject.alt": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"seat.emergency-exit": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"seat.exit": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"seat.exit-seat": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"seat.exit-seat.alt": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"seat.flight-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"seat.guns-mode": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"seat.light-amplification": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"seat.mining-mode": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"seat.missile-mode": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"seat.quantum-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"seat.salvage-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"seat.salvage-mode.highlight": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"seat.scan-mode": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"settings.brightness-00": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.brightness-01": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.brightness-02": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.brightness-03": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.controls-mapping": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.device-info-dump": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.display-info": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.display-info-01": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.display-info-02": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.display-info-03": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.display-info-04": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.display-info-off": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.display-info-session": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.display-info-session-off": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.joystick-swap": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"settings.key-rebind": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"social.accept": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"social.chat": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"social.chat-channel-cycle": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"social.comm-link": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"social.comms": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"social.hail": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"social.ignore": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"social.reject": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-all-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-all-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-attacker-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-attacker-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-friendly-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-friendly-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-hostile-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-hostile-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-pinned-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-pinned-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-subtarget-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-subtarget-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-visible-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.cycle-visible-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"targeting.target-under-reticle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.esp": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.esp-hold": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.fire-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.gyro-stabilization": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.gyro-stabilization.alt": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.instant-zoom": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.mouse-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.mouse-mode-cycle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.mouse-mode-pointer": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.mouse-mode-relative": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.mouse-mode-vjoy": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.position-change": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.recenter": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.remote": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.remote-01": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.remote-02": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.remote-03": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.remote-exit": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.remote-next": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.remote-prev": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.remote.highlight": {
+"frame": "full",
+"look": "highlight",
+"ornament": "diagonals"
+},
+"turret.zoom-in": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.zoom-in.alt": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.zoom-out": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"turret.zoom-out.alt": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"ui.pause": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"view.look-behind": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"view.precision-targeting-tracking": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"voip.mute": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"voip.push-to-talk": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"voip.push-to-talk-proximity": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"voip.push-to-talk.alt": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"voip.unmute": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"voip.vr": {
+"frame": "none",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.aim-assist": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.aim-assist-off": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.aim-mode-auto": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.aim-mode-cycle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.aim-mode-painting": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.aim-mode-pip": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.convergence-distance-minus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.convergence-distance-plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.emp": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.fire-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.gimbal-auto": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.gimbal-fixed": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.gimbal-lock": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.gimbal-manual": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.gimbal-mode-cycle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.gimbal-state": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.gunnery-ui-plus": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.mouse-mode": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.pip-fade": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.pip-lag": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.pip-lead": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.pip-lead-lag-toggle": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.pip-precision-line": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.pip-type": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.precision-targeting": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.quantum-interdiction": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.quantum-jammer": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.quantum-snare-pulse": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+},
+"weapons.rounds": {
+"frame": "full",
+"look": "plain",
+"ornament": "none"
+}
+}
+}
