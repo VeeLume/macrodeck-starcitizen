@@ -14,7 +14,7 @@ members = ["crates/sc-core"]
 macrodeck-lib = { git = "https://github.com/veelume/deck-kit", tag = "v0.12.1" }
 sc-core = { path = "crates/sc-core" }
 # Only the game's local telemetry: no account access, no launcher session.
-sc-dossier = { git = "https://github.com/VeeLume/sc-dossier", tag = "v0.17.0", default-features = false, features = ["telemetry"] }
+sc-dossier = { git = "https://github.com/VeeLume/sc-dossier", tag = "v0.18.0", default-features = false, features = ["telemetry"] }
 
 anyhow = "1"
 arc-swap = "1"

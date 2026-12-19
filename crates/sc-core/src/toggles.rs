@@ -76,9 +76,12 @@ impl ToggleGroup {
         bindings.find(&self.map, name).map(|(_, a)| a)
     }
 
-    /// Whether this build has it.
+    /// Whether this build has it in its own map. One whose actions a game
+    /// update moved ([`crate::model::MOVED_ACTIONS`]) still fires for buttons
+    /// saved with it, but is not offered: the group of the new map is.
     pub fn exists(&self, bindings: &ParsedBindings) -> bool {
-        self.actions().any(|a| self.find(a, bindings).is_some())
+        self.actions()
+            .any(|a| bindings.find_exact(&self.map, a).is_some())
     }
 
     /// What its states are called: off and on.
@@ -115,6 +118,25 @@ mod tests {
                 group.id
             );
         }
+    }
+
+    /// 5.0: the door actions live in seat_general only.
+    #[test]
+    fn moved_door_actions_fire_for_old_groups_but_only_the_new_is_offered() {
+        let five = parse_default_profile(
+            r#"<profile><actionmap name="seat_general">
+            <action name="v_toggle_all_doors" keyboard="o"/>
+            </actionmap><actionmap name="vehicle_general">
+            <action name="v_horn" keyboard="h"/>
+            </actionmap></profile>"#,
+        )
+        .unwrap();
+        let ship = find("spaceship_general.all_doors").unwrap();
+        let vehicle = find("vehicle_general.all_doors").unwrap();
+        for group in [ship, vehicle] {
+            assert_eq!(group.action_for(true, &five), Some("v_toggle_all_doors"));
+        }
+        assert!(ship.exists(&five) && !vehicle.exists(&five));
     }
 
     fn bindings(toggle: &str, on: &str) -> ParsedBindings {

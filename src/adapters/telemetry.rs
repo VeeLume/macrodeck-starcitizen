@@ -10,10 +10,11 @@ use std::time::Duration;
 use crossbeam_channel::{Receiver, RecvTimeoutError, bounded};
 use macrodeck_lib::prelude::*;
 use sc_dossier::telemetry::{self, Status};
-use tracing::info;
+use tracing::{info, warn};
 
 use crate::actions::toggle::Toggle;
 use crate::faces;
+use crate::state::Installs;
 use crate::systems;
 use crate::telemetry::{Changes, Link, Telemetry};
 
@@ -48,7 +49,9 @@ impl Adapter for TelemetryReader {
         let stopped = Arc::new(AtomicBool::new(false));
         // Not joined: it notices a stop within five seconds, by itself.
         let (reader_cx, reader_stopped) = (cx.clone(), stopped.clone());
-        telemetry::spawn(telemetry::DEFAULT_ADDR, move |status| {
+        let passphrase_cx = cx.clone();
+        let passphrase = move || game_passphrase(&passphrase_cx);
+        telemetry::spawn(telemetry::DEFAULT_ADDR, passphrase, move |status| {
             if reader_stopped.load(Ordering::Relaxed) {
                 return ControlFlow::Break(());
             }
@@ -70,18 +73,39 @@ impl Adapter for TelemetryReader {
     }
 }
 
+/// The passphrase 5.0 asks for, from the profile of the selected installation,
+/// else of any other one that has saved one. Asked on every connect, so a
+/// switch of installation or a regenerated passphrase is picked up. LIVE 4.10
+/// ignores it.
+fn game_passphrase(cx: &Context) -> Option<String> {
+    let installs = cx.try_ext::<Installs>()?.snapshot();
+    let selected = installs.current();
+    selected
+        .into_iter()
+        .chain(installs.installs.iter())
+        .find_map(|install| telemetry::passphrase(&install.root))
+}
+
 /// Keep what the stream reports.
 fn take(cx: &Context, status: Status) {
     let Some(telemetry) = cx.try_ext::<Telemetry>() else {
         return;
     };
-    let (link, frame) = match status {
-        Status::Frame(frame) => (Link::Live, Some(frame)),
-        Status::Connected | Status::Idle => (Link::Idle, None),
-        _ => (Link::Off, None),
+    let (link, frame, reason) = match status {
+        Status::Frame(frame) => (Link::Live, Some(frame), None),
+        Status::Connected | Status::Idle => (Link::Idle, None, None),
+        Status::Unavailable(e) => (Link::Off, None, Some(e)),
+        _ => (Link::Off, None, None),
     };
     if telemetry.set(link, frame) != link {
-        info!(link = link.id(), "telemetry");
+        // Why it is off matters on 5.0: the stream needs user.cfg and the
+        // passphrase, and says which one is missing.
+        match &reason {
+            Some(
+                e @ (sc_dossier::Error::TelemetryOff | sc_dossier::Error::TelemetryPassphrase),
+            ) => warn!(link = link.id(), "telemetry: {e}"),
+            _ => info!(link = link.id(), "telemetry"),
+        }
     }
 }
 

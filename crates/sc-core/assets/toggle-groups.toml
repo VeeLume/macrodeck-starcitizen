@@ -96,13 +96,17 @@ off = "v_light_amplification_off"
 label_on = "Light Amp"
 label_off = "Light Amp"
 
-# ── spaceship_general ──
+# ── spaceship_general, since 5.0 seat_general ──
+# 5.0 moved the door and port actions of spaceship_general and vehicle_general
+# into seat_general. The ids stay, so saved buttons keep working; the
+# vehicle_general groups below still fire for buttons saved with them, but are
+# no longer offered (sc_core::model::MOVED_ACTIONS).
 
 [[group]]
 id = "spaceship_general.all_doors"
 name = "All Doors"
-description = "Open or close all ship doors at once."
-map = "spaceship_general"
+description = "Open or close all doors of the ship or vehicle at once."
+map = "seat_general"
 toggle = "v_toggle_all_doors"
 on = "v_open_all_doors"
 off = "v_close_all_doors"
@@ -112,8 +116,8 @@ label_off = "Doors Closed"
 [[group]]
 id = "spaceship_general.all_doorlocks"
 name = "All Door Locks"
-description = "Lock or unlock all ship doors."
-map = "spaceship_general"
+description = "Lock or unlock all doors of the ship or vehicle."
+map = "seat_general"
 toggle = "v_toggle_all_doorlocks"
 on = "v_unlock_all_doors"
 off = "v_lock_all_doors"
@@ -123,8 +127,8 @@ label_off = "Doors Locked"
 [[group]]
 id = "spaceship_general.all_portlocks"
 name = "All Port Locks"
-description = "Lock or unlock all ship cargo ports."
-map = "spaceship_general"
+description = "Lock or unlock all cargo ports of the ship or vehicle."
+map = "seat_general"
 toggle = "v_toggle_all_portlocks"
 on = "v_unlock_all_ports"
 off = "v_lock_all_ports"

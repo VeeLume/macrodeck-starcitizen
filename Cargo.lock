@@ -1844,8 +1844,8 @@ dependencies = [
 
 [[package]]
 name = "sc-dossier"
-version = "0.17.0"
-source = "git+https://github.com/VeeLume/sc-dossier?tag=v0.17.0#36e1449879713a381b0807fc4cb354ffcfacbcfd"
+version = "0.18.0"
+source = "git+https://github.com/VeeLume/sc-dossier?tag=v0.18.0#f4d14590ad0e69b1a6a30f55460219d89c392b16"
 dependencies = [
  "prost",
  "protoc-bin-vendored",

@@ -50,9 +50,17 @@ While the launcher updates an installation, its bindings wait and load when it i
 Bindings you change in the game are loaded within a few seconds of the game saving them.
 
 - **Telemetry variables**, from the game's own local stream (read-only, `127.0.0.1:2942`).
-  The game serves it when the RSI Launcher was started with
-  `GRPC_CLIENT_SERVER_ENABLED=true` in its environment; `sc_telemetry` is `off` without it.
-  A value the game does not send right now is unavailable.
+  Since 5.0 the game serves it with these two lines in `user.cfg` in the installation's folder
+  (e.g. `StarCitizen\LIVE\user.cfg`; create the file if there is none):
+
+  ```
+  grpc.client.server.enabled = true
+  server.game.telemetry.enabled = 1
+  ```
+
+  The stream also wants the passphrase the game saves in the profile; the plugin reads it
+  from the installation in use. `sc_telemetry` is `off` without either, and the plugin's log
+  says which is missing. A value the game does not send right now is unavailable.
 
   | Variables | What |
   |-----------|------|
@@ -138,7 +146,8 @@ cargo release patch --execute
 ```
 
 Print the game's raw telemetry fields as they change while it runs (stop with Ctrl-C);
-`SC_PROBE` narrows it to paths containing one of its words:
+`SC_PROBE` narrows it to paths containing one of its words, and `SC_GAME_DIR` names the
+installation whose passphrase it uses (e.g. `<StarCitizen>\LIVE`):
 
 ```powershell
 $env:SC_PROBE = 'power,weapons'; cargo test probe_live -- --ignored --nocapture

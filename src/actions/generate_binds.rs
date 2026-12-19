@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use anyhow::{Context as _, Result};
 use macrodeck_lib::prelude::*;
-use sc_core::generate::{AutofillConfig, config, generate_bindings, render_xml};
+use sc_core::generate::{AutofillConfig, config, generate_bindings, move_rebinds, render_xml};
 use sc_core::{Installation, LoadedBindings};
 use serde_json::{Map, Value};
 use tracing::{info, warn};
@@ -133,6 +133,7 @@ fn run(
     config.profile_name = name.to_string();
 
     let defaults;
+    let moved;
     let (bindings, overrides) = if settings.ignore_user_binds {
         if let Some(why) = loader::why_not_readable(cx, install) {
             anyhow::bail!(why);
@@ -140,7 +141,9 @@ fn run(
         defaults = sc_core::load_defaults(install)?.0;
         (&defaults, &[][..])
     } else {
-        (&loaded.bindings, loaded.user_overrides.as_slice())
+        // A rebind of an action the game moved keeps its key in the new map.
+        moved = move_rebinds(&loaded.bindings, &loaded.user_overrides);
+        (&moved.0, moved.1.as_slice())
     };
 
     let result = generate_bindings(bindings, overrides, &config);

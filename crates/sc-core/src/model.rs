@@ -6,6 +6,14 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
+/// Action maps a game update moved actions out of, and the map they went to:
+/// `(from, to)`. 5.0 put the door and port actions that `spaceship_general` and
+/// `vehicle_general` both listed into `seat_general`.
+pub const MOVED_ACTIONS: &[(&str, &str)] = &[
+    ("spaceship_general", "seat_general"),
+    ("vehicle_general", "seat_general"),
+];
+
 /// The complete parsed binding data from a Star Citizen installation.
 #[derive(Debug, Clone, Default)]
 pub struct ParsedBindings {
@@ -22,8 +30,23 @@ impl ParsedBindings {
         self.action_maps.iter().map(|m| m.actions.len()).sum()
     }
 
-    /// The action `action_name` in the map `map_name`.
+    /// The action `action_name` in the map `map_name`, else where a game update
+    /// moved it ([`MOVED_ACTIONS`]), so buttons saved before still work.
     pub fn find(&self, map_name: &str, action_name: &str) -> Option<(&ActionMap, &GameAction)> {
+        self.find_exact(map_name, action_name).or_else(|| {
+            MOVED_ACTIONS
+                .iter()
+                .filter(|(from, _)| *from == map_name)
+                .find_map(|(_, to)| self.find_exact(to, action_name))
+        })
+    }
+
+    /// The action `action_name` in the map `map_name` itself.
+    pub fn find_exact(
+        &self,
+        map_name: &str,
+        action_name: &str,
+    ) -> Option<(&ActionMap, &GameAction)> {
         self.action_maps
             .iter()
             .filter(|m| m.name.as_ref() == map_name)

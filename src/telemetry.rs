@@ -593,7 +593,9 @@ mod tests {
     /// Prints the game's raw telemetry, one `path = value` line per field
     /// whenever it changes: what the game sends, before the plugin reads it.
     /// `SC_PROBE` narrows it to paths containing one of its comma-separated
-    /// words, e.g. `power,weapons`. Runs until stopped (Ctrl-C).
+    /// words, e.g. `power,weapons`. 5.0 wants the passphrase saved in the
+    /// profile: `SC_GAME_DIR` names the installation to read it from, e.g.
+    /// `…\StarCitizen\LIVE`. Runs until stopped (Ctrl-C).
     #[test]
     #[ignore = "needs the game"]
     fn probe_live() {
@@ -634,7 +636,9 @@ mod tests {
             .filter(|w| !w.is_empty())
             .collect();
         let mut last: BTreeMap<String, String> = BTreeMap::new();
-        let handle = telemetry::spawn(telemetry::DEFAULT_ADDR, move |status| {
+        let game_dir = std::env::var_os("SC_GAME_DIR").map(std::path::PathBuf::from);
+        let passphrase = move || telemetry::passphrase(game_dir.as_deref()?);
+        let handle = telemetry::spawn(telemetry::DEFAULT_ADDR, passphrase, move |status| {
             let frame = match status {
                 Status::Frame(frame) => frame,
                 other => {

@@ -9,8 +9,8 @@ use std::fmt::Write;
 use tracing::{info, warn};
 
 use crate::HIDDEN_ACTION_MAPS;
-use crate::model::{Device, ParsedBindings};
-use crate::overlay::UserOverride;
+use crate::model::{Device, MOVED_ACTIONS, ParsedBindings};
+use crate::overlay::{UserOverride, apply_overlay};
 
 // ── Configuration ───────────────────────────────────────────────────────────────
 
@@ -371,6 +371,59 @@ pub fn generate_bindings(
     }
 
     AutofillResult { generated, skipped }
+}
+
+/// The user's rebinds with those of actions a game update moved
+/// ([`MOVED_ACTIONS`]) put under the new map, and `bindings` with them applied.
+/// The game drops a rebind left under the old map; moved, it keeps the user's
+/// key when the generated profile is imported, and no new one is generated.
+/// A rebind the user already made in the new map wins over the moved one.
+pub fn move_rebinds(
+    bindings: &ParsedBindings,
+    user_overrides: &[UserOverride],
+) -> (ParsedBindings, Vec<UserOverride>) {
+    let has = |map: &str, action: &str| {
+        user_overrides
+            .iter()
+            .any(|o| o.action_map == map && o.action_name == action)
+    };
+    let mut moved = Vec::new();
+    let overrides = user_overrides
+        .iter()
+        .filter_map(|o| {
+            if bindings.find_exact(&o.action_map, &o.action_name).is_some() {
+                return Some(o.clone());
+            }
+            let Some((_, to)) = MOVED_ACTIONS.iter().find(|(from, to)| {
+                *from == o.action_map && bindings.find_exact(to, &o.action_name).is_some()
+            }) else {
+                return Some(o.clone());
+            };
+            if has(to, &o.action_name) {
+                info!(
+                    map = o.action_map,
+                    action = o.action_name,
+                    "moved rebind dropped: the new map has one"
+                );
+                return None;
+            }
+            info!(
+                from = o.action_map,
+                to,
+                action = o.action_name,
+                "rebind moved"
+            );
+            let o = UserOverride {
+                action_map: (*to).to_string(),
+                ..o.clone()
+            };
+            moved.push(o.clone());
+            Some(o)
+        })
+        .collect();
+    let mut bindings = bindings.clone();
+    apply_overlay(&mut bindings, &moved);
+    (bindings, overrides)
 }
 
 /// Render a profile the game can import: the user's own rebinds exactly as
@@ -778,6 +831,58 @@ mod tests {
         let two = back.iter().find(|o| o.action_name == "v_two").unwrap();
         let before = overrides.iter().find(|o| o.action_name == "v_two").unwrap();
         assert_eq!(two.rebinds, before.rebinds);
+    }
+
+    /// 5.0 moved the door actions to seat_general: a key the user gave one
+    /// under spaceship_general goes there, so nothing new is generated for it
+    /// and nothing else gets that key.
+    #[test]
+    fn rebinds_of_moved_actions_go_to_the_new_map() {
+        let mut b = bindings();
+        b.action_maps[1]
+            .actions
+            .push(action("v_toggle_all_doors", &[]));
+        b.action_maps[1]
+            .actions
+            .push(action("v_lock_all_doors", &[]));
+        let user = r#"<ActionMaps><ActionProfiles profileName="default">
+  <actionmap name="spaceship_general">
+   <action name="v_toggle_all_doors"><rebind input="kb1_f1"/></action>
+   <action name="v_lock_all_doors"><rebind input="kb1_f2"/></action>
+   <action name="v_one"><rebind input="js2_button3"/></action>
+  </actionmap>
+  <actionmap name="seat_general">
+   <action name="v_lock_all_doors"><rebind input="kb1_f3"/></action>
+  </actionmap></ActionProfiles></ActionMaps>"#;
+        let overrides = parse_user_overlay(user).unwrap();
+        apply_overlay(&mut b, &overrides);
+        let (b, overrides) = move_rebinds(&b, &overrides);
+
+        let at = |map: &str, action: &str| {
+            overrides
+                .iter()
+                .filter(|o| o.action_map == map && o.action_name == action)
+                .count()
+        };
+        assert_eq!(at("seat_general", "v_toggle_all_doors"), 1);
+        assert_eq!(at("spaceship_general", "v_toggle_all_doors"), 0);
+        // The one made in the new map wins.
+        assert_eq!(at("seat_general", "v_lock_all_doors"), 1);
+        assert_eq!(at("spaceship_general", "v_lock_all_doors"), 0);
+        // Still in its map: untouched.
+        assert_eq!(at("spaceship_general", "v_one"), 1);
+
+        let result = generate_bindings(&b, &overrides, &AutofillConfig::default());
+        assert_eq!(generated(&result, "v_toggle_all_doors"), None);
+        assert!(result.generated.iter().all(|g| g.combo_key() != "f1"));
+        let xml = render_xml(&result.generated, &overrides, "p");
+        let seat = xml
+            .split("<actionmap name=\"seat_general\">")
+            .nth(1)
+            .unwrap();
+        let seat = seat.split("</actionmap>").next().unwrap();
+        assert!(seat.contains("v_toggle_all_doors") && seat.contains("kb1_f1"));
+        assert!(seat.contains("kb1_f3") && !seat.contains("kb1_f2"));
     }
 
     /// Against the installed build: every rebind of the user survives, and no

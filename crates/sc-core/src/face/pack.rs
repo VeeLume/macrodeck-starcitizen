@@ -85,9 +85,15 @@ impl FaceTable {
         names
     }
 
-    /// The faces of the game action `map::action`.
+    /// The faces of the game action `map::action`, else of the map a game
+    /// update moved it from: the table was made before 5.0.
     pub fn action(&self, map: &str, action: &str) -> Option<&ActionFaces> {
-        self.actions.get(&format!("{map}::{action}"))
+        self.actions.get(&format!("{map}::{action}")).or_else(|| {
+            crate::model::MOVED_ACTIONS
+                .iter()
+                .filter(|(_, to)| *to == map)
+                .find_map(|(from, _)| self.actions.get(&format!("{from}::{action}")))
+        })
     }
 }
 
@@ -191,6 +197,14 @@ mod tests {
             .action("seat_general", "v_light_amplification_toggle")
             .unwrap();
         assert_eq!(lamp.icons, ["seat.light-amplification"]);
+        // Moved there in 5.0; the table still has them by the old map.
+        let doors = t.action("seat_general", "v_toggle_all_doors");
+        assert_eq!(
+            doors.map(|d| &d.icons),
+            t.action("spaceship_general", "v_toggle_all_doors")
+                .map(|d| &d.icons)
+        );
+        assert!(doors.is_some());
     }
 
     #[test]
