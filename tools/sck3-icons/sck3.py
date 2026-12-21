@@ -2,7 +2,7 @@
 
 `SCK3_ICONS` lists the pack's white icon folders, separated by `;` (`:` off Windows), newest
 first: Icons/SCK3_4-0-1_Icons_byKVT_V2_ffffff_white, then SCK3_IconPack_v3-0-260212_white_original
-for the icons 4.0.1 dropped (sheets 23 and 24). A file is taken from the first folder that has it.
+for the icons 4.0.1 dropped. A file is taken from the first folder that has it.
 """
 import os
 

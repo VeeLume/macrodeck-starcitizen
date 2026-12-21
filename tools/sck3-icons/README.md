@@ -1,26 +1,51 @@
 # SCK3 icons
 
 How the icons of the StarCitizen Kommand Kontrol Kit (SCK3, MIT, KVT KORP, see
-`LICENSE-SCK3.txt`) became the plugin's bundled icon pack and its action table: the 782 of
-release 4.0.1 (sheets 1-22), and 61 more from release v3.0 (sheets 23-24): icons 4.0.1 dropped,
-such as LAMP, the aim modes and the turret mouse modes, plus pixel copies of indexed icons. The
-pictures themselves are not in the repository; every script that reads them finds them through
-`sck3.py`, in the folders `SCK3_ICONS` lists (4.0.1's white folder first, then v3.0's, separated
-by `;`). Run them from this folder with Pillow (`uv run --with pillow python …`).
+`LICENSE-SCK3.txt`) become the plugin's bundled icon pack and its action table. The pictures
+themselves are not in the repository: 782 are from release 4.0.1, 61 from release v3.0 (icons
+4.0.1 dropped, such as LAMP and the aim modes).
 
 | File | What it is |
 |------|------------|
-| `index.json` | Sheet label (`4.2`) to the pack's file name |
-| `actions.tsv` | Every game action of LIVE 4.10: `map::action`, category, label |
-| `BRIEF.md`, `out1/` | First pass: what each icon shows and which actions it is for |
-| `merge.py` → `classified.json` | First pass merged |
-| `features.py` → `features.json` | Measured per icon: frame, grey on fill, ink |
-| `BRIEF2.md`, `out2/` | Second pass: style, pair, new name, plus every correction from the review. **The source of truth.** |
-| `ornaments.py` | Tags ornaments (brackets, crosshair, diagonals, cross) into `out2/` |
-| `confirm.py` | Marks icons as confirmed in `out2/` |
-| `merge2.py` → `styled.json`, `table2.json` | Checks `out2/` and writes the icon list and the action table (`merge2.py page.html` also a review page) |
-| `build_pack.py` | Builds `bundle/icon-packs/sck3.macroDeckIconPack`: takes the frame, glow and ornaments the plugin draws out of each picture, using the plugin's own drawing (`render_samples` with `layer`). Needs cargo. |
-| `samples.py`, `review3.py`, `compare.py` | Drawn faces next to the originals (with `cargo run -p sc-core --example render_samples`) |
-| `uncertain.json` | Questions for the review; empty once answered |
+| `icons.jsonl` | One reviewed line per icon: what it shows, its style, its name and its game actions. **Edit this one.** |
+| `actions.tsv` | The game actions the icons were matched to (LIVE 4.10): `map::action`, category, name |
+| `icons.py` | Checks `icons.jsonl` and writes the table the plugin embeds, `crates/sc-core/assets/sck3-faces.json` |
+| `build_pack.py` | Builds `bundle/icon-packs/sck3.macroDeckIconPack`. Needs cargo, Pillow and the SCK3 download |
+| `sck3.py` | Finds the pictures in the folders `SCK3_ICONS` lists |
 
-`BRIEF2.md` describes the naming scheme and the fields.
+After a change to `icons.jsonl` run `python icons.py`. Rebuild the pack as well if a name, a style or
+`bundle` changed; the command is in the repository's README.
+
+The pack holds each picture without the frame, glow and ornament the plugin draws itself. They are
+taken out with the plugin's own drawing (the `render_layers` example of `sc-core`).
+
+## Fields
+
+| Field | Meaning |
+|-------|---------|
+| `label` | A fixed id for the icon, used by `pair` and `base` |
+| `file` | The picture's name in the SCK3 download |
+| `name` | The name in the pack, see below |
+| `content` | `text` (words only), `boxed` (words, at least one in a drawn box), `glyph-text`, `glyph`, `tile-part` (a piece of a picture spread over several buttons), `decor` |
+| `look` | `plain`, `highlight` (white glow inside the frame) or `on` (flat grey fill) |
+| `frame` | `none`, `full`, `open-left` and the other sides, `sides`, or `other` for one the plugin cannot draw, which stays in the picture |
+| `ornament` | `none`, `brackets`, `brackets-wide`, `brackets-in`, `crosshair`, `diagonals`, `cross` |
+| `glyph`, `text` | What is drawn, in words, and the words on it |
+| `render` | For `text` and `boxed`: what the plugin writes instead of the picture. `\n` breaks a line, `[WORD]` draws a box |
+| `pair` | The counterpart and which side this one is, such as `up`, `on` or `open` |
+| `base` | For an `on` or `highlight` icon: the same icon in its plain look |
+| `bundle` | Whether the picture goes into the pack. Texts do not, the plugin draws them |
+| `actions` | Its game actions, best match first |
+| `on_state_for` | Actions on which this picture shows the on state |
+| `demote` | Puts the icon behind the others of its actions |
+| `note` | Anything a reviewer should know. A second copy of a drawing has the same name and `duplicate of <label>` here |
+
+## Names
+
+`<area>.<subject>[.<variant>]`: lowercase letters, digits and `-`, at most 48 characters.
+
+- **area:** what the icon is for in the game, one of the list in `icons.py`.
+- **subject:** game words spelled out, the object first, then what happens to it, then a two-digit
+  number: `gear-down`, `fov-minus`, `view-save-03`. Never a colour, a version or the frame.
+- **variant:** only for a second drawing of the same subject: `highlight`, `on`, `text`, `boxed`,
+  `alt`, `alt2`.

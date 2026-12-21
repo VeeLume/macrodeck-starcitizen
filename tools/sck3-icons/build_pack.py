@@ -2,11 +2,11 @@
 
 usage: SCK3_ICONS=<white icons folder> python build_pack.py <out.macroDeckIconPack>
 
-Takes every icon styled.json marks to bundle (run merge2.py first), under its new name. What
+Takes every icon icons.jsonl marks to bundle, under its new name. What
 the plugin draws itself is taken out of the picture: the frame (full, open on a side, sides),
-the glow and the ornaments, as styled.json records them for the icon. The plugin draws them in
+the glow and the ornaments, as icons.jsonl records them for the icon. The plugin draws them in
 its colour and state, so they are never drawn twice. The layer to take out is the plugin's own
-(sc-core's render_samples example); frames the plugin cannot draw ("other") stay. Pictures are lossless WebP, the
+(sc-core's render_layers example); frames the plugin cannot draw ("other") stay. Pictures are lossless WebP, the
 format Macro Deck keeps as an icon's master. Ids are derived from the names and the archive
 carries fixed timestamps, so the same data builds the same bytes.
 """
@@ -23,6 +23,7 @@ import zipfile
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import icons
 from sck3 import src  # the pack's pictures, from SCK3_ICONS
 SIZE = 288
 STAMP = "2026-12-03T00:00:00Z"
@@ -40,7 +41,6 @@ PACK = {
 }
 
 
-DRAWN_FRAMES = {"full", "open-left", "open-right", "open-top", "open-bottom", "sides"}
 # Lines the plugin draws are taken out with a margin: the pack's antialiasing differs, and some
 # frames sit a pixel off.
 LINE_MARGIN = 2
@@ -50,11 +50,7 @@ GLOW_RESIDUE = 0.12
 
 def decor_of(row):
     """The decor the plugin draws for this icon, or None when it draws nothing."""
-    d = {
-        "frame": row.get("frame") if row.get("frame") in DRAWN_FRAMES else "none",
-        "ornament": row.get("ornament") or "none",
-        "look": row.get("look") or "plain",
-    }
+    d = icons.decor(row)
     return None if d == {"frame": "none", "ornament": "none", "look": "plain"} else d
 
 
@@ -64,14 +60,14 @@ def decor_key(d):
 
 def render_layers(decors, work):
     """Draw each decor, and its lines alone, white on transparent at the pack's size."""
-    samples = []
+    specs = []
     for d in decors:
-        samples.append({"id": decor_key(d), "layer": SIZE, **d})
-        samples.append({"id": decor_key(d) + "~lines", "layer": SIZE, **d, "look": "plain"})
+        specs.append({"id": decor_key(d), "size": SIZE, **d})
+        specs.append({"id": decor_key(d) + "~lines", "size": SIZE, **d, "look": "plain"})
     spec = os.path.join(work, "layers.json")
-    json.dump(samples, open(spec, "w", encoding="utf-8"))
+    json.dump(specs, open(spec, "w", encoding="utf-8"))
     root = os.path.normpath(os.path.join(HERE, "..", ".."))
-    subprocess.run(["cargo", "run", "-q", "-p", "sc-core", "--example", "render_samples", "--", spec, work],
+    subprocess.run(["cargo", "run", "-q", "-p", "sc-core", "--example", "render_layers", "--", spec, work],
                    cwd=root, check=True)
     layers = {}
     for d in decors:
@@ -121,8 +117,7 @@ def picture(row, layer):
 
 def main():
     out = sys.argv[1]
-    rows = json.load(open(os.path.join(HERE, "styled.json"), encoding="utf-8"))
-    keep = [r for r in rows if r.get("bundle") and not r.get("duplicate_of")]
+    keep = icons.bundled(icons.load())
     names = [r["name"] for r in keep]
     assert len(names) == len({n.lower() for n in names}), "names must be unique"
 
