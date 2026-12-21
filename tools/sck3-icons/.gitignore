@@ -1,8 +1,1 @@
-# Review output, rebuilt from the data
-*.html
-*.png
-stripped/
-rendered/
-gear/
-samples.json
-gear.json
+__pycache__/

@@ -2,7 +2,7 @@
 //! decorated, and the pictures themselves.
 //!
 //! [`table`] is embedded (`assets/sck3-faces.json`, written by
-//! `tools/sck3-icons/merge2.py`). The pictures are in the pack file the plugin
+//! `tools/sck3-icons/icons.py`). The pictures are in the pack file the plugin
 //! ships (`icon-packs/sck3.macroDeckIconPack`, also Macro Deck's library copy),
 //! read with [`IconPack`]. They carry no frame, glow or ornament: [`Decor`]
 //! says what to draw around them.
