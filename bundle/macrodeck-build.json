@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "include": ["licenses"],
   "targets": {
     "win-x64": {
       "executable": "pwsh",
