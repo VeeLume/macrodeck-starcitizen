@@ -34,6 +34,7 @@ fn main() -> anyhow::Result<()> {
         }
         HookEvent::SessionOpened { .. } | HookEvent::ConfigChanged => {
             faces::spawn_load_settings(cx);
+            loader::spawn_hint(cx);
         }
         HookEvent::IconPacksReady { .. } => {
             faces::spawn_map_icons(cx);
@@ -52,7 +53,7 @@ fn main() -> anyhow::Result<()> {
         .add_adapter(adapters::game_watch::GameWatch)
         .add_adapter(adapters::telemetry::TelemetryReader)
         .setup_flow(
-            SetupFlowProvider::new(setup::FaceSetup::default)
+            SetupFlowProvider::new(setup::Setup::default)
                 .single_entry()
                 .optional(),
         )

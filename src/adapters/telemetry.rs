@@ -103,13 +103,13 @@ fn game_passphrase(cx: &Context) -> Option<String> {
 fn problem(error: &Error) -> &'static str {
     match error {
         Error::TelemetryOff => {
-            "The game's telemetry is switched off. Add server.game.telemetry.enabled = 1 to user.cfg and restart the game."
+            "The game's telemetry is switched off. Turn it on in the plugin's setup, then restart the game."
         }
         Error::TelemetryPassphrase => {
             "The game refused the telemetry passphrase saved in its profile."
         }
         _ => {
-            "The game sends no telemetry yet. If it stays that way, add grpc.client.server.enabled = true and server.game.telemetry.enabled = 1 to user.cfg and restart the game."
+            "The game sends no telemetry yet. If it stays that way, turn it on in the plugin's setup and restart the game."
         }
     }
 }

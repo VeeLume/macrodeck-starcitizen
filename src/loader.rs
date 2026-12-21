@@ -25,6 +25,18 @@ pub fn spawn_reload(cx: &Context, rediscover: bool) {
     }
 }
 
+/// Point to the setup in the background if a new user needs it: once the
+/// bindings are loaded and a session is open, whichever comes last.
+pub fn spawn_hint(cx: &Context) {
+    let cx = cx.clone();
+    let spawned = std::thread::Builder::new()
+        .name("sc-setup-hint".into())
+        .spawn(move || crate::setup::hint(&cx));
+    if let Err(e) = spawned {
+        warn!("could not start the setup hint: {e}");
+    }
+}
+
 fn reload(cx: &Context, rediscover: bool) {
     let _one_at_a_time = LOADING.lock().unwrap_or_else(|e| e.into_inner());
     let (Some(installs), Some(bindings)) = (cx.try_ext::<Installs>(), cx.try_ext::<Bindings>())
@@ -71,6 +83,7 @@ fn reload(cx: &Context, rediscover: bool) {
     };
     bindings.set(status);
     refresh(cx);
+    crate::setup::hint(cx);
 }
 
 /// Whether the user's `actionmaps.xml` is not the one the loaded bindings were

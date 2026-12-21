@@ -5,6 +5,17 @@ Bridge Star Citizen keybindings with Macro Deck.
 A [Macro Deck 3](https://macro-deck.app) plugin built on
 [`macrodeck-lib`](https://github.com/veelume/deck-kit). Windows only.
 
+## Setup
+
+Open the plugin's setup in Macro Deck. It writes files only if you pick that, and skips what is
+already done:
+
+1. **Telemetry:** adds the two lines to the game's `user.cfg` that make it tell the plugin about
+   your ship, money and contract. Restart the game afterwards.
+2. **Keys:** writes a keybinding profile with a free key for every action that has none, and
+   shows how to load it in the game. Without a key a button does nothing.
+3. **Button faces:** style, label mode, background and how a Toggle looks.
+
 ## What it does
 
 - **Execute binding** presses the keyboard or mouse binding of any Star Citizen action,
@@ -27,8 +38,8 @@ A [Macro Deck 3](https://macro-deck.app) plugin built on
   what was last set.
 - **Faces:** Execute binding and Toggle can be a button's icon: an image from your icon folder (best
   matches listed first), or a title or the action's name, rendered. Both kinds share one
-  background, so they can be mixed. The plugin's setup in Macro Deck asks for the icon folder,
-  style, label mode and background; a button can override style, label mode and font.
+  background, so they can be mixed. The plugin's setup in Macro Deck asks for the style, label
+  mode and background; a button can override style, label mode and font.
   Generate binds and Switch installation show the channel, version and number of binds. Your
   own fonts, styles, label modes and abbreviations go into `%APPDATA%\icu.veelume.starcitizen`.
 - **Show icon or text** gives a button the same look without pressing anything: pick an icon
@@ -56,7 +67,8 @@ Bindings you change in the game are loaded within a few seconds of the game savi
 
 - **Telemetry variables**, from the game's own local stream (read-only, `127.0.0.1:2942`).
   Since 5.0 the game serves it with these two lines in `user.cfg` in the installation's folder
-  (e.g. `StarCitizen\LIVE\user.cfg`; create the file if there is none):
+  (e.g. `StarCitizen\LIVE\user.cfg`). The setup adds them, or do it yourself; create the file if
+  there is none:
 
   ```
   grpc.client.server.enabled = true

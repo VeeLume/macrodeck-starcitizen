@@ -103,7 +103,14 @@ impl Action for GenerateBinds {
             );
         }
         match run(cx, install, loaded, name, &settings) {
-            Ok(message) => {
+            Ok(written) => {
+                let message = written.map_or_else(
+                    || "Every action already has a key; no profile written.".to_string(),
+                    |w| {
+                        let what = w.summary();
+                        format!("{what} Import it in the game's keybinding settings.")
+                    },
+                );
                 info!("{message}");
                 if let Err(e) = cx.md().notify("Star Citizen", message) {
                     warn!("not notified: {}", e.message);
@@ -118,14 +125,57 @@ impl Action for GenerateBinds {
     }
 }
 
-/// Generate and write; a sentence about the outcome.
+/// A profile that was written.
+pub struct Written {
+    pub name: String,
+    count: usize,
+    /// Actions no key was left for.
+    skipped: usize,
+    /// Whether a previous file of the name was there.
+    kept: bool,
+}
+
+impl Written {
+    pub fn summary(&self) -> String {
+        let mut text = format!("{} new bindings in {}.xml.", self.count, self.name);
+        if self.skipped > 0 {
+            text.push_str(&format!(" No free key for {} actions.", self.skipped));
+        }
+        if self.kept {
+            text.push_str(" The previous file is kept as .bak.");
+        }
+        text
+    }
+}
+
+/// Write the profile with the default name into the mappings folder of the
+/// installation in use, for the setup. `None`: every action has a key.
+pub fn write_default(cx: &Context) -> Result<Option<Written>> {
+    let (Some(installs), Some(bindings)) = (cx.try_ext::<Installs>(), cx.try_ext::<Bindings>())
+    else {
+        anyhow::bail!("The plugin is not set up.");
+    };
+    let (installs, bindings) = (installs.snapshot(), bindings.snapshot());
+    let (Some(install), Some(loaded)) = (installs.current(), bindings.loaded()) else {
+        anyhow::bail!(bindings.unavailable_reason());
+    };
+    let settings = GenerateSettings {
+        profile_name: String::new(),
+        output_folder: String::new(),
+        ignore_user_binds: false,
+    };
+    let name = AutofillConfig::default().profile_name;
+    run(cx, install, loaded, &name, &settings)
+}
+
+/// Generate and write. `None`: every action has a key already.
 fn run(
     cx: &Context,
     install: &Installation,
     loaded: &LoadedBindings,
     name: &str,
     settings: &GenerateSettings,
-) -> Result<String> {
+) -> Result<Option<Written>> {
     let mut config = match crate::faces::user_dir() {
         Some(dir) => config::load(&dir)?,
         None => AutofillConfig::default(),
@@ -152,7 +202,7 @@ fn run(
     }
     let (count, skipped) = (result.generated.len(), result.skipped.len());
     if count == 0 && skipped == 0 {
-        return Ok("Every action already has a key; no profile written.".into());
+        return Ok(None);
     }
     let xml = render_xml(&result.generated, overrides, &config.profile_name);
 
@@ -163,15 +213,12 @@ fn run(
     let path = folder.join(format!("{}.xml", config.profile_name));
     let kept = write_keeping_old(&path, &xml)?;
 
-    let mut message = format!("{count} new bindings in {}.xml.", config.profile_name);
-    if skipped > 0 {
-        message.push_str(&format!(" No free key for {skipped} actions."));
-    }
-    if kept {
-        message.push_str(" The previous file is kept as .bak.");
-    }
-    message.push_str(" Import it in the game's keybinding settings.");
-    Ok(message)
+    Ok(Some(Written {
+        name: config.profile_name,
+        count,
+        skipped,
+        kept,
+    }))
 }
 
 /// Write `path` in one step. Whether a previous file was there; it is kept

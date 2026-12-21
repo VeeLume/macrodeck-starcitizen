@@ -15,6 +15,8 @@ pub struct InstallsData {
     /// Sorted by channel priority (LIVE first).
     pub installs: Vec<Installation>,
     pub selected: usize,
+    /// Whether discovery ran; without it an empty list says nothing yet.
+    pub looked: bool,
     /// Why discovery found nothing, when it failed.
     pub error: Option<String>,
 }
@@ -42,6 +44,7 @@ impl Installs {
         self.0.store(Arc::new(InstallsData {
             installs,
             selected,
+            looked: true,
             error,
         }));
     }
