@@ -1,8 +1,8 @@
 //! Which game actions switch a ship system whose state the telemetry shows.
 //!
-//! The table was made by hand from the action names of LIVE 4.10. Every value
-//! in it was seen to follow its switch in the game (2026-12-03). G-Safe never
-//! changed, so it is not here.
+//! The table was made by hand from the game's action names. Every value in it
+//! was seen to follow the game: on LIVE 4.10 (2026-12-03), master mode and
+//! doors on LIVE 5.0 (2026-12-21). G-Safe never changed, so it is not here.
 
 use macrodeck_lib::prelude::*;
 
@@ -55,6 +55,8 @@ impl System {
 const OFF: &str = "off";
 const MOVING: &str = "moving";
 const ON: &str = "on";
+/// The game tells no state right now.
+pub const UNAVAILABLE: &str = "unavailable";
 
 #[rustfmt::skip]
 const SYSTEMS: &[System] = &[
@@ -80,6 +82,17 @@ const SYSTEMS: &[System] = &[
         ("spaceship_weapons::v_weapon_gimbals_state_toggle", Effect::Toggle),
         ("spaceship_weapons::v_weapon_gimbals_state_set_locked", Effect::On),
         ("spaceship_weapons::v_weapon_gimbals_state_set_unlocked", Effect::Off),
+    ]),
+    // On is SCM. The ship takes 8 s to get into NAV.
+    system("mode", &[
+        ("spaceship_movement::v_master_mode_cycle_long", Effect::Toggle),
+        ("spaceship_movement::v_master_mode_set_scm", Effect::On),
+        ("spaceship_movement::v_master_mode_set_nav", Effect::Off),
+    ]).moving(),
+    system("doors-open", &[
+        ("seat_general::v_toggle_all_doors", Effect::Toggle),
+        ("seat_general::v_open_all_doors", Effect::On),
+        ("seat_general::v_close_all_doors", Effect::Off),
     ]),
     system("power-plants", &[
         ("spaceship_power::v_power_toggle", Effect::Toggle),
@@ -113,7 +126,7 @@ fn of(action: &str) -> Option<(&'static System, Effect)> {
 
 /// Whether one of the variables `changed` is a system's.
 pub fn any_changed(changed: &[&str]) -> bool {
-    SYSTEMS.iter().any(|s| changed.contains(&s.variable))
+    changed.contains(&"mode-ready") || SYSTEMS.iter().any(|s| changed.contains(&s.variable))
 }
 
 /// Where a system stands.
@@ -147,6 +160,8 @@ fn position(value: &VariableValue) -> Option<Position> {
             "retracted" => Some(Position::Off),
             "deploying" => Some(Position::Deploying),
             "retracting" => Some(Position::Retracting),
+            "SCM" => Some(Position::On),
+            "NAV" => Some(Position::Off),
             _ => None,
         },
         _ => None,
@@ -155,7 +170,22 @@ fn position(value: &VariableValue) -> Option<Position> {
 
 /// Where the system of the game action `map::action` stands, if known.
 pub fn position_of(cx: &Context, action: &str) -> Option<Position> {
-    position(&telemetry::value(cx, of(action)?.0.variable))
+    let variable = of(action)?.0.variable;
+    let position = position(&telemetry::value(cx, variable))?;
+    Some(if variable == "mode" {
+        spooled(position, &telemetry::value(cx, "mode-ready"))
+    } else {
+        position
+    })
+}
+
+/// The master mode with its spool. Into SCM it takes 0.2 s, which would only
+/// flicker.
+fn spooled(mode: Position, ready: &VariableValue) -> Position {
+    match (mode, ready) {
+        (Position::Off, VariableValue::Boolean(false)) => Position::Retracting,
+        _ => mode,
+    }
 }
 
 /// Whether the telemetry cannot say where the system of `map::action` stands
@@ -240,6 +270,12 @@ mod tests {
         assert_eq!(position(&"deployed".into()), Some(Position::On));
         assert_eq!(position(&"retracted".into()), Some(Position::Off));
         assert_eq!(position(&"retracting".into()), Some(Position::Retracting));
+        assert_eq!(position(&"SCM".into()), Some(Position::On));
+        assert_eq!(position(&"NAV".into()), Some(Position::Off));
+        let (ready, not) = (Boolean(true), Boolean(false));
+        assert_eq!(spooled(Position::Off, &not), Position::Retracting);
+        assert_eq!(spooled(Position::Off, &ready), Position::Off);
+        assert_eq!(spooled(Position::On, &not), Position::On);
         assert_eq!(position(&Unavailable), None);
     }
 }

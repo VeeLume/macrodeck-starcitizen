@@ -79,8 +79,11 @@ pub const TOGGLE_LOOK: &str = "toggle_look";
 pub const TOGGLE_DIM: &str = "dim";
 /// On gets [`FaceSettings::background_on`], off is drawn as usual.
 pub const TOGGLE_LIT: &str = "lit";
-/// How much of a dimmed face shows.
-const DIM_OPACITY: f32 = 0.35;
+/// How much of a dimmed face shows, in %.
+const DIM_OPACITY: u8 = 35;
+/// How much of the face shows while the system's state is not available, in %:
+/// well below a dimmed one.
+const FAINT_OPACITY: u8 = 15;
 /// The label mode of the pack's own texts: they are written as the pack draws them.
 const PACK_TEXT_MODE: &str = "none";
 
@@ -505,7 +508,8 @@ pub struct FaceSource {
     /// `#rrggbb`, or empty.
     background: String,
     /// Drawn faint, as switched off.
-    dimmed: bool,
+    /// How much of it shows, in %.
+    opacity: u8,
 }
 
 impl FaceSource {
@@ -593,7 +597,7 @@ impl FaceSource {
         Self {
             picture,
             background: faces.settings.background.clone(),
-            dimmed: false,
+            opacity: 100,
         }
     }
 
@@ -627,7 +631,7 @@ impl FaceSource {
                 decor: None,
             },
             background,
-            dimmed: false,
+            opacity: 100,
         }
     }
 
@@ -666,7 +670,13 @@ impl FaceSource {
 
     /// The face of something switched off: drawn faint.
     pub fn dimmed(mut self) -> Self {
-        self.dimmed = true;
+        self.opacity = DIM_OPACITY;
+        self
+    }
+
+    /// The face of a system whose state is not available.
+    pub fn faint(mut self) -> Self {
+        self.opacity = FAINT_OPACITY;
         self
     }
 
@@ -736,8 +746,8 @@ impl FaceSource {
             _ => TILE_SAFE_AREA,
         };
         let mut face = self.render(faces)?;
-        if self.dimmed {
-            face = dim_face(&face, DIM_OPACITY)?;
+        if self.opacity < 100 {
+            face = dim_face(&face, f32::from(self.opacity) / 100.0)?;
         }
         pad_for_tile(&face, margin, background)
     }
@@ -1060,6 +1070,11 @@ mod tests {
     fn a_dimmed_or_lit_face_has_its_own_version() {
         let plain = face_of(DOORS, &Map::new());
         assert_ne!(plain.clone().dimmed().tile_version(), plain.tile_version());
+        // Not available must not pass for off.
+        assert_ne!(
+            plain.clone().faint().tile_version(),
+            plain.clone().dimmed().tile_version()
+        );
         let lit = plain.clone().lit(&faces());
         assert_eq!(lit.background, DEFAULT_BACKGROUND_ON);
         assert_ne!(lit.tile_version(), plain.tile_version());

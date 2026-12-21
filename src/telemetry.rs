@@ -48,24 +48,35 @@ impl Link {
     }
 }
 
-/// The seat the player is in. Kept while no frame says otherwise (loading,
-/// telemetry gone).
+/// The seat the player is in, or was in last: its buttons keep showing what the
+/// player left. Kept while no frame says otherwise (loading, telemetry gone).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Seat {
-    /// As the game names it, with the number of this very seat; empty on foot.
+    /// As the game names it, with the number of this very seat.
     pub name: Arc<str>,
-    /// Counts the changes of seat, so sitting down again is told apart.
+    /// The player got up.
+    pub left: bool,
+    /// Counts sitting down and getting up, so doing it again is told apart.
     pub sitting: u32,
 }
 
 impl Seat {
     fn after(self, frame: Option<&Frame>) -> Self {
-        match frame.and_then(|f| f.actor.as_ref()) {
-            Some(actor) if *actor.seat_name != *self.name => Self {
-                name: actor.seat_name.as_str().into(),
-                sitting: self.sitting + 1,
+        let Some(actor) = frame.and_then(|f| f.actor.as_ref()) else {
+            return self;
+        };
+        let left = actor.seat_name.is_empty();
+        if left == self.left && (left || *actor.seat_name == *self.name) {
+            return self;
+        }
+        Self {
+            name: if left {
+                self.name
+            } else {
+                actor.seat_name.as_str().into()
             },
-            _ => self,
+            left,
+            sitting: self.sitting + 1,
         }
     }
 }
@@ -99,6 +110,25 @@ fn contract_after(last: Option<Arc<Contract>>, frame: Option<&Frame>) -> Option<
         Some(new) if last.as_deref() != Some(new) => Some(Arc::new(new.clone())),
         _ => last,
     }
+}
+
+/// What the telemetry can tell about the vehicle.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Situation {
+    /// In a vehicle it shows.
+    Shown,
+    /// In a seat, but nothing about the vehicle comes: a ground vehicle, or
+    /// getting in or out.
+    Silent,
+    /// In no vehicle: on foot, loading, game closed.
+    Away,
+    /// The game runs without telemetry.
+    Blind,
+}
+
+/// Where the player is, as far as the vehicle's state goes.
+pub fn situation(cx: &Context) -> Situation {
+    with_now(cx, |now| now.situation()).unwrap_or(Situation::Blind)
 }
 
 #[derive(Default)]
@@ -187,6 +217,29 @@ impl<'a> Now<'a> {
     fn piloted(&self) -> Option<&'a Flight> {
         let pilot = self.actor()?.crew_role == CrewRole::Pilot;
         self.flight().filter(|_| pilot)
+    }
+
+    fn situation(&self) -> Situation {
+        if self.vehicle().is_some() {
+            Situation::Shown
+        } else if self.actor().is_some_and(|a| !a.seat_name.is_empty()) {
+            Situation::Silent
+        } else if self.link == Link::Off && self.running != Some(false) {
+            Situation::Blind
+        } else {
+            Situation::Away
+        }
+    }
+
+    /// At the controls of a vehicle the game tells nothing about: only ground
+    /// vehicles (LIVE 5.0). The role comes once the player sits.
+    pub fn driving(&self) -> bool {
+        self.vehicle().is_none()
+            && self.actor().is_some_and(|a| {
+                a.crew_role == CrewRole::Pilot
+                    && a.locomotion == Locomotion::Seated
+                    && !a.seat_name.is_empty()
+            })
     }
 
     pub fn quantum(&self) -> Option<&'a Quantum> {
@@ -443,13 +496,14 @@ const ENTRIES: &[Entry] = &[
     entry("ship-class", "Ship class", "The vehicle's class, e.g. ANVL_Arrow", Text,
         |n| n.vehicle().map(|v| v.class_name.clone()).filter(|c| !c.is_empty()).into()),
     entry("vehicle-kind", "Vehicle kind", "spaceship, ground, gravlev or boat", Text,
-        |n| n.vehicle().and_then(|v| match v.kind {
-            VehicleKind::Spaceship => Some("spaceship"),
-            VehicleKind::Ground => Some("ground"),
-            VehicleKind::Gravlev => Some("gravlev"),
-            VehicleKind::Boat => Some("boat"),
+        |n| match n.vehicle().map(|v| v.kind) {
+            Some(VehicleKind::Spaceship) => Some("spaceship"),
+            Some(VehicleKind::Ground) => Some("ground"),
+            Some(VehicleKind::Gravlev) => Some("gravlev"),
+            Some(VehicleKind::Boat) => Some("boat"),
+            None if n.driving() => Some("ground"),
             _ => None,
-        }).into()),
+        }.into()),
     // Flight
     entry("speed", "Speed", "Relative to the nearest body; not in quantum travel", Number("m/s", 0),
         |n| n.speed().into()),
@@ -829,6 +883,38 @@ mod tests {
         );
         assert_eq!(value("quantum-time-left", &now), "1:20".into());
         assert_eq!(value("activity", &now), "In quantum travel".into());
+    }
+
+    #[test]
+    fn the_situation_follows_the_seat() {
+        let mut frame = seated(CrewRole::Pilot);
+        assert_eq!(now(&frame).situation(), Situation::Shown);
+        frame.vehicle = None;
+        assert_eq!(now(&frame).situation(), Situation::Away, "on foot");
+        frame.actor.as_mut().unwrap().seat_name = "GRIN_STV_Seat_Driver_1".into();
+        assert_eq!(now(&frame).situation(), Situation::Silent, "a rover");
+        frame.actor = None;
+        assert_eq!(now(&frame).situation(), Situation::Away, "no player");
+        let mut off = Now::default();
+        assert_eq!(off.situation(), Situation::Blind);
+        off.running = Some(true);
+        assert_eq!(off.situation(), Situation::Blind, "not set up");
+        off.running = Some(false);
+        assert_eq!(off.situation(), Situation::Away, "closed");
+    }
+
+    #[test]
+    fn a_rover_is_a_ground_vehicle_once_the_player_drives() {
+        let mut frame = seated(CrewRole::Pilot);
+        frame.vehicle = None;
+        frame.actor.as_mut().unwrap().seat_name = "GRIN_STV_Seat_Driver_1".into();
+        assert_eq!(value("vehicle-kind", &now(&frame)), "ground".into());
+        // Getting in or out, of a ship too.
+        frame.actor.as_mut().unwrap().crew_role = CrewRole::None;
+        assert_eq!(
+            value("vehicle-kind", &now(&frame)),
+            VariableValue::Unavailable
+        );
     }
 
     #[test]

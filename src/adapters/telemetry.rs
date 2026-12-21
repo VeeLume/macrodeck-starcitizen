@@ -11,15 +11,15 @@ use crossbeam_channel::{Receiver, RecvTimeoutError, bounded};
 use macrodeck_lib::prelude::*;
 use sc_core::sc_discovery::discover_last_launched;
 use sc_dossier::Error;
-use sc_dossier::telemetry::{self, Status};
+use sc_dossier::telemetry::{self as stream, Status};
 use tracing::{debug, info, warn};
 
-use crate::actions::toggle::Toggle;
+use crate::actions::toggle::{self, Toggle};
 use crate::faces;
 use crate::session::Session;
 use crate::state::{Game, Installs};
 use crate::systems;
-use crate::telemetry::{Changes, Link, Telemetry};
+use crate::telemetry::{self, Changes, Link, Telemetry};
 
 /// The host polls its refresh requests four times a second.
 const LOOK: Duration = Duration::from_millis(250);
@@ -54,7 +54,7 @@ impl Adapter for TelemetryReader {
         let (reader_cx, reader_stopped) = (cx.clone(), stopped.clone());
         let passphrase_cx = cx.clone();
         let passphrase = move || game_passphrase(&passphrase_cx);
-        telemetry::spawn(telemetry::DEFAULT_ADDR, passphrase, move |status| {
+        stream::spawn(stream::DEFAULT_ADDR, passphrase, move |status| {
             if reader_stopped.load(Ordering::Relaxed) {
                 return ControlFlow::Break(());
             }
@@ -95,7 +95,7 @@ fn game_passphrase(cx: &Context) -> Option<String> {
         .iter()
         .chain(installs.current())
         .chain(installs.installs.iter())
-        .find_map(|install| telemetry::passphrase(&install.root))
+        .find_map(|install| stream::passphrase(&install.root))
 }
 
 /// Why there is no stream, in words that help. Without a server at all the
@@ -158,6 +158,7 @@ fn announce_changes(cx: &Context, stop: &Receiver<()>) {
     let mut changes = Changes::new();
     let mut gauges = false;
     let mut last = None;
+    let mut situation = None;
     while let Err(RecvTimeoutError::Timeout) = stop.recv_timeout(LOOK) {
         let Some(telemetry) = cx.try_ext::<Telemetry>() else {
             continue;
@@ -181,8 +182,12 @@ fn announce_changes(cx: &Context, stop: &Receiver<()>) {
         let system = systems::any_changed(&changed);
         if system {
             debug!(?changed, "system state changed");
+            toggle::note_states(cx);
         }
-        if system || moved {
+        // Whether a state is available at all changes with it.
+        let now = telemetry::situation(cx);
+        let elsewhere = situation.replace(now) != Some(now);
+        if system || moved || elsewhere {
             faces::refresh_states(cx, &[Toggle::ID]);
         }
     }

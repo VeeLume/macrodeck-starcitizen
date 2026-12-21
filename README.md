@@ -14,12 +14,17 @@ A [Macro Deck 3](https://macro-deck.app) plugin built on
 - **Toggle** switches one of 65 prepared systems (gear, lights, doors, power, modes, ...): a
   press sends the action for the other state, or the toggle action where that has no key. The
   state is the game's where telemetry shows it, else what the plugin last set; put *Correct the
-  shown state* on a long press to fix that without sending anything. The button gets the state, is
+  shown state* on a long press to fix that without sending anything. *Switch on* and *Switch off*
+  never do the opposite: put two of them on one button to start power and thrusters with a
+  single press. The button gets the state, is
   drawn dimmed while off (or, with *Toggle look* in the setup, gets *Background when on* while
   on), and the picked icon's *on*
   version if the folder has one (`esp-icon` and `esp-on-icon`), or the one picked as *Icon when
-  on*. Telemetry shows landing gear, VTOL, headlights, ESP, gimbals, and the power of all,
-  thrusters, shields and weapons; the System list marks these with *· game state*.
+  on*. Telemetry shows landing gear, VTOL, master mode, doors, headlights, ESP, gimbals, and the
+  power of all, thrusters, shields and weapons; the System list marks these with *· game state*.
+  Those are *Not available* and drawn faint while you are in no vehicle; a press then sends the
+  toggle key. In ground vehicles, where the game tells nothing, and without telemetry they show
+  what was last set.
 - **Faces:** Execute binding and Toggle can be a button's icon: an image from your icon folder (best
   matches listed first), or a title or the action's name, rendered. Both kinds share one
   background, so they can be mixed. The plugin's setup in Macro Deck asks for the icon folder,
@@ -84,7 +89,7 @@ Bindings you change in the game are loaded within a few seconds of the game savi
 
   Known limits: altitude exists only inside an atmosphere, heading and fuel only in the pilot
   seat, the speed not in quantum travel. In ground vehicles the game sends only the seat, so
-  `sc_ship` works there but nothing else about the vehicle. `sc_g_safe` was never seen to change.
+  only `sc_ship` and `sc_vehicle_kind` (`ground`) work there. `sc_g_safe` was never seen to change.
 
 Installations are found from the RSI Launcher's data, so launch a channel once from the
 launcher. Bindings come from that installation's `Data.p4k` with your own changes

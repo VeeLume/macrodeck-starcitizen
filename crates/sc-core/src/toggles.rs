@@ -72,6 +72,13 @@ impl ToggleGroup {
         Some(bound.unwrap_or(first).0)
     }
 
+    /// Its toggle action, when that has a key: right whichever state it is in.
+    pub fn toggle_with_key(&self, bindings: &ParsedBindings) -> Option<&str> {
+        let toggle = self.toggle.as_deref()?;
+        self.find(toggle, bindings)?.executable_binding()?;
+        Some(toggle)
+    }
+
     fn find<'a>(&self, name: &str, bindings: &'a ParsedBindings) -> Option<&'a GameAction> {
         bindings.find(&self.map, name).map(|(_, a)| a)
     }

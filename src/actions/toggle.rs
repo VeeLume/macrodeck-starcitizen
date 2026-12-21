@@ -1,8 +1,10 @@
 //! Switch a system on and off with one button.
 //!
-//! A press sends the action for the other state. Where the telemetry shows the
-//! system, that is the state; elsewhere it is what the plugin last set, which
-//! the game may know better: *Correct the shown state* fixes that.
+//! A press sends the action for the other state, or for a fixed one. Where the telemetry shows the
+//! system, that is the state, and not available while the player is in no
+//! vehicle: a press then sends the toggle action, which is right either way.
+//! Elsewhere it is what the plugin last set, which the game may know better:
+//! *Correct the shown state* fixes that.
 
 use macrodeck_lib::prelude::*;
 use sc_core::executor::Phase;
@@ -17,7 +19,7 @@ use crate::faces::{
 };
 use crate::state::{Bindings, Remembered};
 use crate::systems::{self, Position};
-use crate::telemetry::{Seat, Telemetry};
+use crate::telemetry::{Seat, Situation, Telemetry, situation};
 use sc_core::face::pack::ActionFaces;
 
 #[derive(Default)]
@@ -51,12 +53,16 @@ impl Action for Toggle {
                     "Press",
                     &[
                         ("toggle", "Switch the system"),
+                        ("on", "Switch on"),
+                        ("off", "Switch off"),
                         ("correct", "Correct the shown state"),
                     ],
                 )
                 .default_value("toggle")
                 .description(
-                    "Correct sends nothing: for a long press, when the button shows the wrong state",
+                    "Switch on and Switch off never do the opposite, e.g. to start power and \
+                     thrusters with one button. Correct sends nothing: for a long press, when \
+                     the button shows the wrong state",
                 ),
             )
             .param(icon_param(
@@ -89,27 +95,48 @@ impl Action for Toggle {
         };
         let known = telemetry(cx, group);
         if req.str_param("press") == Some("correct") {
-            if known.is_some() {
+            if known.is_some() || position(cx, group).is_none() {
                 return ActionResult::failed("The game's telemetry sets this state.");
             }
             return remember(cx, group, !heading_on(cx, group));
         }
-        let want = !heading_on(cx, group);
-        // Where the game's state is unclear, the toggle action is right
-        // either way; Set on could do nothing and leave the button stuck.
-        let unclear = unclear(cx, group);
-        let action = match group.toggle.as_deref().filter(|_| unclear) {
-            Some(toggle) => value(group, toggle),
+        let available = position(cx, group).is_some();
+        let on = heading_on(cx, group);
+        let fixed = match req.str_param("press") {
+            Some("on") => Some(true),
+            Some("off") => Some(false),
+            _ => None,
+        };
+        let want = fixed.unwrap_or(!on);
+        // Where the game's state is unclear, it shows off, and the toggle
+        // action is right either way; Set on could do nothing and leave the
+        // button stuck.
+        let unclear = want && unclear(cx, group);
+        let blind = unclear || (!available && fixed.is_none());
+        let action = match toggle_action(cx, group).filter(|_| blind) {
+            Some(toggle) => toggle,
             None => match action_for(cx, group, want) {
                 Ok(action) => action,
                 Err(result) => return result,
             },
         };
+        if fixed.is_some() && !unclear && is_toggle(group, &action) {
+            if !available {
+                return ActionResult::failed(format!(
+                    "The state of {} is not known right now, so nothing was sent.",
+                    group.name
+                ));
+            }
+            if on == want {
+                return ActionResult::Success;
+            }
+        }
         let fired = binding::fire(cx, &action, Phase::Tap);
         tracing::info!(
             group = group.id,
             ?known,
             want,
+            available,
             unclear,
             action,
             ok = fired.is_ok(),
@@ -117,6 +144,9 @@ impl Action for Toggle {
         );
         if let Err(e) = fired {
             return e.into();
+        }
+        if !available {
+            return ActionResult::Success;
         }
         let result = remember(cx, group, want);
         match known {
@@ -188,10 +218,11 @@ impl Action for Toggle {
         } else {
             on.background(lit)
         });
-        Some(StateSnapshot::new(
-            states,
-            Some(state_id(position(cx, group))),
-        ))
+        if shown_by_game(group) {
+            states.push(systems::state_def(systems::UNAVAILABLE, "Not available"));
+        }
+        let active = position(cx, group).map_or(systems::UNAVAILABLE, state_id);
+        Some(StateSnapshot::new(states, Some(active)))
     }
 
     fn icon(&self, cx: &Context, parameters: &Map<String, Value>) -> Option<IconSnapshot> {
@@ -215,6 +246,14 @@ fn selected(parameters: &Map<String, Value>) -> Option<&'static ToggleGroup> {
 /// The stored form of one of the group's actions.
 fn value(group: &ToggleGroup, action: &str) -> String {
     format!("{}{SEPARATOR}{action}", group.map)
+}
+
+/// Whether `action` switches to the other state, whichever that is: what a
+/// group without a key for on or off has to use. Not to be sent when the system
+/// already is where it should be.
+fn is_toggle(group: &ToggleGroup, action: &str) -> bool {
+    let toggle = group.toggle.as_deref();
+    toggle.is_some_and(|toggle| value(group, toggle) == action)
 }
 
 fn state_id(position: Position) -> &'static str {
@@ -259,16 +298,47 @@ fn inverted(group: &ToggleGroup) -> bool {
         .is_some_and(|on| systems::switches_off(&value(group, on)))
 }
 
-/// Where the group stands: the telemetry, else what was last set.
-fn position(cx: &Context, group: &ToggleGroup) -> Position {
-    telemetry(cx, group).unwrap_or_else(|| {
-        let remembered = cx.try_ext::<Remembered>();
-        if remembered.map_or(group.start_on, |r| last_set(&r, &seat(cx), group)) {
-            Position::On
-        } else {
-            Position::Off
+/// Where the group stands: the telemetry, else what was last set. `None` while
+/// that says nothing: the telemetry shows the system, but not now.
+fn position(cx: &Context, group: &ToggleGroup) -> Option<Position> {
+    telemetry(cx, group).or_else(|| {
+        if shown_by_game(group) && !remembers(situation(cx)) {
+            return None;
         }
+        let remembered = cx.try_ext::<Remembered>();
+        let on = remembered.map_or(group.start_on, |r| last_set(&r, &seat(cx), group));
+        Some(if on { Position::On } else { Position::Off })
     })
+}
+
+/// Whether the last state still holds for what the telemetry shows otherwise:
+/// in a ground vehicle or without telemetry it is all there is, and getting in
+/// and out takes seconds. A ship that is shown but lacks the value has no such
+/// system.
+fn remembers(situation: Situation) -> bool {
+    matches!(situation, Situation::Silent | Situation::Blind)
+}
+
+/// The group's toggle action with a key, in its stored form.
+fn toggle_action(cx: &Context, group: &ToggleGroup) -> Option<String> {
+    let state = cx.try_ext::<Bindings>()?.snapshot();
+    let toggle = group.toggle_with_key(&state.loaded()?.bindings)?;
+    Some(value(group, toggle))
+}
+
+/// Take over what the telemetry shows, so the buttons keep the last state when
+/// it stops telling: getting up, loading, telemetry gone.
+pub fn note_states(cx: &Context) {
+    let Some(remembered) = cx.try_ext::<Remembered>() else {
+        return;
+    };
+    let seat = seat(cx);
+    for group in toggles::groups().iter().filter(|g| shown_by_game(g)) {
+        if let Some(position) = telemetry(cx, group) {
+            let on = matches!(position, Position::On | Position::Deploying);
+            remembered.set(memory_key(&seat, group), on);
+        }
+    }
 }
 
 fn seat(cx: &Context) -> Seat {
@@ -282,7 +352,7 @@ fn seat(cx: &Context) -> Seat {
 /// vehicles send no state, and the last ship's says nothing about them. What
 /// stops when the player gets up is kept for this sitting only.
 fn memory_key(seat: &Seat, group: &ToggleGroup) -> String {
-    let Seat { name, sitting } = seat;
+    let Seat { name, sitting, .. } = seat;
     if !shown_by_game(group) {
         group.id.clone()
     } else if group.actions().any(|a| systems::stops(&value(group, a))) {
@@ -301,7 +371,10 @@ fn last_set(remembered: &Remembered, seat: &Seat, group: &ToggleGroup) -> bool {
 
 /// Whether it is on or on the way there: a press does the opposite.
 fn heading_on(cx: &Context, group: &ToggleGroup) -> bool {
-    matches!(position(cx, group), Position::On | Position::Deploying)
+    matches!(
+        position(cx, group),
+        Some(Position::On | Position::Deploying)
+    )
 }
 
 /// The action that brings the group to `on`, in its stored form.
@@ -336,7 +409,8 @@ fn remember(cx: &Context, group: &ToggleGroup, on: bool) -> ActionResult {
 fn face_source(cx: &Context, parameters: &Map<String, Value>) -> Option<FaceSource> {
     let group = selected(parameters)?;
     let faces = cx.try_ext::<Faces>()?.snapshot();
-    let on = position(cx, group) == Position::On;
+    let position = position(cx, group);
+    let on = position == Some(Position::On);
     let text = |name: &str| parameters.get(name).and_then(Value::as_str).unwrap_or("");
     let mut overrides = FaceOverrides::from_parameters(parameters, &faces);
     if on && !text("titleOn").trim().is_empty() {
@@ -357,8 +431,14 @@ fn face_source(cx: &Context, parameters: &Map<String, Value>) -> Option<FaceSour
                     face
                 })
             })
-            .unwrap_or_else(|| FaceSource::text(&faces, group.label(on), &overrides)),
+            .unwrap_or_else(|| {
+                let label = position.map_or(group.name.as_str(), |_| group.label(on));
+                FaceSource::text(&faces, label, &overrides)
+            }),
     };
+    if position.is_none() {
+        return Some(face.faint());
+    }
     Some(match (faces.settings.toggle_look.as_str(), on) {
         (faces::TOGGLE_LIT, true) => face.lit(&faces),
         (faces::TOGGLE_LIT, false) => face,
@@ -391,7 +471,7 @@ mod tests {
     }
 
     #[test]
-    fn nine_systems_show_the_game_state() {
+    fn eleven_systems_show_the_game_state() {
         let shown: Vec<&str> = toggles::groups()
             .iter()
             .filter(|g| shown_by_game(g))
@@ -400,6 +480,8 @@ mod tests {
         assert_eq!(
             shown,
             [
+                "spaceship_general.all_doors",
+                "spaceship_movement.master_mode",
                 "spaceship_movement.esp",
                 "spaceship_movement.landing_system",
                 "spaceship_movement.vtol",
@@ -446,10 +528,32 @@ mod tests {
         assert!(press(&rover, thrusters) && press(&rover, lights));
 
         // Back in the same seat: the lights stayed on, the thrusters did not.
-        sit(&telemetry, "");
+        // Out of it the buttons keep showing the rover, not some default.
+        let up = sit(&telemetry, "");
+        assert!(last_set(&remembered, &up, lights));
+        assert!(!last_set(&remembered, &up, thrusters));
         let again = sit(&telemetry, "GRIN_STV_Seat_Driver_2");
         assert!(last_set(&remembered, &again, lights));
         assert!(!last_set(&remembered, &again, thrusters));
+    }
+
+    #[test]
+    fn the_last_state_counts_only_where_nothing_better_comes() {
+        assert!(remembers(Situation::Silent) && remembers(Situation::Blind));
+        assert!(!remembers(Situation::Away) && !remembers(Situation::Shown));
+    }
+
+    #[test]
+    fn only_the_toggle_action_is_held_back() {
+        let power = toggles::find("spaceship_power.thrusters").unwrap();
+        let set_on = "spaceship_power::v_power_set_thrusters_on";
+        assert!(!is_toggle(power, set_on));
+        assert!(is_toggle(
+            power,
+            "spaceship_power::v_power_toggle_thrusters"
+        ));
+        let esp = toggles::find("spaceship_movement.esp").unwrap();
+        assert!(is_toggle(esp, "spaceship_movement::v_ifcs_toggle_esp"));
     }
 
     #[test]
@@ -471,7 +575,7 @@ mod tests {
     }
 
     #[test]
-    fn gear_and_vtol_move() {
+    fn gear_vtol_and_master_mode_move() {
         let moving: Vec<&str> = toggles::groups()
             .iter()
             .filter(|g| moves(g))
@@ -480,6 +584,7 @@ mod tests {
         assert_eq!(
             moving,
             [
+                "spaceship_movement.master_mode",
                 "spaceship_movement.landing_system",
                 "spaceship_movement.vtol"
             ]
