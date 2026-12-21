@@ -347,7 +347,7 @@ pub fn generate_bindings(
                 warn!(
                     action_map = map.name.as_ref(),
                     action = action.name.as_ref(),
-                    "Exhausted all combos — could not assign binding"
+                    "no free combination left"
                 );
                 skipped.push(SkippedAction {
                     action_map: map.name.to_string(),

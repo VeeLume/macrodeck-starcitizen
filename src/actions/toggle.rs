@@ -44,7 +44,9 @@ impl Action for Toggle {
                     .required()
                     .placeholder("Search systems")
                     .description(
-                        "· game state: the button shows what the game reports. Others show what the \n                         button last set, which can drift: correct it with a long press.",
+                        "A system that follows the game shows what the game reports. The others show what \
+                         the button last set. If that is wrong, a button with Correct the shown state \
+                         fixes it.",
                     ),
             )
             .param(
@@ -60,9 +62,10 @@ impl Action for Toggle {
                 )
                 .default_value("toggle")
                 .description(
-                    "Switch on and Switch off never do the opposite, e.g. to start power and \
-                     thrusters with one button. Correct sends nothing: for a long press, when \
-                     the button shows the wrong state",
+                    "Switch on and Switch off never do the opposite, so one button can start power \
+                     and thrusters together. On means open, unlocked, coupled or SCM for systems \
+                     with such states. Correct the shown state sends nothing to the game and is \
+                     best put on a long press.",
                 ),
             )
             .param(icon_param(
@@ -78,7 +81,7 @@ impl Action for Toggle {
             .param(
                 Param::text("title", "Title")
                     .placeholder("Auto from the system's state")
-                    .description("Rendered when no icon is picked; \\n breaks the line, [WORD] boxes a word"),
+                    .description(faces::TITLE_HELP),
             )
             .param(Param::text("titleOn", "Title when on").placeholder("Same as Title"));
         decor_params(def)
@@ -184,11 +187,11 @@ impl Action for Toggle {
                             .map(|m| map_label(m, &loaded.locale))
                             .unwrap_or_default();
                         let live = if shown_by_game(g) {
-                            " · game state"
+                            ", follows the game"
                         } else {
                             ""
                         };
-                        (g.id.clone(), format!("{} — {category}{live}", g.name))
+                        (g.id.clone(), format!("{} ({category}){live}", g.name))
                     })
                     .filter(|(_, label)| {
                         let label = label.to_lowercase();

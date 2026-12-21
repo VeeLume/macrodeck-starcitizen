@@ -8,7 +8,8 @@ use macrodeck_lib::prelude::*;
 use serde_json::{Map, Value};
 
 use crate::faces::{
-    FaceOverrides, FaceSource, Faces, decor_params, icon_name_param, icon_param, look_options,
+    FaceOverrides, FaceSource, Faces, TITLE_HELP, decor_params, icon_name_param, icon_param,
+    look_options,
 };
 
 #[derive(Default)]
@@ -33,10 +34,10 @@ impl Action for ShowFace {
                  as it is.",
             ))
             .param(icon_name_param())
-            .param(Param::text("title", "Text").description(
-                "Rendered when no icon is picked; \\n breaks the line, [WORD] boxes a word. \
-                 Variables are not filled in.",
-            ));
+            .param(
+                Param::text("title", "Text")
+                    .description(&format!("{TITLE_HELP} Variables are not filled in.")),
+            );
         decor_params(def)
             .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
             .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))

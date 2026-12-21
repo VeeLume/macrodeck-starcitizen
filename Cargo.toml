@@ -1,6 +1,6 @@
 [package]
 name = "macrodeck-starcitizen"
-description = "Bridge Star Citizen keybindings with Macro Deck."
+description = "Press any Star Citizen keybinding, switch ship systems and show live game data."
 version = "0.1.0"
 edition = "2024"
 authors = ["Veelume"]

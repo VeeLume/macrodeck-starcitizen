@@ -139,8 +139,8 @@ label_off = "Ports Locked"
 
 [[group]]
 id = "spaceship_movement.decoupled_mode"
-name = "Decoupled Mode"
-description = "Disable IFCS coupling so the ship drifts on its current vector."
+name = "Coupled Mode"
+description = "Coupled, the ship flies where it points; decoupled, it drifts on its current vector."
 map = "spaceship_movement"
 toggle = "v_ifcs_vector_decoupling_toggle"
 on = "v_ifcs_vector_decoupling_off"
@@ -151,7 +151,7 @@ start_on = true
 
 [[group]]
 id = "spaceship_movement.master_mode"
-name = "Master Mode (SCM / NAV)"
+name = "SCM or NAV Master Mode"
 description = "Switch between SCM (combat, weapons available) and NAV (travel, faster) master modes."
 map = "spaceship_movement"
 toggle = "v_master_mode_cycle_long"
@@ -174,7 +174,7 @@ label_off = "Limiter Off"
 
 [[group]]
 id = "spaceship_movement.lock_rotation"
-name = "Lock Pitch / Yaw"
+name = "Lock Pitch and Yaw"
 description = "Lock pitch and yaw rotation (precision strafing)."
 map = "spaceship_movement"
 toggle = "v_lock_rotation"
@@ -465,7 +465,7 @@ label_off = "Volley"
 
 [[group]]
 id = "spaceship_weapons.pip_lead_lag"
-name = "PIP Lead / Lag"
+name = "PIP Lead or Lag"
 description = "Switch the predicted-impact pip between lead and lag indicator."
 map = "spaceship_weapons"
 toggle = "v_weapon_pip_toggle_lead_lag"
@@ -516,7 +516,7 @@ label_off = "Mag Off"
 
 [[group]]
 id = "spaceship_power.all"
-name = "Power (All)"
+name = "Main Power"
 description = "Toggle main power for the entire ship."
 map = "spaceship_power"
 toggle = "v_power_toggle"
@@ -527,7 +527,7 @@ label_off = "Power Off"
 
 [[group]]
 id = "spaceship_power.thrusters"
-name = "Power - Thrusters"
+name = "Thruster Power"
 description = "Toggle power to the thruster system."
 map = "spaceship_power"
 toggle = "v_power_toggle_thrusters"
@@ -539,7 +539,7 @@ label_off = "Thrust Off"
 
 [[group]]
 id = "spaceship_power.shields"
-name = "Power - Shields"
+name = "Shield Power"
 description = "Toggle power to the shield system."
 map = "spaceship_power"
 toggle = "v_power_toggle_shields"
@@ -551,7 +551,7 @@ start_on = true
 
 [[group]]
 id = "spaceship_power.weapons"
-name = "Power - Weapons"
+name = "Weapon Power"
 description = "Toggle power to the weapon system."
 map = "spaceship_power"
 toggle = "v_power_toggle_weapons"
@@ -678,7 +678,7 @@ label_off = "Ports Locked"
 
 [[group]]
 id = "vehicle_driver.lock_rotation"
-name = "Lock Pitch / Yaw"
+name = "Lock Pitch and Yaw"
 description = "Lock pitch and yaw rotation while driving."
 map = "vehicle_driver"
 toggle = "v_lock_rotation"

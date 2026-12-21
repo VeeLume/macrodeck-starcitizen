@@ -12,6 +12,8 @@ mod state;
 mod summary;
 mod systems;
 mod telemetry;
+#[cfg(test)]
+mod ui_text;
 mod variables;
 
 use std::sync::Arc;

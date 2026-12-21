@@ -99,7 +99,7 @@ impl Action for GenerateBinds {
         if !is_file_name(name) {
             return ActionResult::failed_with(
                 ActionError::InvalidParameter,
-                "The profile name may hold letters, digits, spaces, - and _ only.",
+                "The profile name may only hold letters, digits, spaces, hyphens and underscores.",
             );
         }
         match run(cx, install, loaded, name, &settings) {

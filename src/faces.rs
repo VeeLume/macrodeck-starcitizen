@@ -317,13 +317,17 @@ pub fn icon_param(description: &str) -> Param {
     Param::icon("icon", "Icon").description(description)
 }
 
+/// What a title can hold.
+pub const TITLE_HELP: &str =
+    "Shown when no icon is picked. Write \\n for a new line and [WORD] for a word in a box.";
+
 /// An SCK3 icon by its name: a list, so it can also take a variable (the
 /// icon picker cannot). Used when no icon is picked.
 pub fn icon_name_param() -> Param {
     Param::dynamic_choice("iconName", "Icon by name")
         .searchable()
         .placeholder("Search SCK3 icons")
-        .description("Used when no icon is picked. Takes a variable holding an SCK3 icon's name")
+        .description("Used when no icon is picked. It can also take a variable that holds an SCK3 icon's name.")
 }
 
 const FRAMES: &[(&str, &str)] = &[

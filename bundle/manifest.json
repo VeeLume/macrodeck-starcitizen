@@ -4,7 +4,7 @@
   "id": "icu.veelume.starcitizen",
   "name": "Star Citizen",
   "version": "0.1.0",
-  "description": "Bridge Star Citizen keybindings with Macro Deck.",
+  "description": "Press any Star Citizen keybinding, switch ship systems and show live game data.",
   "icon": "icon.svg",
   "entrypoints": {
     "win-x64": {

@@ -10,8 +10,8 @@ use serde_json::{Map, Value};
 
 use crate::binding::{self, binding_options};
 use crate::faces::{
-    FaceOverrides, FaceSource, Faces, decor_params, icon_name_param, icon_param, is_look_parameter,
-    look_options,
+    FaceOverrides, FaceSource, Faces, TITLE_HELP, decor_params, icon_name_param, icon_param,
+    is_look_parameter, look_options,
 };
 use crate::state::Bindings;
 
@@ -36,7 +36,7 @@ impl Action for ExecuteBinding {
                     .searchable()
                     .required()
                     .placeholder("Search actions")
-                    .description("Searches the action's name, its category and its bind"),
+                    .description("Search by name, category or key"),
             )
             .param(
                 Param::choice(
@@ -50,7 +50,8 @@ impl Action for ExecuteBinding {
                 )
                 .default_value("tap")
                 .description(
-                    "Use Key down on press and Key up on release for actions that act while held",
+                    "For an action that acts while held, put Key down on the button's press and Key up on its \
+                     release",
                 ),
             )
             .param(icon_param(
@@ -61,9 +62,7 @@ impl Action for ExecuteBinding {
             .param(
                 Param::text("title", "Title")
                     .placeholder("Auto from the action")
-                    .description(
-                        "Rendered when no icon is picked; \\n breaks the line, [WORD] boxes a word",
-                    ),
+                    .description(TITLE_HELP),
             );
         decor_params(def)
             .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))

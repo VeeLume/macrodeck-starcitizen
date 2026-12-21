@@ -146,8 +146,8 @@ pub fn binding_options(loaded: &LoadedBindings, filter: Option<&str>) -> Vec<(St
             let bind = action
                 .executable_binding()
                 .map(format_binding)
-                .unwrap_or_else(|| "no keyboard bind".into());
-            let label = format!("{action_text} — {map_text} ({bind})");
+                .unwrap_or_else(|| "no key".into());
+            let label = format!("{action_text} [{bind}] ({map_text})");
             let haystack =
                 format!("{action_text} {map_text} {bind} {}", action.name).to_lowercase();
             if words.iter().all(|w| haystack.contains(w)) {
@@ -201,7 +201,7 @@ mod tests {
         let seats = binding_options(&loaded(), Some("seats"));
         let values: Vec<&str> = seats.iter().map(|(v, _)| v.as_str()).collect();
         assert_eq!(values, ["seat_general::v_eject", "seat_more::v_exit"]);
-        assert_eq!(seats[0].1, "V Eject — Seats (RAlt+Y)");
+        assert_eq!(seats[0].1, "V Eject [RAlt+Y] (Seats)");
         assert_eq!(binding_options(&loaded(), Some("eject")).len(), 1);
         assert_eq!(binding_options(&loaded(), Some("ralt+y")).len(), 1);
     }

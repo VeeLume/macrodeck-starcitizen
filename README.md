@@ -1,6 +1,6 @@
 # Star Citizen
 
-Bridge Star Citizen keybindings with Macro Deck.
+Press any Star Citizen keybinding from Macro Deck, switch ship systems and show live game data.
 
 A [Macro Deck 3](https://macro-deck.app) plugin built on
 [`macrodeck-lib`](https://github.com/veelume/deck-kit). Windows only.
@@ -32,7 +32,7 @@ already done:
   on), and the picked icon's *on*
   version if the folder has one (`esp-icon` and `esp-on-icon`), or the one picked as *Icon when
   on*. Telemetry shows landing gear, VTOL, master mode, doors, headlights, ESP, gimbals, and the
-  power of all, thrusters, shields and weapons; the System list marks these with *· game state*.
+  power of all, thrusters, shields and weapons; the System list says *follows the game* for these.
   Those are *Not available* and drawn faint while you are in no vehicle; a press then sends the
   toggle key. In ground vehicles, where the game tells nothing, and without telemetry they show
   what was last set.

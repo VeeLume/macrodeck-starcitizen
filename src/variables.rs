@@ -26,7 +26,7 @@ impl VariableProvider for ScVariables {
                 "sc_channel",
                 Text,
                 "Star Citizen channel",
-                "The installation whose bindings are in use: LIVE, PTU, …",
+                "The installation whose bindings are in use, e.g. LIVE or PTU",
             ),
             define(
                 "version",
