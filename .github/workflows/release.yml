@@ -14,7 +14,7 @@ permissions:
 env:
   # The Macro Deck plugin CLI that builds and tests the package. Pinned: it runs in the
   # release. Raise it deliberately, together with ci.yml.
-  MACRODECK_CLI_VERSION: 3.1.0-beta.5
+  MACRODECK_CLI_VERSION: 3.1.2
 
 jobs:
   # Builds with read access only: third-party tools run here.
@@ -54,10 +54,19 @@ jobs:
         shell: pwsh
         run: macrodeck-plugin test --artifact (Get-Item dist\*.macroDeckPlugin).FullName
 
+      # The tag's section of CHANGELOG.md is the text of the release page.
+      - name: Take the release notes from the changelog
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: ./scripts/release-notes.ps1 -Version $env:TAG.TrimStart('v') -Output dist\release-notes.md
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: package
-          path: dist/*.macroDeckPlugin
+          path: |
+            dist/*.macroDeckPlugin
+            dist/release-notes.md
           if-no-files-found: error
 
   # Only attaches what the build made; this is the one job that may write.
@@ -76,6 +85,6 @@ jobs:
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           name: ${{ github.ref_name }}
-          generate_release_notes: true
+          body_path: dist/release-notes.md
           files: dist/*.macroDeckPlugin
           fail_on_unmatched_files: true

@@ -6,8 +6,12 @@ publish = false
 tag-name = "v{{version}}"
 # push commits and tags by default
 push = true
+# one commit for the plugin alone: the shared commit of a workspace knows no {{version}}
+consolidate-commits = false
 pre-release-commit-message = "chore(release): {{version}}"
 # Macro Deck compares the manifest's version with the one the plugin reports (Cargo's).
 pre-release-replacements = [
   { file = "bundle/manifest.json", search = '"version": "[^"]*"', replace = '"version": "{{version}}"', exactly = 1 },
+  # The release page shows this section, so there is no release without one.
+  { file = "CHANGELOG.md", search = '(?m)^## Unreleased', replace = '## {{version}}', exactly = 1 },
 ]

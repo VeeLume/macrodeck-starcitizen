@@ -3,7 +3,8 @@
 Press any Star Citizen keybinding from Macro Deck, switch ship systems and show live game data.
 
 - **Every action of the game** as a button, with its key read from your own installation
-- **Toggle buttons** that show whether a system is on, for many of them straight from the game
+- **Toggle buttons** that show whether a system is on, for gear, doors, lights and power straight
+  from the game
 - **403 icons** made for Star Citizen, matched to the game's actions
 - **Live variables** for your ship, money, contract, travel and more
 
@@ -168,7 +169,7 @@ order.
 
 ### Development
 
-Needs the Macro Deck plugin CLI (`dotnet tool install --global MacroDeck.Plugin.Cli --prerelease`).
+Needs the Macro Deck plugin CLI (`dotnet tool install --global MacroDeck.Plugin.Cli`).
 
 ```powershell
 cargo test --workspace
@@ -201,7 +202,8 @@ $env:APPDATA = (New-Item -ItemType Directory -Force target/no-appdata).FullName;
 
 Use a shell of its own for that: the variable stays set.
 
-Release (version bump, tag and push; GitHub Actions publishes the package):
+Release (version bump, tag and push; GitHub Actions publishes the package). Write what is new under
+`## Unreleased` in `CHANGELOG.md` first: it becomes the text of the release page.
 
 ```powershell
 cargo release patch --execute
@@ -243,8 +245,8 @@ itself, so the pack holds the pictures without them.
 which its author offers for personal and commercial use
 ([DaFont](https://www.dafont.com/uav-osd-sans.font)).
 
-**Libraries:** the package contains `licenses/THIRD-PARTY-LICENSES.txt` with the licences of all libraries
-built into the plugin.
+**Libraries:** the package contains `licenses/THIRD-PARTY-LICENSES.txt` with the licences of all
+libraries built into the plugin.
 
 The plugin itself is under the [MIT license](LICENSE).
 
