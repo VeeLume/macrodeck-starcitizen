@@ -1195,6 +1195,7 @@ dependencies = [
  "macrodeck-lib",
  "sc-core",
  "sc-dossier",
+ "serde",
  "serde_json",
  "sysinfo",
  "tracing",

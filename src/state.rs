@@ -72,19 +72,20 @@ impl Installs {
     }
 }
 
-/// What toggles last set, by group id: where no telemetry tells.
+/// What toggles last set, where no telemetry tells: by group, and for a
+/// vehicle's systems by seat too (the Toggle action makes the keys).
 #[derive(Default)]
 pub struct Remembered(Mutex<HashMap<String, bool>>);
 
 impl Remembered {
-    pub fn get(&self, group: &str) -> Option<bool> {
+    pub fn get(&self, key: &str) -> Option<bool> {
         let states = self.0.lock().unwrap_or_else(PoisonError::into_inner);
-        states.get(group).copied()
+        states.get(key).copied()
     }
 
-    pub fn set(&self, group: &str, on: bool) {
+    pub fn set(&self, key: String, on: bool) {
         let mut states = self.0.lock().unwrap_or_else(PoisonError::into_inner);
-        states.insert(group.to_string(), on);
+        states.insert(key, on);
     }
 }
 

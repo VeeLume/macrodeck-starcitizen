@@ -6,8 +6,10 @@ mod adapters;
 mod binding;
 mod faces;
 mod loader;
+mod session;
 mod setup;
 mod state;
+mod summary;
 mod systems;
 mod telemetry;
 mod variables;
@@ -59,6 +61,9 @@ fn main() -> anyhow::Result<()> {
         .add_extension(Arc::new(state::Game::default()))
         .add_extension(Arc::new(state::Remembered::default()))
         .add_extension(Arc::new(telemetry::Telemetry::default()))
+        .add_extension(Arc::new(session::Session::load(
+            faces::user_dir().map(|dir| dir.join("session.json")),
+        )))
         .add_extension(Arc::new(faces::Faces::default()))
         .set_hooks(hooks);
 

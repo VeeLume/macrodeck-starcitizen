@@ -5,16 +5,19 @@
 use std::ops::ControlFlow;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use crossbeam_channel::{Receiver, RecvTimeoutError, bounded};
 use macrodeck_lib::prelude::*;
+use sc_core::sc_discovery::discover_last_launched;
+use sc_dossier::Error;
 use sc_dossier::telemetry::{self, Status};
-use tracing::{info, warn};
+use tracing::{debug, info, warn};
 
 use crate::actions::toggle::Toggle;
 use crate::faces;
-use crate::state::Installs;
+use crate::session::Session;
+use crate::state::{Game, Installs};
 use crate::systems;
 use crate::telemetry::{Changes, Link, Telemetry};
 
@@ -73,17 +76,48 @@ impl Adapter for TelemetryReader {
     }
 }
 
-/// The passphrase 5.0 asks for, from the profile of the selected installation,
-/// else of any other one that has saved one. Asked on every connect, so a
-/// switch of installation or a regenerated passphrase is picked up. LIVE 4.10
-/// ignores it.
+/// The passphrase 5.0 asks for, from the profile of the installation the
+/// launcher started last, else of the selected one, else of any that has saved
+/// one. Asked on every connect, so a switch of installation or a regenerated
+/// passphrase is picked up. LIVE 4.10 ignores it.
 fn game_passphrase(cx: &Context) -> Option<String> {
     let installs = cx.try_ext::<Installs>()?.snapshot();
-    let selected = installs.current();
-    selected
-        .into_iter()
+    // It reads the launcher's log, so not on every try while the game is
+    // closed.
+    let running = cx.try_ext::<Game>().and_then(|g| g.running());
+    let started = (running == Some(true)).then(discover_last_launched);
+    let started = started.and_then(|found| {
+        found
+            .inspect_err(|e| debug!("last started installation unknown: {e}"))
+            .ok()
+    });
+    started
+        .iter()
+        .chain(installs.current())
         .chain(installs.installs.iter())
         .find_map(|install| telemetry::passphrase(&install.root))
+}
+
+/// Why there is no stream, in words that help. Without a server at all the
+/// game may also just not be up yet, or be closed.
+fn problem(error: &Error) -> &'static str {
+    match error {
+        Error::TelemetryOff => {
+            "The game's telemetry is switched off. Add server.game.telemetry.enabled = 1 to user.cfg and restart the game."
+        }
+        Error::TelemetryPassphrase => {
+            "The game refused the telemetry passphrase saved in its profile."
+        }
+        _ => {
+            "The game sends no telemetry yet. If it stays that way, add grpc.client.server.enabled = true and server.game.telemetry.enabled = 1 to user.cfg and restart the game."
+        }
+    }
+}
+
+fn unix_ms() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_millis() as u64)
 }
 
 /// Keep what the stream reports.
@@ -97,13 +131,24 @@ fn take(cx: &Context, status: Status) {
         Status::Unavailable(e) => (Link::Off, None, Some(e)),
         _ => (Link::Off, None, None),
     };
-    if telemetry.set(link, frame) != link {
+    if let Some(session) = cx.try_ext::<Session>() {
+        match &frame {
+            Some(frame) => session.frame(
+                unix_ms(),
+                frame.actor.as_ref().map(|actor| actor.uec_balance),
+            ),
+            None if link == Link::Off => session.ended(),
+            None => {}
+        }
+    }
+    let why = reason.as_ref().map_or("", problem);
+    if telemetry.set(link, frame, why) != link {
         // Why it is off matters on 5.0: the stream needs user.cfg and the
         // passphrase, and says which one is missing.
         match &reason {
-            Some(
-                e @ (sc_dossier::Error::TelemetryOff | sc_dossier::Error::TelemetryPassphrase),
-            ) => warn!(link = link.id(), "telemetry: {e}"),
+            Some(e @ (Error::TelemetryOff | Error::TelemetryPassphrase)) => {
+                warn!(link = link.id(), "telemetry: {e}")
+            }
             _ => info!(link = link.id(), "telemetry"),
         }
     }
@@ -123,16 +168,22 @@ fn announce_changes(cx: &Context, stop: &Receiver<()>) {
         if last.as_ref().is_some_and(|l| Arc::ptr_eq(l, &data)) && !gauges {
             continue;
         }
+        // Another seat has its own remembered states, also where no variable
+        // changes: getting into a ground vehicle, which sends no state.
+        let moved = last.as_ref().is_some_and(|l| l.seat != data.seat);
         last = Some(data);
         let changed = changes.since_last(cx, gauges);
         if !changed.is_empty() {
             // Fails harmlessly without a session: the host reads every
             // variable when one opens.
             let _ = cx.md().refresh_variables(&changed);
-            if systems::any_changed(&changed) {
-                info!(?changed, "system state changed");
-                faces::refresh_states(cx, &[Toggle::ID]);
-            }
+        }
+        let system = systems::any_changed(&changed);
+        if system {
+            debug!(?changed, "system state changed");
+        }
+        if system || moved {
+            faces::refresh_states(cx, &[Toggle::ID]);
         }
     }
 }

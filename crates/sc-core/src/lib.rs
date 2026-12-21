@@ -16,6 +16,7 @@ pub mod toggles;
 
 pub use load::{LoadedBindings, load, load_defaults};
 pub use sc_discovery::{self, Channel, Installation};
+pub use sc_extract::LocaleMap;
 
 /// Action maps hidden from pickers: not implemented in-game, debug-only, or
 /// not useful to players.

@@ -17,6 +17,7 @@ use crate::faces::{
 };
 use crate::state::{Bindings, Remembered};
 use crate::systems::{self, Position};
+use crate::telemetry::{Seat, Telemetry};
 use sc_core::face::pack::ActionFaces;
 
 #[derive(Default)]
@@ -261,13 +262,41 @@ fn inverted(group: &ToggleGroup) -> bool {
 /// Where the group stands: the telemetry, else what was last set.
 fn position(cx: &Context, group: &ToggleGroup) -> Position {
     telemetry(cx, group).unwrap_or_else(|| {
-        let remembered = cx.try_ext::<Remembered>().and_then(|r| r.get(&group.id));
-        if remembered.unwrap_or(group.start_on) {
+        let remembered = cx.try_ext::<Remembered>();
+        if remembered.map_or(group.start_on, |r| last_set(&r, &seat(cx), group)) {
             Position::On
         } else {
             Position::Off
         }
     })
+}
+
+fn seat(cx: &Context) -> Seat {
+    cx.try_ext::<Telemetry>()
+        .map(|t| t.snapshot().seat.clone())
+        .unwrap_or_default()
+}
+
+/// Under which name the state of the group is remembered. What the telemetry
+/// shows for ships belongs to one vehicle, so it is kept per seat: ground
+/// vehicles send no state, and the last ship's says nothing about them. What
+/// stops when the player gets up is kept for this sitting only.
+fn memory_key(seat: &Seat, group: &ToggleGroup) -> String {
+    let Seat { name, sitting } = seat;
+    if !shown_by_game(group) {
+        group.id.clone()
+    } else if group.actions().any(|a| systems::stops(&value(group, a))) {
+        format!("{}@{name}#{sitting}", group.id)
+    } else {
+        format!("{}@{name}", group.id)
+    }
+}
+
+/// What the group was last set to, else how the game starts.
+fn last_set(remembered: &Remembered, seat: &Seat, group: &ToggleGroup) -> bool {
+    remembered
+        .get(&memory_key(seat, group))
+        .unwrap_or(group.start_on)
 }
 
 /// Whether it is on or on the way there: a press does the opposite.
@@ -298,7 +327,7 @@ fn action_for(cx: &Context, group: &ToggleGroup, on: bool) -> Result<String, Act
 /// Keep the state for where the telemetry does not show it, and redraw.
 fn remember(cx: &Context, group: &ToggleGroup, on: bool) -> ActionResult {
     if let Some(remembered) = cx.try_ext::<Remembered>() {
-        remembered.set(&group.id, on);
+        remembered.set(memory_key(&seat(cx), group), on);
     }
     faces::refresh_states(cx, &[Toggle::ID]);
     ActionResult::Success
@@ -382,6 +411,63 @@ mod tests {
                 "lights_controller.headlights",
             ]
         );
+    }
+
+    /// The telemetry after the player got into `seat`; empty: on foot.
+    fn sit(telemetry: &Telemetry, seat: &str) -> Seat {
+        use sc_dossier::telemetry::{Actor, Frame};
+        let mut actor = Actor::default();
+        actor.seat_name = seat.into();
+        let mut frame = Frame::default();
+        frame.actor = Some(actor);
+        telemetry.set(crate::telemetry::Link::Live, Some(Box::new(frame)), "");
+        telemetry.snapshot().seat.clone()
+    }
+
+    /// Seen on LIVE 5.0: ground vehicles send no state, and the first press
+    /// there switched the thrusters off instead of on.
+    #[test]
+    fn a_rover_does_not_start_from_the_last_ship() {
+        let thrusters = toggles::find("spaceship_power.thrusters").unwrap();
+        let lights = toggles::find("lights_controller.headlights").unwrap();
+        let (telemetry, remembered) = (Telemetry::default(), Remembered::default());
+        let press = |seat: &Seat, group| {
+            let on = !last_set(&remembered, seat, group);
+            remembered.set(memory_key(seat, group), on);
+            on
+        };
+
+        let ship = sit(&telemetry, "RSI_Constellation_Mk5_Pilot_SeatDashboard_1");
+        assert!(press(&ship, thrusters) && press(&ship, lights));
+        sit(&telemetry, "");
+        let rover = sit(&telemetry, "GRIN_STV_Seat_Driver_2");
+        assert!(press(&rover, thrusters), "the first press switches on");
+        assert!(!press(&rover, thrusters), "the next one off");
+        assert!(press(&rover, thrusters) && press(&rover, lights));
+
+        // Back in the same seat: the lights stayed on, the thrusters did not.
+        sit(&telemetry, "");
+        let again = sit(&telemetry, "GRIN_STV_Seat_Driver_2");
+        assert!(last_set(&remembered, &again, lights));
+        assert!(!last_set(&remembered, &again, thrusters));
+    }
+
+    #[test]
+    fn the_seat_stays_while_no_frame_tells() {
+        let telemetry = Telemetry::default();
+        let seat = sit(&telemetry, "GRIN_STV_Seat_Driver_2");
+        assert_eq!(sit(&telemetry, "GRIN_STV_Seat_Driver_2"), seat);
+        telemetry.set(crate::telemetry::Link::Idle, None, "");
+        assert_eq!(telemetry.snapshot().seat, seat);
+    }
+
+    /// Only what the telemetry shows belongs to a vehicle.
+    #[test]
+    fn other_systems_are_remembered_everywhere() {
+        let telemetry = Telemetry::default();
+        let helmet = toggles::find("player.helmet").unwrap();
+        let on_foot = memory_key(&Seat::default(), helmet);
+        assert_eq!(memory_key(&sit(&telemetry, "Seat_1"), helmet), on_foot);
     }
 
     #[test]

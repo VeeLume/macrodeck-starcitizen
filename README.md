@@ -59,21 +59,32 @@ Bindings you change in the game are loaded within a few seconds of the game savi
   ```
 
   The stream also wants the passphrase the game saves in the profile; the plugin reads it
-  from the installation in use. `sc_telemetry` is `off` without either, and the plugin's log
-  says which is missing. A value the game does not send right now is unavailable.
+  from the installation the launcher started last. `sc_telemetry` is `off` without either, and
+  `sc_telemetry_problem` says what to do. A value the game does not send right now is unavailable.
 
   | Variables | What |
   |-----------|------|
-  | `sc_telemetry` | `off`, `idle` (no data, e.g. loading) or `live` |
-  | `sc_locomotion`, `sc_role`, `sc_ship`, `sc_ship_class`, `sc_vehicle_kind` | Where you are |
-  | `sc_speed`, `sc_vertical_speed`, `sc_altitude`, `sc_radar_altitude`, `sc_heading`, `sc_g_force`, `sc_g_limit`, `sc_hydrogen`, `sc_boost`, `sc_boosting`, `sc_landed`, `sc_gear`, `sc_vtol`, `sc_g_safe`, `sc_esp` | Flight |
+  | `sc_activity` | What you are doing in a few words: `Flying Anvil Arrow`, `Quantum to Levski`, `On foot`, `In menu`, `Game closed` |
+  | `sc_warning` | The most urgent problem, e.g. `Shields down` or `Hydrogen low`; empty when all is well |
+  | `sc_auec`, `sc_session_earned`, `sc_session_spent`, `sc_session_net`, `sc_session_per_hour`, `sc_last_payout`, `sc_session_time` | Your money, and what came in and went out this session |
+  | `sc_contract`, `sc_contract_giver`, `sc_contract_objective`, `sc_contract_progress` | The tracked contract; empty without one |
+  | `sc_place`, `sc_star_system`, `sc_jurisdiction`, `sc_armistice`, `sc_crime_stat` | Where you are and which law applies |
+  | `sc_shields`, `sc_hull`, `sc_doors_open` | Your ship's condition |
+  | `sc_mode`, `sc_mode_ready`, `sc_quantum`, `sc_quantum_destination`, `sc_quantum_time_left`, `sc_quantum_spool`, `sc_quantum_fuel` | Travel |
+  | `sc_game_state`, `sc_telemetry`, `sc_telemetry_problem` | `closed`, `menu`, `loading` or `in_game`; `live`, `idle` (connected without data) or `off`; and why the game sends nothing |
+  | `sc_locomotion`, `sc_role`, `sc_ship`, `sc_ship_class`, `sc_vehicle_kind` | Your seat and vehicle |
+  | `sc_speed`, `sc_vertical_speed`, `sc_altitude`, `sc_radar_altitude`, `sc_heading`, `sc_g_force`, `sc_g_limit`, `sc_hydrogen`, `sc_boost`, `sc_boosting`, `sc_landed`, `sc_gear`, `sc_vtol`, `sc_g_safe`, `sc_esp`, `sc_cruise` | Flight |
   | `sc_lights`, `sc_power_plants`, `sc_power_engines`, `sc_power_weapons`, `sc_power_shields`, `sc_power_coolers`, `sc_power_sensors`, `sc_power_life_support`, `sc_weapons_powered`, `sc_weapons_total`, `sc_gimbals_locked`, `sc_decoys`, `sc_noise` | Systems |
-  | `sc_health`, `sc_oxygen`, `sc_hunger`, `sc_thirst`, `sc_heart_rate`, `sc_body_temperature`, `sc_auec` | You |
+  | `sc_health`, `sc_oxygen`, `sc_hunger`, `sc_thirst`, `sc_heart_rate`, `sc_body_temperature` | You |
   | `sc_atmosphere_density`, `sc_pressure`, `sc_breathable`, `sc_gravity`, `sc_radiation`, `sc_external_temperature` | Environment |
 
-  Known limits (LIVE 4.10): the speed is wrong in quantum travel, altitude exists only
-  inside an atmosphere, heading and hydrogen only in the pilot seat, and `sc_g_safe` was
-  never seen to change.
+  A session starts with the game and goes on when you are back within 15 minutes, so a crash
+  does not reset it. Every rise of the balance counts as earned, also a sale or money from a
+  friend. Money keeps its last value while the game is closed, and the contract while it loads.
+
+  Known limits: altitude exists only inside an atmosphere, heading and fuel only in the pilot
+  seat, the speed not in quantum travel. In ground vehicles the game sends only the seat, so
+  `sc_ship` works there but nothing else about the vehicle. `sc_g_safe` was never seen to change.
 
 Installations are found from the RSI Launcher's data, so launch a channel once from the
 launcher. Bindings come from that installation's `Data.p4k` with your own changes

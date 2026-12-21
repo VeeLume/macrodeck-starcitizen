@@ -21,6 +21,8 @@ struct System {
     variable: &'static str,
     /// Takes a while, so it has a state in between.
     moves: bool,
+    /// The game switches it off when the player gets up in a landed vehicle.
+    stops: bool,
     /// The actions that switch it: `map::action`.
     actions: &'static [(&'static str, Effect)],
 }
@@ -29,6 +31,7 @@ const fn system(variable: &'static str, actions: &'static [(&'static str, Effect
     System {
         variable,
         moves: false,
+        stops: false,
         actions,
     }
 }
@@ -37,6 +40,13 @@ impl System {
     const fn moving(self) -> Self {
         Self {
             moves: true,
+            ..self
+        }
+    }
+
+    const fn stopping(self) -> Self {
+        Self {
+            stops: true,
             ..self
         }
     }
@@ -80,7 +90,7 @@ const SYSTEMS: &[System] = &[
         ("spaceship_power::v_power_toggle_thrusters", Effect::Toggle),
         ("spaceship_power::v_power_set_thrusters_on", Effect::On),
         ("spaceship_power::v_power_set_thrusters_off", Effect::Off),
-    ]),
+    ]).stopping(),
     system("power-shields", &[
         ("spaceship_power::v_power_toggle_shields", Effect::Toggle),
         ("spaceship_power::v_power_set_shields_on", Effect::On),
@@ -169,6 +179,11 @@ pub fn is_shown(action: &str) -> bool {
 /// Whether the system of `map::action` takes a while from one state to the other.
 pub fn moves(action: &str) -> bool {
     of(action).is_some_and(|(system, _)| system.moves)
+}
+
+/// Whether the system of `map::action` stops when the player gets up.
+pub fn stops(action: &str) -> bool {
+    of(action).is_some_and(|(system, _)| system.stops)
 }
 
 /// A state whose name is not written on the button: the face shows it.

@@ -535,7 +535,7 @@ on = "v_power_set_thrusters_on"
 off = "v_power_set_thrusters_off"
 label_on = "Thrust On"
 label_off = "Thrust Off"
-start_on = true
+# Starts off: getting up in a landed vehicle switches the thrusters off.
 
 [[group]]
 id = "spaceship_power.shields"

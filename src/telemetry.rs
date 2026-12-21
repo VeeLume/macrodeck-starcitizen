@@ -2,26 +2,28 @@
 //! that says what each variable is and how it reads a frame.
 //!
 //! A value the game does not send, or is known to send wrong, is unavailable
-//! rather than zero. What was seen on LIVE 4.10: `quantum_fuel` and the doors
-//! are never sent; heading and hydrogen read 0 outside the pilot seat;
-//! `coupled` and `cruise` never changed, so neither has a variable. The speed
-//! is wrong in quantum travel and nothing in a frame tells it apart. The power
-//! block's `weapons` is weapons and mining head together; each weapon's
-//! `powered` follows the weapon switch. A freshly claimed ship sends
-//! `powerplants` on while its power is off: see [`ship_powered`].
+//! rather than zero. The money and the tracked contract keep their last value.
+//! What was seen: heading and hydrogen read 0 outside the pilot seat, hydrogen
+//! also until the engines were on; the speed is wrong in quantum travel;
+//! ground vehicles send no vehicle section (LIVE 5.0). LIVE 4.10 sends no
+//! quantum fuel, doors, location or contract. The power block's `weapons` is
+//! weapons and mining head together; each weapon's `powered` follows the
+//! weapon switch. A freshly claimed ship sends `powerplants` on while its
+//! power is off: see [`ship_powered`].
 
 use std::sync::Arc;
 
 use arc_swap::ArcSwap;
 use macrodeck_lib::prelude::*;
 use sc_core::LoadedBindings;
-use sc_core::labels::vehicle_name;
 use sc_dossier::telemetry::{
-    Actor, CountermeasureKind, CrewRole, Deployment, Flight, Frame, Locomotion, Power, Vehicle,
-    VehicleKind, Weapons,
+    Actor, Contract, CountermeasureKind, CrewRole, Deployment, Flight, Frame, GameState, Location,
+    Locomotion, Power, Quantum, QuantumState, Vehicle, VehicleKind, Weapons,
 };
 
-use crate::state::Bindings;
+use crate::session::{Money, Session};
+use crate::state::{Bindings, Game};
+use crate::summary;
 
 /// How the stream stands.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -46,11 +48,57 @@ impl Link {
     }
 }
 
+/// The seat the player is in. Kept while no frame says otherwise (loading,
+/// telemetry gone).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Seat {
+    /// As the game names it, with the number of this very seat; empty on foot.
+    pub name: Arc<str>,
+    /// Counts the changes of seat, so sitting down again is told apart.
+    pub sitting: u32,
+}
+
+impl Seat {
+    fn after(self, frame: Option<&Frame>) -> Self {
+        match frame.and_then(|f| f.actor.as_ref()) {
+            Some(actor) if *actor.seat_name != *self.name => Self {
+                name: actor.seat_name.as_str().into(),
+                sitting: self.sitting + 1,
+            },
+            _ => self,
+        }
+    }
+}
+
 #[derive(Debug, Default)]
 pub struct TelemetryData {
     pub link: Link,
     /// The last frame; only while [`Link::Live`], so nothing stale shows.
     pub frame: Option<Box<Frame>>,
+    pub seat: Seat,
+    /// The tracked contract. Kept like the seat, so it stays while loading.
+    pub contract: Option<Arc<Contract>>,
+    /// See [`summary::shields_were_up`].
+    pub shields_up: bool,
+    /// Why there is no stream, for the user; empty when nothing is known.
+    pub problem: &'static str,
+}
+
+/// The tracked contract after `frame`: the game sends its details once per
+/// change, and nothing while loading.
+fn contract_after(last: Option<Arc<Contract>>, frame: Option<&Frame>) -> Option<Arc<Contract>> {
+    let loading = |f: &&Frame| {
+        let state = f.game.as_ref().map(|g| g.state);
+        matches!(state, Some(GameState::FrontEnd | GameState::Loading))
+    };
+    let frame = frame.filter(|f| !loading(f));
+    let Some(actor) = frame.and_then(|f| f.actor.as_ref()) else {
+        return last;
+    };
+    match &actor.tracked_contract.as_ref()?.contract {
+        Some(new) if last.as_deref() != Some(new) => Some(Arc::new(new.clone())),
+        _ => last,
+    }
 }
 
 #[derive(Default)]
@@ -61,9 +109,18 @@ impl Telemetry {
         self.0.load_full()
     }
 
-    /// The link before.
-    pub fn set(&self, link: Link, frame: Option<Box<Frame>>) -> Link {
-        self.0.swap(Arc::new(TelemetryData { link, frame })).link
+    /// The link before. Only the reader calls it, so the seat is not raced.
+    pub fn set(&self, link: Link, frame: Option<Box<Frame>>, problem: &'static str) -> Link {
+        let last = self.0.load();
+        let data = TelemetryData {
+            link,
+            seat: last.seat.clone().after(frame.as_deref()),
+            contract: contract_after(last.contract.clone(), frame.as_deref()),
+            shields_up: summary::shields_were_up(last.shields_up, frame.as_deref()),
+            frame,
+            problem,
+        };
+        self.0.swap(Arc::new(data)).link
     }
 }
 
@@ -100,18 +157,25 @@ pub fn ship_power_unclear(cx: &Context) -> bool {
 // ── The table ───────────────────────────────────────────────────────────────
 
 /// What a variable is read from.
-struct Now<'a> {
-    link: Link,
-    frame: Option<&'a Frame>,
-    bindings: Option<&'a LoadedBindings>,
+#[derive(Default)]
+pub struct Now<'a> {
+    pub link: Link,
+    pub frame: Option<&'a Frame>,
+    pub bindings: Option<&'a LoadedBindings>,
+    /// Whether the game runs, if known.
+    pub running: Option<bool>,
+    pub contract: Option<&'a Contract>,
+    pub shields_up: bool,
+    pub problem: &'static str,
+    pub money: Money,
 }
 
 impl<'a> Now<'a> {
-    fn actor(&self) -> Option<&'a Actor> {
+    pub fn actor(&self) -> Option<&'a Actor> {
         self.frame?.actor.as_ref()
     }
 
-    fn vehicle(&self) -> Option<&'a Vehicle> {
+    pub fn vehicle(&self) -> Option<&'a Vehicle> {
         self.frame?.vehicle.as_ref()
     }
 
@@ -123,6 +187,43 @@ impl<'a> Now<'a> {
     fn piloted(&self) -> Option<&'a Flight> {
         let pilot = self.actor()?.crew_role == CrewRole::Pilot;
         self.flight().filter(|_| pilot)
+    }
+
+    pub fn quantum(&self) -> Option<&'a Quantum> {
+        self.vehicle()?.quantum.as_ref()
+    }
+
+    /// The game sends no quantum fuel, and hydrogen as 0, until the engines
+    /// were on.
+    pub fn quantum_fuel(&self) -> Option<f32> {
+        self.piloted()?.instruments.quantum_fuel
+    }
+
+    pub fn hydrogen(&self) -> Option<f32> {
+        self.quantum_fuel()?;
+        Some(self.piloted()?.instruments.hydrogen_fuel)
+    }
+
+    /// The speed; the game sends nonsense in quantum travel.
+    fn speed(&self) -> Option<f32> {
+        let traveling = |q: &Quantum| q.state == QuantumState::Traveling;
+        let flight = self.flight()?;
+        (!self.quantum().is_some_and(traveling)).then_some(flight.instruments.speed)
+    }
+
+    fn location(&self) -> Option<&'a Location> {
+        self.actor()?.location.as_ref()
+    }
+
+    /// A figure of the session; none before the game ever sent a balance.
+    fn money(&self, figure: impl Fn(&Money) -> Option<i64>) -> Option<f64> {
+        self.money.balance?;
+        figure(&self.money).map(|amount| amount as f64)
+    }
+
+    /// A text of the tracked contract; empty without one.
+    fn contract(&self, text: impl Fn(&Contract) -> String) -> VariableValue {
+        self.contract.map(text).unwrap_or_default().into()
     }
 
     fn power(&self) -> Option<&'a Power> {
@@ -241,8 +342,58 @@ use Kind::{Bool, Fraction, Number, Text};
 #[rustfmt::skip]
 const ENTRIES: &[Entry] = &[
     // Status
-    entry("telemetry", "Telemetry", "off, idle (no data, e.g. loading) or live", Text,
+    entry("activity", "Activity", "What you are doing, e.g. Flying Anvil Arrow, On foot, In menu", Text,
+        |n| summary::activity(n).into()),
+    entry("warning", "Warning", "The most urgent problem, e.g. Shields down; empty when all is well", Text,
+        |n| summary::warning(n).into()),
+    entry("game-state", "Game state", "closed, menu, loading or in_game", Text,
+        |n| match n.frame.and_then(|f| f.game.as_ref()).map(|g| g.state) {
+            Some(GameState::FrontEnd) => Some("menu"),
+            Some(GameState::Loading) => Some("loading"),
+            Some(GameState::InGame) => Some("in_game"),
+            _ if n.link == Link::Off && n.running == Some(false) => Some("closed"),
+            _ => None,
+        }.into()),
+    entry("telemetry", "Telemetry", "live, off, or idle (connected without data)", Text,
         |n| n.link.id().into()),
+    entry("telemetry-problem", "Telemetry problem", "Why the game sends nothing; empty otherwise", Text,
+        |n| (if n.running == Some(true) { n.problem } else { "" }).into()),
+    // Money: kept while the game is closed
+    entry("auec", "aUEC", "Your balance", Number("aUEC", 0),
+        |n| n.money(|m| m.balance).into()),
+    entry("session-earned", "Earned this session", "Everything that came in since the game was started", Number("aUEC", 0),
+        |n| n.money(|m| Some(m.earned)).into()),
+    entry("session-spent", "Spent this session", "Everything that went out since the game was started", Number("aUEC", 0),
+        |n| n.money(|m| Some(m.spent)).into()),
+    entry("session-net", "Session balance", "Earned less spent", Number("aUEC", 0),
+        |n| n.money(|m| Some(m.earned - m.spent)).into()),
+    entry("session-per-hour", "Earned per hour", "To the hundred, from ten minutes in the game on", Number("aUEC", 0),
+        |n| n.money(Money::per_hour).into()),
+    entry("last-payout", "Last payout", "The last amount that came in this session", Number("aUEC", 0),
+        |n| n.money(|m| m.last_payout).into()),
+    entry("session-time", "Session time", "Hours and minutes in the game, e.g. 1:05", Text,
+        |n| n.money.time().into()),
+    // The tracked contract: kept while loading, empty without one
+    entry("contract", "Contract", "The title of the tracked contract", Text,
+        |n| n.contract(|c| summary::plain(&c.title))),
+    entry("contract-giver", "Contract giver", "Who gave it", Text,
+        |n| n.contract(|c| summary::plain(&c.giver))),
+    entry("contract-objective", "Contract objective", "What to do next; Completed once it is done", Text,
+        |n| n.contract(|c| c.objective.as_deref().map_or_else(|| "Completed".into(), summary::plain))),
+    entry("contract-progress", "Contract progress", "Objectives done, e.g. 2 of 5; the game adds some on the way", Text,
+        |n| n.contract(|c| format!("{} of {}", c.objectives_completed, c.objectives_total))),
+    // Where you are
+    entry("place", "Place", "The nearest place the game names, e.g. Levski", Text,
+        |n| n.location().and_then(|l| l.hierarchy.last()).map(|p| p.name.clone()).into()),
+    entry("star-system", "Star system", "e.g. Nyx System", Text,
+        |n| n.location().and_then(|l| l.hierarchy.first()).map(|p| p.name.clone()).into()),
+    entry("jurisdiction", "Jurisdiction", "Whose law applies", Text,
+        |n| n.location().and_then(|l| l.jurisdiction.as_ref()).map(|p| p.name.clone()).into()),
+    entry("armistice", "Armistice zone", "Whether weapons are forbidden here", Bool,
+        |n| n.location().map(|l| l.armistice_zone).into()),
+    entry("crime-stat", "CrimeStat", "0 to 5", Number("", 0),
+        |n| n.actor().filter(|a| a.location.is_some()).map(|a| f64::from(a.crime_stat)).into()),
+    // You and your vehicle
     entry("locomotion", "Locomotion", "on_foot, eva or seated", Text,
         |n| n.actor().and_then(|a| match a.locomotion {
             Locomotion::OnFoot => Some("on_foot"),
@@ -259,10 +410,36 @@ const ENTRIES: &[Entry] = &[
             _ => None,
         }).into()),
     entry("ship", "Ship", "The name of the vehicle you are in", Text,
-        |n| n.vehicle().filter(|v| !v.class_name.is_empty()).map(|v| match n.bindings {
-            Some(b) => vehicle_name(&v.class_name, &b.locale),
-            None => v.class_name.replace('_', " "),
+        |n| summary::ship(n).into()),
+    entry("shields", "Shields", "What is left of the shields; 0 in NAV, where they are off", Fraction,
+        |n| n.vehicle().and_then(|v| v.shields.as_ref()).map(|s| s.level).into()),
+    entry("hull", "Hull", "What is left of the hull", Fraction,
+        |n| n.vehicle().and_then(|v| v.health).into()),
+    entry("doors-open", "Doors open", "Whether a door of the ship is open", Bool,
+        |n| n.vehicle().and_then(|v| v.doors.as_ref()).and_then(|d| d.open).into()),
+    // Travel
+    entry("mode", "Master mode", "SCM or NAV", Text,
+        |n| n.vehicle().and_then(|v| v.master_mode).and_then(|m| summary::mode(m.mode)).into()),
+    entry("mode-ready", "Master mode ready", "Off while the ship is still switching to it", Bool,
+        |n| n.vehicle().and_then(|v| v.master_mode).map(|m| m.spooled).into()),
+    entry("quantum", "Quantum drive", "off, idle, aligning, traveling or cooldown", Text,
+        |n| n.quantum().and_then(|q| match q.state {
+            QuantumState::Off => Some("off"),
+            QuantumState::Idle => Some("idle"),
+            QuantumState::Aligning => Some("aligning"),
+            QuantumState::Traveling => Some("traveling"),
+            QuantumState::Cooldown => Some("cooldown"),
+            _ => None,
         }).into()),
+    entry("quantum-destination", "Quantum destination", "Empty when the game does not say", Text,
+        |n| n.quantum().and_then(summary::destination).unwrap_or("").into()),
+    entry("quantum-time-left", "Quantum time left", "To arrival, e.g. 1:20; empty when not traveling", Text,
+        |n| n.quantum().filter(|q| q.state == QuantumState::Traveling)
+            .and_then(|q| q.eta_s).map(summary::clock).unwrap_or_default().into()),
+    entry("quantum-spool", "Quantum spool", "How far the drive has spooled", Fraction,
+        |n| n.quantum().map(|q| q.spool).into()),
+    entry("quantum-fuel", "Quantum fuel", "Pilot seat only, once the engines were on", Fraction,
+        |n| n.quantum_fuel().into()),
     entry("ship-class", "Ship class", "The vehicle's class, e.g. ANVL_Arrow", Text,
         |n| n.vehicle().map(|v| v.class_name.clone()).filter(|c| !c.is_empty()).into()),
     entry("vehicle-kind", "Vehicle kind", "spaceship, ground, gravlev or boat", Text,
@@ -274,8 +451,8 @@ const ENTRIES: &[Entry] = &[
             _ => None,
         }).into()),
     // Flight
-    entry("speed", "Speed", "Relative to the nearest body; wrong in quantum travel", Number("m/s", 0),
-        |n| n.flight().map(|f| f.instruments.speed).into()),
+    entry("speed", "Speed", "Relative to the nearest body; not in quantum travel", Number("m/s", 0),
+        |n| n.speed().into()),
     entry("vertical-speed", "Vertical speed", "Positive up", Number("m/s", 0),
         |n| n.flight().filter(|f| f.instruments.altitude.is_some())
             .map(|f| f.instruments.vertical_speed).into()),
@@ -289,8 +466,8 @@ const ENTRIES: &[Entry] = &[
         |n| n.flight().and_then(|f| f.instruments.g_meter).map(|g| g.current).into()),
     entry("g-limit", "G limit", "Current limit", Number("g", 1),
         |n| n.flight().and_then(|f| f.instruments.g_meter).map(|g| g.max).into()),
-    entry("hydrogen", "Hydrogen fuel", "Pilot seat only", Fraction,
-        |n| n.piloted().map(|f| f.instruments.hydrogen_fuel).into()),
+    entry("hydrogen", "Hydrogen fuel", "Pilot seat only, once the engines were on", Fraction,
+        |n| n.hydrogen().into()),
     entry("boost", "Boost reserves", "What is left of boost", Fraction,
         |n| n.flight().map(|f| f.instruments.boost.reserves).into()),
     entry("boosting", "Boosting", "Whether boost is engaged", Bool,
@@ -305,6 +482,8 @@ const ENTRIES: &[Entry] = &[
         |n| n.flight().map(|f| f.settings.g_safe.enabled).into()),
     entry("esp", "ESP", "Whether ESP is switched on", Bool,
         |n| n.flight().map(|f| f.settings.esp.enabled).into()),
+    entry("cruise", "Cruise control", "Whether cruise control is on", Bool,
+        |n| n.flight().map(|f| f.settings.cruise.enabled).into()),
     // Systems
     entry("lights", "Ship lights", "Whether the external lights are on", Bool,
         |n| n.vehicle().map(|v| v.lights).into()),
@@ -350,7 +529,8 @@ const ENTRIES: &[Entry] = &[
     entry("body-temperature", "Body temperature", "36.5 is normal", Number("°C", 1),
         |n| n.actor().map(|a| a.body_temperature.current).into()),
     entry("external-temperature", "Outside temperature", "Around you", Number("°C", 0),
-        |n| n.actor().map(|a| a.external_temperature).into()),
+        // Absolute zero while the game loads in.
+        |n| n.actor().map(|a| a.external_temperature).filter(|t| *t > -273.0).into()),
     // Environment
     entry("atmosphere-density", "Atmosphere density", "Around your vehicle; 0 in space, the unit is inferred", Number("kg/m³", 3),
         |n| n.flight().map(|f| f.instruments.atmospheric_density).into()),
@@ -362,9 +542,6 @@ const ENTRIES: &[Entry] = &[
         |n| n.actor().map(|a| a.gravity).into()),
     entry("radiation", "Radiation", "Around you, as the game sends it", Number("", 2),
         |n| n.actor().map(|a| a.radiation).into()),
-    // Account
-    entry("auec", "aUEC", "Your balance", Number("aUEC", 0),
-        |n| n.actor().map(|a| a.uec_balance).into()),
 ];
 
 /// Run `f` on what the variables read right now.
@@ -378,6 +555,14 @@ fn with_now<R>(cx: &Context, f: impl FnOnce(&Now) -> R) -> Option<R> {
             .as_ref()
             .and_then(|b| b.loaded())
             .map(|b| b.as_ref()),
+        running: cx.try_ext::<Game>().and_then(|g| g.running()),
+        contract: data.contract.as_deref(),
+        shields_up: data.shields_up,
+        problem: data.problem,
+        money: cx
+            .try_ext::<Session>()
+            .map(|s| s.money())
+            .unwrap_or_default(),
     }))
 }
 
@@ -442,7 +627,7 @@ mod tests {
         Now {
             link: Link::Live,
             frame: Some(frame),
-            bindings: None,
+            ..Now::default()
         }
     }
 
@@ -454,6 +639,7 @@ mod tests {
     fn seated(role: CrewRole) -> Frame {
         let mut flight = Flight::default();
         flight.instruments.hydrogen_fuel = 0.456;
+        flight.instruments.quantum_fuel = Some(0.9);
         flight.instruments.heading = Some(92.5);
         flight.instruments.speed = 120.4;
         let mut vehicle = Vehicle::default();
@@ -555,20 +741,94 @@ mod tests {
         frame.vehicle = None;
         assert_eq!(value("lights", &now(&frame)), VariableValue::Unavailable);
         assert_eq!(value("oxygen", &now(&frame)), VariableValue::Number(50.0));
+        // Closed: status texts say so, the contract is empty, the rest is
+        // unavailable.
         let off = Now {
-            link: Link::Off,
-            frame: None,
-            bindings: None,
+            running: Some(false),
+            problem: "why",
+            ..Now::default()
         };
-        for entry in ENTRIES.iter().filter(|e| e.id != "telemetry") {
-            assert_eq!(
-                entry.value(&off),
-                VariableValue::Unavailable,
-                "{}",
-                entry.id
-            );
+        let texts = [
+            ("activity", "Game closed"),
+            ("warning", ""),
+            ("game-state", "closed"),
+            ("telemetry", "off"),
+            ("telemetry-problem", ""),
+            ("session-time", "0:00"),
+            ("contract", ""),
+            ("contract-giver", ""),
+            ("contract-objective", ""),
+            ("contract-progress", ""),
+            ("quantum-destination", ""),
+            ("quantum-time-left", ""),
+        ];
+        for entry in ENTRIES {
+            let text = texts.iter().find(|(id, _)| *id == entry.id);
+            let expected = text.map_or(VariableValue::Unavailable, |(_, t)| (*t).into());
+            assert_eq!(entry.value(&off), expected, "{}", entry.id);
         }
-        assert_eq!(value("telemetry", &off), "off".into());
+    }
+
+    #[test]
+    fn money_is_kept_and_a_session_starts_at_zero() {
+        let mut now = Now::default();
+        assert_eq!(value("session-earned", &now), VariableValue::Unavailable);
+        now.money.balance = Some(1_000);
+        now.money.spent = 300;
+        assert_eq!(value("auec", &now), VariableValue::Number(1_000.0));
+        assert_eq!(value("session-earned", &now), VariableValue::Number(0.0));
+        assert_eq!(value("session-net", &now), VariableValue::Number(-300.0));
+        assert_eq!(value("last-payout", &now), VariableValue::Unavailable);
+    }
+
+    #[test]
+    fn the_contract_stays_while_loading_and_goes_when_untracked() {
+        let mut contract = Contract::default();
+        contract.title = "Salvage <EMN>[BP]</EMN>".into();
+        contract.objectives_completed = 1;
+        contract.objectives_total = 3;
+        let mut tracked = sc_dossier::telemetry::TrackedContract::default();
+        tracked.contract = Some(contract);
+        let mut frame = seated(CrewRole::Pilot);
+        frame.actor.as_mut().unwrap().tracked_contract = Some(tracked);
+        let kept = contract_after(None, Some(&frame));
+        let now = Now {
+            contract: kept.as_deref(),
+            ..Now::default()
+        };
+        assert_eq!(value("contract", &now), "Salvage [BP]".into());
+        assert_eq!(value("contract-progress", &now), "1 of 3".into());
+        assert_eq!(value("contract-objective", &now), "Completed".into());
+
+        frame.actor.as_mut().unwrap().tracked_contract = None;
+        let mut game = sc_dossier::telemetry::Game::default();
+        game.state = GameState::Loading;
+        frame.game = Some(game);
+        assert!(contract_after(kept.clone(), Some(&frame)).is_some());
+        assert!(contract_after(kept.clone(), None).is_some());
+        frame.game.as_mut().unwrap().state = GameState::InGame;
+        assert!(contract_after(kept, Some(&frame)).is_none());
+    }
+
+    #[test]
+    fn wrong_figures_are_unavailable() {
+        let mut frame = seated(CrewRole::Pilot);
+        let vehicle = frame.vehicle.as_mut().unwrap();
+        let mut quantum = Quantum::default();
+        quantum.state = QuantumState::Traveling;
+        quantum.eta_s = Some(80.4);
+        vehicle.quantum = Some(quantum);
+        vehicle.flight.as_mut().unwrap().instruments.quantum_fuel = None;
+        frame.actor.as_mut().unwrap().external_temperature = -273.15;
+        let now = now(&frame);
+        assert_eq!(value("speed", &now), VariableValue::Unavailable);
+        assert_eq!(value("hydrogen", &now), VariableValue::Unavailable);
+        assert_eq!(
+            value("external-temperature", &now),
+            VariableValue::Unavailable
+        );
+        assert_eq!(value("quantum-time-left", &now), "1:20".into());
+        assert_eq!(value("activity", &now), "In quantum travel".into());
     }
 
     #[test]
