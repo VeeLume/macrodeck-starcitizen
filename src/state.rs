@@ -3,11 +3,15 @@
 //! variables answer from here; the loader and the game watch write.
 
 use std::collections::HashMap;
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use arc_swap::ArcSwap;
 use sc_core::sc_discovery::{PatchState, Unsettled};
 use sc_core::{Channel, Installation, LoadedBindings};
+use tracing::warn;
+
+use crate::user_file;
 
 /// The discovered installations and which one is in use.
 #[derive(Debug, Clone, Default)]
@@ -15,6 +19,8 @@ pub struct InstallsData {
     /// Sorted by channel priority (LIVE first).
     pub installs: Vec<Installation>,
     pub selected: usize,
+    /// The channel the user chose last, also while it is not installed.
+    pub chosen: Option<Channel>,
     /// Whether discovery ran; without it an empty list says nothing yet.
     pub looked: bool,
     /// Why discovery found nothing, when it failed.
@@ -25,53 +31,85 @@ impl InstallsData {
     pub fn current(&self) -> Option<&Installation> {
         self.installs.get(self.selected)
     }
+
+    /// Where `channel` is in the list, if it is installed.
+    pub fn position(&self, channel: Channel) -> Option<usize> {
+        self.installs.iter().position(|i| i.channel == channel)
+    }
+
+    /// The installation after the selected one, wrapping around.
+    pub fn next(&self) -> Option<usize> {
+        (!self.installs.is_empty()).then(|| (self.selected + 1) % self.installs.len())
+    }
 }
 
+/// Only the loader changes these, together with the bindings.
 #[derive(Default)]
-pub struct Installs(ArcSwap<InstallsData>);
+pub struct Installs {
+    data: ArcSwap<InstallsData>,
+    /// Where the chosen channel is kept.
+    file: Option<PathBuf>,
+    /// One save at a time.
+    saving: Mutex<()>,
+}
 
 impl Installs {
-    pub fn snapshot(&self) -> Arc<InstallsData> {
-        self.0.load_full()
+    /// Nothing found yet, with the choice last saved to `file`.
+    pub fn load(file: Option<PathBuf>) -> Self {
+        let chosen = file.as_deref().and_then(user_file::read);
+        Self {
+            data: ArcSwap::from_pointee(InstallsData {
+                chosen,
+                ..InstallsData::default()
+            }),
+            file,
+            saving: Mutex::default(),
+        }
     }
 
-    /// Replace the list, keeping the selected channel when it is still there.
+    pub fn snapshot(&self) -> Arc<InstallsData> {
+        self.data.load_full()
+    }
+
+    /// Replace the list. Selects the channel the user chose, else the one
+    /// selected so far, else the first. A choice that is not installed right
+    /// now is kept for when it is again.
     pub fn replace(&self, installs: Vec<Installation>, error: Option<String>) {
-        let keep = self.snapshot().current().map(|i| i.channel);
-        let selected = keep
-            .and_then(|c| installs.iter().position(|i| i.channel == c))
-            .unwrap_or(0);
-        self.0.store(Arc::new(InstallsData {
+        let before = self.snapshot();
+        let mut data = InstallsData {
             installs,
-            selected,
+            selected: 0,
+            chosen: before.chosen,
             looked: true,
             error,
-        }));
+        };
+        let so_far = before.current().map(|i| i.channel);
+        data.selected = [before.chosen, so_far]
+            .into_iter()
+            .flatten()
+            .find_map(|channel| data.position(channel))
+            .unwrap_or(0);
+        self.data.store(Arc::new(data));
     }
 
-    /// Select `channel`. False when it is not installed.
-    pub fn select(&self, channel: Channel) -> bool {
+    /// Select the installation at `position`, as the user chose.
+    pub fn choose(&self, position: usize) {
         let mut data = (*self.snapshot()).clone();
-        match data.installs.iter().position(|i| i.channel == channel) {
-            Some(pos) => {
-                data.selected = pos;
-                self.0.store(Arc::new(data));
-                true
-            }
-            None => false,
-        }
+        data.selected = position;
+        data.chosen = data.current().map(|i| i.channel);
+        self.data.store(Arc::new(data));
     }
 
-    /// Select the next installation, wrapping around. The new selection.
-    pub fn select_next(&self) -> Option<Channel> {
-        let mut data = (*self.snapshot()).clone();
-        if data.installs.is_empty() {
-            return None;
+    /// Keep the choice for the next start.
+    pub fn save_choice(&self) {
+        let Some(file) = &self.file else { return };
+        let _one_at_a_time = self.saving.lock().unwrap_or_else(PoisonError::into_inner);
+        // Read here, so the last of several saves has the last choice.
+        if let Some(channel) = self.snapshot().chosen
+            && let Err(e) = user_file::write(file, &channel)
+        {
+            warn!("the chosen installation is not remembered: {e}");
         }
-        data.selected = (data.selected + 1) % data.installs.len();
-        let channel = data.current().map(|i| i.channel);
-        self.0.store(Arc::new(data));
-        channel
     }
 }
 
@@ -105,8 +143,8 @@ pub enum BindingsStatus {
     Failed(String),
 }
 
-/// The bindings of the selected installation; the loader marks them
-/// `Loading` before it switches to another one.
+/// The bindings of the selected installation, never of another one: the
+/// loader marks them `Loading` before it switches.
 #[derive(Debug, Clone, Default)]
 pub struct BindingsData {
     pub status: BindingsStatus,
@@ -250,9 +288,71 @@ impl Game {
     }
 }
 
+/// An installation for tests; there are no files behind it.
+#[cfg(test)]
+pub fn test_install(channel: Channel) -> Installation {
+    Installation {
+        channel,
+        root: channel.install_dir_name().into(),
+        manifest: sc_core::sc_discovery::BuildManifest {
+            version: "5.0.1.2".into(),
+            branch: String::new(),
+            build_id: "1".into(),
+            changelist: None,
+        },
+        launcher_version_label: None,
+        platform_id: None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    use super::test_install as install;
     use super::*;
+
+    fn current(installs: &Installs) -> Option<Channel> {
+        installs.snapshot().current().map(|i| i.channel)
+    }
+
+    #[test]
+    fn the_chosen_channel_survives_a_restart() {
+        let dir = std::env::temp_dir().join(format!("sc-channel-{}", std::process::id()));
+        let file = dir.join("channel.json");
+        let both = || vec![install(Channel::Live), install(Channel::Ptu)];
+
+        let installs = Installs::load(Some(file.clone()));
+        installs.replace(both(), None);
+        assert_eq!(current(&installs), Some(Channel::Live));
+        installs.save_choice();
+        assert!(!file.exists(), "nothing was chosen");
+        installs.choose(installs.snapshot().next().unwrap());
+        installs.save_choice();
+
+        let again = Installs::load(Some(file.clone()));
+        // Not installed right now: the first, and the choice stays.
+        again.replace(vec![install(Channel::Live)], None);
+        assert_eq!(current(&again), Some(Channel::Live));
+        again.save_choice();
+        again.replace(both(), None);
+        assert_eq!(current(&again), Some(Channel::Ptu));
+
+        let third = Installs::load(Some(file.clone()));
+        third.replace(both(), None);
+        assert_eq!(current(&third), Some(Channel::Ptu));
+        std::fs::write(&file, "not json").unwrap();
+        assert_eq!(Installs::load(Some(file)).snapshot().chosen, None);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn without_a_choice_the_selection_stays_put() {
+        let installs = Installs::default();
+        assert_eq!(installs.snapshot().next(), None);
+        installs.replace(vec![install(Channel::Ptu)], None);
+        installs.replace(vec![install(Channel::Live), install(Channel::Ptu)], None);
+        assert_eq!(current(&installs), Some(Channel::Ptu));
+        assert_eq!(installs.snapshot().next(), Some(0), "wraps around");
+    }
 
     #[test]
     fn only_files_the_launcher_has_block_reading() {

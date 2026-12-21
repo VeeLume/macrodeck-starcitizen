@@ -1,13 +1,18 @@
 //! Watches what the plugin is not told about: whether the game runs, whether
 //! the user changed bindings in it, and whether the launcher is patching the
-//! selected installation.
+//! selected installation or has a new one.
 
 use std::ffi::OsString;
+use std::path::PathBuf;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 
 use crossbeam_channel::{Receiver, RecvTimeoutError, bounded};
 use macrodeck_lib::prelude::*;
+use sc_core::sc_discovery::{
+    discover_from, launcher_log_path, launcher_store_path, read_launcher_store,
+};
+use sc_core::{Channel, Installation};
 use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
 use tracing::info;
 
@@ -50,16 +55,24 @@ impl Adapter for GameWatch {
             .name("sc-game-watch".into())
             .spawn(move || {
                 let mut ticks = 0;
+                let mut launcher = Files::new([launcher_log_path(), launcher_store_path()]);
                 loop {
-                    check_game(&cx);
+                    let started = check_game(&cx);
                     if loader::user_binds_changed(&cx) {
                         loader::reload_user_binds(&cx);
                     }
                     // The loader looks at the installation when it starts.
                     ticks += 1;
-                    if ticks == INSTALL_TICKS {
+                    let due = ticks == INSTALL_TICKS;
+                    if due {
                         ticks = 0;
                         check_install(&cx);
+                    }
+                    if started || due {
+                        let changed = launcher.changed();
+                        if (started || changed) && has_new_channel(&cx) {
+                            loader::spawn_reload(&cx, true);
+                        }
                     }
                     match stop_rx.recv_timeout(TICK) {
                         Err(RecvTimeoutError::Timeout) => {}
@@ -72,14 +85,64 @@ impl Adapter for GameWatch {
     }
 }
 
-fn check_game(cx: &Context) {
+/// True when the game was started since the last look.
+fn check_game(cx: &Context) -> bool {
     let Some(game) = cx.try_ext::<Game>() else {
-        return;
+        return false;
     };
     let running = game_running();
-    if game.set_running(running) {
+    let news = game.set_running(running);
+    if news {
         info!(running, "game");
         let _ = cx.md().refresh_variables(&["running"]);
+    }
+    news && running
+}
+
+/// Whether the launcher has a channel the plugin does not know, once the
+/// loader has looked for them.
+fn has_new_channel(cx: &Context) -> bool {
+    cx.try_ext::<Installs>().is_some_and(|installs| {
+        let known = installs.snapshot();
+        known.looked
+            && installed_channels()
+                .into_iter()
+                .any(|channel| known.position(channel).is_none())
+    })
+}
+
+/// The channels discovery would find now. Reads the same files, but does not
+/// log a warning each time there is nothing.
+fn installed_channels() -> Vec<Channel> {
+    let found = match read_launcher_store() {
+        Ok(found) => found
+            .into_iter()
+            .filter_map(|entry| Installation::from_parts(entry.channel, entry.root).ok())
+            .filter(|install| install.is_valid())
+            .collect(),
+        Err(_) => discover_from(&launcher_log_path()).unwrap_or_default(),
+    };
+    found.into_iter().map(|install| install.channel).collect()
+}
+
+/// Tells whether any of some files changed, from their sizes and times.
+struct Files<const N: usize> {
+    paths: [PathBuf; N],
+    seen: Option<[Option<(u64, SystemTime)>; N]>,
+}
+
+impl<const N: usize> Files<N> {
+    fn new(paths: [PathBuf; N]) -> Self {
+        Self { paths, seen: None }
+    }
+
+    /// Whether they changed since the last call; true for the first one.
+    fn changed(&mut self) -> bool {
+        let now = self.paths.each_ref().map(|path| {
+            let meta = std::fs::metadata(path).ok()?;
+            Some((meta.len(), meta.modified().ok()?))
+        });
+        self.seen.replace(now) != Some(now)
     }
 }
 
@@ -140,6 +203,23 @@ fn is_shader_cache_build(cmd: &[OsString]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn files_changed_only_when_they_did() {
+        let dir = std::env::temp_dir().join(format!("sc-watch-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let (log, store) = (dir.join("log.log"), dir.join("store.json"));
+        let mut files = Files::new([log.clone(), store.clone()]);
+        assert!(files.changed(), "the first look");
+        assert!(!files.changed(), "still not there");
+        std::fs::write(&store, "a").unwrap();
+        assert!(files.changed());
+        assert!(!files.changed());
+        std::fs::write(&log, "a").unwrap();
+        assert!(files.changed());
+        std::fs::remove_dir_all(dir).unwrap();
+        assert!(files.changed());
+    }
 
     #[test]
     fn the_shader_pre_compile_is_not_the_game() {

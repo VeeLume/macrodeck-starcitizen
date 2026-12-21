@@ -3,7 +3,8 @@
 //! A `LabelMode` is an ordered sequence of `LabelStep`s applied to a label
 //! string before rendering.  Steps range from simple text transforms (uppercase,
 //! lowercase, title-case) to render-aware abbreviation (`FitAbbreviate`) and
-//! user-defined replacements / regex substitutions.
+//! user-defined replacements / regex substitutions.  Every step keeps the
+//! text's line breaks.
 //!
 //! Built-in presets (`none`, `uppercase`, `smart`, `compact`) are always
 //! available.  Users can add custom modes by placing TOML files in
@@ -12,9 +13,12 @@
 use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
-use streamdeck_render::{FontHandle, WrapOptions, wrap_text};
+use streamdeck_render::FontHandle;
 
 use super::abbreviations::AbbreviationTable;
+use super::layout::{fit_text, largest_size};
+use super::style::KeyStyle;
+use super::words::{map_lines, map_words};
 
 // ── Label Step ──────────────────────────────────────────────────────────────
 
@@ -41,7 +45,7 @@ pub enum LabelStep {
         words: HashMap<String, String>,
     },
 
-    /// Regex find/replace.
+    /// Regex find/replace, on each line of the label by itself.
     Regex {
         pattern: String,
         with: String,
@@ -57,7 +61,7 @@ pub struct LabelMode {
     #[serde(skip)]
     pub id: String,
 
-    /// Human-readable display name shown in PI dropdowns.
+    /// The name shown in the Label mode lists.
     #[serde(default)]
     pub name: String,
 
@@ -71,15 +75,11 @@ pub struct LabelMode {
 /// Render-related parameters needed by `FitAbbreviate`.
 ///
 /// Simple steps ignore these fields; only `FitAbbreviate` uses them to measure
-/// text against the available canvas space.
+/// text as it will be drawn.
 pub struct LabelContext<'a> {
     pub abbrevs: &'a AbbreviationTable,
     pub font: &'a FontHandle,
-    pub max_width: f32,
-    pub max_lines: usize,
-    pub font_size_max: f32,
-    pub font_size_min: f32,
-    pub font_size_step: f32,
+    pub style: &'a KeyStyle,
 }
 
 // ── Pipeline Execution ──────────────────────────────────────────────────────
@@ -108,20 +108,11 @@ fn apply_step(step: &LabelStep, text: &str, lctx: &LabelContext) -> String {
 // ── Title Case ──────────────────────────────────────────────────────────────
 
 fn title_case(text: &str) -> String {
-    text.split_whitespace()
-        .map(|word| {
-            let mut chars = word.chars();
-            match chars.next() {
-                Some(c) => {
-                    let upper: String = c.to_uppercase().collect();
-                    let lower: String = chars.as_str().to_lowercase();
-                    format!("{upper}{lower}")
-                }
-                None => String::new(),
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
+    map_words(text, |_, word| {
+        let mut chars = word.chars();
+        let first = chars.next()?.to_uppercase();
+        Some(format!("{first}{}", chars.as_str().to_lowercase()))
+    })
 }
 
 // ── Replace ─────────────────────────────────────────────────────────────────
@@ -138,23 +129,16 @@ fn apply_replacements(text: &str, words: &HashMap<String, String>) -> String {
         .map(|(k, v)| (k.to_uppercase(), v.as_str()))
         .collect();
 
-    text.split_whitespace()
-        .map(|word| {
-            let key = word.to_uppercase();
-            match lookup.get(&key) {
-                Some(replacement) => replacement.to_string(),
-                None => word.to_string(),
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
+    map_words(text, |_, word| {
+        lookup.get(&word.to_uppercase()).map(|new| new.to_string())
+    })
 }
 
 // ── Regex ───────────────────────────────────────────────────────────────────
 
 fn apply_regex(text: &str, pattern: &str, replacement: &str) -> String {
     match regex::Regex::new(pattern) {
-        Ok(re) => re.replace_all(text, replacement).into_owned(),
+        Ok(re) => map_lines(text, |line| re.replace_all(line, replacement).into_owned()),
         Err(e) => {
             tracing::warn!("Invalid regex pattern '{pattern}': {e}");
             text.to_string()
@@ -164,84 +148,29 @@ fn apply_regex(text: &str, pattern: &str, replacement: &str) -> String {
 
 // ── Fit Abbreviate ──────────────────────────────────────────────────────────
 
-/// Safety margin (px) added to measured text widths.
-const WIDTH_MARGIN: f32 = 4.0;
-
 /// Abbreviate progressively until text fits at a readable font size.
 fn fit_abbreviate(text: &str, lctx: &LabelContext) -> String {
-    let readable_threshold = (lctx.font_size_max + lctx.font_size_min) / 2.0;
+    let style = lctx.style;
+    let readable_threshold =
+        ((style.font_size_max + style.font_size_min) / 2.0).min(largest_size(text, style));
+    let readable = |text: &str| fit_text(lctx.font, text, style).0 >= readable_threshold;
 
-    // 1. Check if the text already fits at a readable size
-    let current_size = measure_fit_size(
-        text,
-        lctx.font,
-        lctx.max_width,
-        lctx.max_lines,
-        lctx.font_size_max,
-        lctx.font_size_min,
-        lctx.font_size_step,
-    );
-
-    if current_size >= readable_threshold {
+    if readable(text) {
         return text.to_string();
     }
 
-    // 2. Get abbreviation candidates sorted by priority desc, then savings desc
+    // Sorted by priority desc, then savings desc: one more at a time.
     let candidates = lctx.abbrevs.candidates(text);
-    if candidates.is_empty() {
-        return text.to_string();
-    }
-
-    // 3. Progressively apply candidates until text fits
+    let mut abbreviated = text.to_string();
     let mut applied: Vec<usize> = Vec::new();
-    for (i, _candidate) in candidates.iter().enumerate() {
+    for i in 0..candidates.len() {
         applied.push(i);
-        let abbreviated = lctx.abbrevs.apply_candidates(text, &candidates, &applied);
-
-        let size = measure_fit_size(
-            &abbreviated,
-            lctx.font,
-            lctx.max_width,
-            lctx.max_lines,
-            lctx.font_size_max,
-            lctx.font_size_min,
-            lctx.font_size_step,
-        );
-
-        if size >= readable_threshold {
-            return abbreviated;
+        abbreviated = lctx.abbrevs.apply_candidates(text, &candidates, &applied);
+        if readable(&abbreviated) {
+            break;
         }
     }
-
-    // 4. Even fully abbreviated, still doesn't fit — return fully abbreviated
-    lctx.abbrevs.apply_candidates(text, &candidates, &applied)
-}
-
-/// Determine the font size that auto-scaling would choose for the given text.
-fn measure_fit_size(
-    text: &str,
-    font: &FontHandle,
-    max_width: f32,
-    max_lines: usize,
-    size_max: f32,
-    size_min: f32,
-    size_step: f32,
-) -> f32 {
-    let effective_width = max_width - WIDTH_MARGIN;
-    let opts = WrapOptions {
-        max_width: effective_width,
-        max_lines,
-    };
-    let mut size = size_max;
-    loop {
-        let lines = wrap_text(font, size, text, &opts);
-        let count_ok = lines.len() <= max_lines;
-        let width_ok = lines.iter().all(|l| l.width_px <= effective_width);
-        if (count_ok && width_ok) || size <= size_min {
-            return size;
-        }
-        size = (size - size_step).max(size_min);
-    }
+    abbreviated
 }
 
 // ── Built-in Presets ────────────────────────────────────────────────────────
@@ -307,6 +236,60 @@ mod tests {
         // won't match word-by-word. Single-word replacements work.
         assert_eq!(apply_replacements("Retaliator", &words), "Reta");
         assert_eq!(apply_replacements("RETALIATOR", &words), "Reta");
+    }
+
+    #[test]
+    fn every_step_keeps_line_breaks_and_boxes() {
+        let kit = crate::face::FaceKit::builtin();
+        let abbrevs = AbbreviationTable::builtin();
+        let lctx = LabelContext {
+            abbrevs: &abbrevs,
+            font: &kit.font(""),
+            style: kit.style("sck3"),
+        };
+        let step = |step, text| apply_step(&step, text, &lctx);
+        let text = "remote turret\n[configuration]";
+        assert_eq!(
+            step(LabelStep::Uppercase, text),
+            "REMOTE TURRET\n[CONFIGURATION]"
+        );
+        assert_eq!(step(LabelStep::Lowercase, text), text);
+        assert_eq!(
+            step(LabelStep::TitleCase, text),
+            "Remote Turret\n[Configuration]"
+        );
+        assert_eq!(step(LabelStep::Abbreviate, text), "RMTE TURT\n[CFG]");
+        assert_eq!(step(LabelStep::FitAbbreviate, text), "RMTE TURT\n[CFG]");
+        let words = [("configuration".into(), "setup".into())].into();
+        assert_eq!(
+            step(LabelStep::Replace { words }, text),
+            "remote turret\n[setup]"
+        );
+        let regex = LabelStep::Regex {
+            pattern: r"\s+".into(),
+            with: "-".into(),
+        };
+        assert_eq!(step(regex, text), "remote-turret\n[configuration]");
+    }
+
+    #[test]
+    fn only_a_line_too_long_is_abbreviated() {
+        let kit = crate::face::FaceKit::builtin();
+        let abbrevs = AbbreviationTable::builtin();
+        let lctx = LabelContext {
+            abbrevs: &abbrevs,
+            font: &kit.font(""),
+            style: kit.style("sck3"),
+        };
+        // Wrapped, the words fit in three lines; on one line they do not.
+        let wrapped = "Power Camera Target";
+        assert_eq!(fit_abbreviate(wrapped, &lctx), wrapped);
+        let explicit = "Power Camera Target\nOn";
+        assert_ne!(fit_abbreviate(explicit, &lctx), explicit);
+        // The height makes the last one small, which no abbreviation changes.
+        for short in ["Power\nCamera\nTarget", "A\nB\nC\nD\nE\nF\nTarget"] {
+            assert_eq!(fit_abbreviate(short, &lctx), short);
+        }
     }
 
     #[test]

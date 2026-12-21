@@ -9,7 +9,8 @@ use std::fmt::Write;
 use tracing::{info, warn};
 
 use crate::HIDDEN_ACTION_MAPS;
-use crate::model::{Device, MOVED_ACTIONS, ParsedBindings};
+use crate::input::{MODIFIERS, is_modifier, parse_keys};
+use crate::model::{ActionMap, Device, MOVED_ACTIONS, ParsedBindings};
 use crate::overlay::{UserOverride, apply_overlay};
 
 // ── Configuration ───────────────────────────────────────────────────────────────
@@ -50,6 +51,15 @@ impl Default for AutofillConfig {
             auto_detect_deny_modifiers: true,
             profile_name: "icu-veelume-starcitizen".to_string(),
         }
+    }
+}
+
+impl AutofillConfig {
+    /// The UI category of `map` for telling what is active with it.
+    fn category<'a>(&'a self, map: &'a ActionMap) -> &'a str {
+        self.category_overrides
+            .get(map.name.as_ref())
+            .map_or(&map.ui_category, String::as_str)
     }
 }
 
@@ -108,14 +118,7 @@ fn default_candidate_keys() -> Vec<String> {
 }
 
 fn default_candidate_modifiers() -> Vec<String> {
-    vec![
-        "lctrl".into(),
-        "rctrl".into(),
-        "lalt".into(),
-        "ralt".into(),
-        "lshift".into(),
-        "rshift".into(),
-    ]
+    MODIFIERS.map(str::to_string).to_vec()
 }
 
 fn default_deny_combos() -> HashSet<String> {
@@ -128,27 +131,18 @@ fn default_deny_combos() -> HashSet<String> {
     set
 }
 
+/// All seats are one group. What works in which seat is not in the game's
+/// files (a rover has the ship's power keys, for one), and there are keys enough
+/// to keep them apart.
 fn default_category_groups() -> Vec<Vec<String>> {
     vec![
         vec![
             "@ui_CCSpaceFlight".into(),
-            "@ui_CGLightControllerDesc".into(),
-            "@ui_CCSeatGeneral".into(),
-            "@ui_CG_MFDs".into(),
-            "@ui_CGUIGeneral".into(),
-            "@ui_CGOpticalTracking".into(),
-            "@ui_CGInteraction".into(),
-        ],
-        vec![
             "@ui_CCVehicle".into(),
+            "@ui_CCTurrets".into(),
+            "@ui_CCSeatGeneral".into(),
             "@ui_CGLightControllerDesc".into(),
             "@ui_CG_MFDs".into(),
-            "@ui_CGUIGeneral".into(),
-            "@ui_CGOpticalTracking".into(),
-            "@ui_CGInteraction".into(),
-        ],
-        vec![
-            "@ui_CCTurrets".into(),
             "@ui_CGUIGeneral".into(),
             "@ui_CGOpticalTracking".into(),
             "@ui_CGInteraction".into(),
@@ -173,6 +167,8 @@ fn default_category_overrides() -> HashMap<String, String> {
     // vehicle_mfd has UILabel="@ui_CG_MFDs" but no UICategory attribute,
     // so it falls out of conflict tracking against seat_general / spaceflight.
     map.insert("vehicle_mfd".into(), "@ui_CG_MFDs".into());
+    // stopwatch has no UICategory either. It works in every seat.
+    map.insert("stopwatch".into(), "@ui_CCSeatGeneral".into());
     map
 }
 
@@ -218,13 +214,13 @@ pub fn generate_bindings(
 ) -> AutofillResult {
     let unbound_by_user: HashSet<(&str, &str)> = user_overrides
         .iter()
-        .filter(|o| o.cleared_devices.contains(&Device::Keyboard))
+        .filter(|o| o.clears(Device::Keyboard))
         .map(|o| (o.action_map.as_str(), o.action_name.as_str()))
         .collect();
     let deny_combos: HashSet<String> = config
         .deny_combos
         .iter()
-        .map(|c| normalize_combo(c))
+        .filter_map(|c| normalize_combo(c))
         .collect();
 
     // Step 1: Build the group index — which group does each map belong to?
@@ -242,13 +238,8 @@ pub fn generate_bindings(
     let mut modifier_as_main_per_group: HashMap<usize, HashSet<String>> = HashMap::new();
 
     for map in &bindings.action_maps {
-        let effective_category = config
-            .category_overrides
-            .get(map.name.as_ref())
-            .map(|s| s.as_str())
-            .unwrap_or(&map.ui_category);
         let groups = resolve_groups(
-            effective_category,
+            config.category(map),
             &group_for_category,
             &mut implicit_groups,
             &mut next_group_idx,
@@ -259,27 +250,20 @@ pub fn generate_bindings(
                 if binding.device != Device::Keyboard {
                     continue;
                 }
-                let key_name = strip_kb_prefix(&binding.input).to_lowercase();
-
-                // Check if this is a modifier key used as a main key
-                let is_modifier = matches!(
-                    key_name.as_str(),
-                    "lctrl" | "rctrl" | "lalt" | "ralt" | "lshift" | "rshift"
-                );
-
                 for &group_idx in &groups {
                     // Record the combo as occupied
-                    let combo = format_combo(&key_name, &binding.modifiers);
+                    let combo = format_combo(&binding.input, &binding.modifiers);
                     occupied_per_group
                         .entry(group_idx)
                         .or_default()
                         .insert(combo);
 
-                    if is_modifier {
+                    // A modifier key used as a main key
+                    if is_modifier(&binding.input) {
                         modifier_as_main_per_group
                             .entry(group_idx)
                             .or_default()
-                            .insert(key_name.clone());
+                            .insert(binding.input.clone());
                     }
                 }
             }
@@ -298,13 +282,8 @@ pub fn generate_bindings(
             continue;
         }
 
-        let effective_category = config
-            .category_overrides
-            .get(map.name.as_ref())
-            .map(|s| s.as_str())
-            .unwrap_or(&map.ui_category);
         let groups = resolve_groups(
-            effective_category,
+            config.category(map),
             &group_for_category,
             &mut implicit_groups,
             &mut next_group_idx,
@@ -314,6 +293,11 @@ pub fn generate_bindings(
             // Skip if action already has a keyboard binding
             let has_kb = action.bindings.iter().any(|b| b.device == Device::Keyboard);
             if has_kb || unbound_by_user.contains(&(&*map.name, &*action.name)) {
+                continue;
+            }
+
+            // A key does nothing for an axis
+            if action.is_axis() {
                 continue;
             }
 
@@ -435,8 +419,8 @@ pub fn render_xml(
 ) -> String {
     // Per map, per action: the `<rebind>` lines.
     let mut maps: BTreeMap<&str, BTreeMap<&str, Vec<String>>> = BTreeMap::new();
-    let mut devices: BTreeSet<(&str, String)> =
-        BTreeSet::from([("keyboard", "1".to_string()), ("mouse", "1".to_string())]);
+    let mut devices: BTreeSet<(&str, &str)> =
+        BTreeSet::from([(Device::Keyboard.name(), "1"), (Device::Mouse.name(), "1")]);
     let mut has_keyboard: HashSet<(&str, &str)> = HashSet::new();
 
     for ovr in user_overrides {
@@ -452,11 +436,11 @@ pub fn render_xml(
                 .map(|(name, value)| format!(" {name}=\"{}\"", escape(value)))
                 .collect();
             lines.push(format!("<rebind{attributes}/>"));
-            if rebind.device() == Device::Keyboard {
-                has_keyboard.insert((&ovr.action_map, &ovr.action_name));
-            }
-            if let Some(device) = device_instance(rebind.input()) {
-                devices.insert(device);
+            if let Some(input) = rebind.input() {
+                devices.insert((input.device.name(), input.instance));
+                if input.device == Device::Keyboard {
+                    has_keyboard.insert((&ovr.action_map, &ovr.action_name));
+                }
             }
         }
     }
@@ -506,20 +490,6 @@ pub fn render_xml(
     }
     line("</ActionMaps>");
     xml
-}
-
-/// `js2_button3` → `("joystick", "2")`.
-fn device_instance(input: &str) -> Option<(&'static str, String)> {
-    let (prefix, _) = input.split_once('_')?;
-    let split = prefix.find(|c: char| c.is_ascii_digit())?;
-    let device = match &prefix[..split] {
-        "kb" => "keyboard",
-        "mo" => "mouse",
-        "gp" => "gamepad",
-        "js" => "joystick",
-        _ => return None,
-    };
-    Some((device, prefix[split..].to_string()))
 }
 
 fn escape(text: &str) -> String {
@@ -596,11 +566,10 @@ fn format_combo(key: &str, modifiers: &[String]) -> String {
     parts.join("+")
 }
 
-/// [`format_combo`] of a combo written out, the key last.
-fn normalize_combo(combo: &str) -> String {
-    let mut parts: Vec<String> = combo.split('+').map(str::to_string).collect();
-    let key = parts.pop().unwrap_or_default();
-    format_combo(&key, &parts)
+/// [`format_combo`] of a combo the user wrote.
+fn normalize_combo(combo: &str) -> Option<String> {
+    let binding = parse_keys(Device::Keyboard, combo)?;
+    Some(format_combo(&binding.input, &binding.modifiers))
 }
 
 fn format_input(key: &str, modifiers: &[String]) -> String {
@@ -616,26 +585,6 @@ fn format_input(key: &str, modifiers: &[String]) -> String {
         }
         parts.push(key.to_string());
         parts.join("+")
-    }
-}
-
-/// Strip device prefix and normalise numpad key names to SC canonical `np_` form.
-fn strip_kb_prefix(input: &str) -> String {
-    let raw = if let Some(rest) = input.strip_prefix("keyboard+") {
-        rest
-    } else if input.starts_with("kb")
-        && let Some(pos) = input.find('_')
-    {
-        &input[pos + 1..]
-    } else {
-        input
-    };
-
-    // Normalise numpad_X → np_X to match SC's keybinding_localization.xml
-    if let Some(suffix) = raw.strip_prefix("numpad_") {
-        format!("np_{suffix}")
-    } else {
-        raw.to_string()
     }
 }
 
@@ -699,23 +648,20 @@ mod tests {
     use std::sync::Arc;
 
     use super::*;
-    use crate::model::{ActionMap, Binding, GameAction};
+    use crate::model::GameAction;
     use crate::overlay::{apply_overlay, parse_user_overlay};
 
-    fn action(name: &str, keyboard: &[(&str, &[&str])]) -> GameAction {
+    /// An action with its keyboard bindings, written as in the game's files.
+    fn action(name: &str, keyboard: &[&str]) -> GameAction {
         GameAction {
             name: Arc::from(name),
             label_key: Arc::from("@label"),
             bindings: keyboard
                 .iter()
-                .map(|(key, modifiers)| Binding {
-                    device: Device::Keyboard,
-                    input: format!("keyboard+{key}"),
-                    modifiers: modifiers.iter().map(|m| m.to_string()).collect(),
-                })
+                .filter_map(|keys| parse_keys(Device::Keyboard, keys))
                 .collect(),
+            axis: false,
             activation_mode: None,
-            states: vec![],
         }
     }
 
@@ -735,7 +681,7 @@ mod tests {
                     "spaceship_general",
                     "@ui_CCSpaceFlight",
                     vec![
-                        action("v_power", &[("f", &[])]),
+                        action("v_power", &["f"]),
                         action("v_one", &[]),
                         action("v_two", &[]),
                         action("v_two_long", &[]),
@@ -782,7 +728,7 @@ mod tests {
     #[test]
     fn modifier_order_does_not_hide_a_conflict() {
         let mut b = bindings();
-        b.action_maps[0].actions[0] = action("v_power", &[("f1", &["ralt", "rctrl"])]);
+        b.action_maps[0].actions[0] = action("v_power", &["ralt+rctrl+f1"]);
         let config = AutofillConfig {
             candidate_keys: vec!["f1".into()],
             candidate_modifiers: vec!["rctrl".into(), "ralt".into()],
@@ -801,6 +747,92 @@ mod tests {
         let result = generate_bindings(&bindings(), &[], &config);
         let denied = format_combo("f4", &["lalt".into(), "lctrl".into()]);
         assert!(result.generated.iter().all(|g| g.combo_key() != denied));
+    }
+
+    /// The seat's own actions, the stopwatch and the ship's power work in a
+    /// vehicle as well.
+    #[test]
+    fn a_key_of_the_seat_is_free_in_no_seat() {
+        let many = |prefix: &str| {
+            (0..20)
+                .map(|i| action(&format!("{prefix}_{i}"), &[]))
+                .collect::<Vec<_>>()
+        };
+        let b = ParsedBindings {
+            action_maps: vec![
+                map("vehicle_general", "@ui_CCVehicle", many("vehicle")),
+                map("turret_movement", "@ui_CCTurrets", many("turret")),
+                map("spaceship_general", "@ui_CCSpaceFlight", many("ship")),
+                map("seat_general", "@ui_CCSeatGeneral", many("seat")),
+                map("stopwatch", "", many("stopwatch")),
+            ],
+            activation_modes: HashMap::new(),
+        };
+        let result = generate_bindings(&b, &[], &AutofillConfig::default());
+        assert_eq!(result.generated.len(), 100);
+        assert_eq!(shared_combos(&b, &result), Vec::<String>::new());
+    }
+
+    /// What the maps that may work in some seat begin with.
+    const SEATS: [&str; 6] = [
+        "spaceship_",
+        "vehicle_",
+        "turret_",
+        "seat_general",
+        "lights_controller",
+        "stopwatch",
+    ];
+
+    /// The generated keys another action has that is active at the same time.
+    /// Goes by the names of the maps, not by the groups of the generator.
+    fn shared_combos(bindings: &ParsedBindings, result: &AutofillResult) -> Vec<String> {
+        let mut taken: Vec<(&str, &str, String)> = result
+            .generated
+            .iter()
+            .map(|g| (&*g.action_map, &*g.action_name, g.combo_key()))
+            .collect();
+        let new = taken.len();
+        for map in &bindings.action_maps {
+            for action in &map.actions {
+                for b in &action.bindings {
+                    if b.device == Device::Keyboard {
+                        let combo = format_combo(&b.input, &b.modifiers);
+                        taken.push((&map.name, &action.name, combo));
+                    }
+                }
+            }
+        }
+        let seat = |map: &str| SEATS.iter().any(|s| map.starts_with(s));
+        let mut shared = Vec::new();
+        for (i, (map, action, combo)) in taken[..new].iter().enumerate() {
+            for (other_map, other, other_combo) in &taken[i + 1..] {
+                if combo == other_combo && (map == other_map || seat(map) && seat(other_map)) {
+                    shared.push(format!("{combo}: {map}::{action} and {other_map}::{other}"));
+                }
+            }
+        }
+        shared
+    }
+
+    /// A key would do nothing for an axis, so none is wasted on it.
+    #[test]
+    fn an_axis_gets_no_key() {
+        let mut b = bindings();
+        b.action_maps[0].actions[1]
+            .bindings
+            .extend(parse_keys(Device::Mouse, "maxis_x"));
+        let result = generate_bindings(&b, &[], &AutofillConfig::default());
+        assert_eq!(generated(&result, "v_one"), None);
+        assert!(generated(&result, "v_two").is_some());
+    }
+
+    /// The user's file may write a key as the game's older ones do.
+    #[test]
+    fn a_denied_combo_may_be_written_in_any_way() {
+        for combo in ["lalt+rctrl+numpad_1", "RCtrl+np_1+LAlt"] {
+            assert_eq!(normalize_combo(combo).unwrap(), "lalt+rctrl+np_1");
+        }
+        assert_eq!(normalize_combo(" "), None);
     }
 
     const USER: &str = r#"<ActionMaps><ActionProfiles profileName="default">
@@ -885,6 +917,24 @@ mod tests {
         assert!(seat.contains("kb1_f3") && !seat.contains("kb1_f2"));
     }
 
+    /// Against the defaults of the installed build: everything gets a key, and
+    /// no two actions that are active together get the same.
+    #[test]
+    fn fills_the_defaults_of_an_installed_build() {
+        let Some(install) = sc_discovery::discover()
+            .ok()
+            .and_then(|i| i.into_iter().next())
+        else {
+            eprintln!("skipped: no installation");
+            return;
+        };
+        let (bindings, _) = crate::load_defaults(&install).expect("load bindings");
+        let result = generate_bindings(&bindings, &[], &AutofillConfig::default());
+        assert!(result.generated.len() > 100);
+        assert_eq!(shared_combos(&bindings, &result), Vec::<String>::new());
+        assert!(result.skipped.is_empty(), "{:?}", result.skipped);
+    }
+
     /// Against the installed build: every rebind of the user survives, and no
     /// generated key is taken twice within a group.
     #[test]
@@ -899,6 +949,11 @@ mod tests {
         let loaded = crate::load(&install).expect("load bindings");
         let config = AutofillConfig::default();
         let result = generate_bindings(&loaded.bindings, &loaded.user_overrides, &config);
+        assert_eq!(
+            shared_combos(&loaded.bindings, &result),
+            Vec::<String>::new()
+        );
+        assert!(result.skipped.is_empty(), "{:?}", result.skipped);
         let xml = render_xml(
             &result.generated,
             &loaded.user_overrides,
@@ -920,7 +975,7 @@ mod tests {
             let keyboard = back[&key]
                 .rebinds
                 .iter()
-                .filter(|r| r.device() == Device::Keyboard);
+                .filter(|r| r.device() == Some(Device::Keyboard));
             assert_eq!(keyboard.count(), 1, "{key:?}");
         }
         // Generate again on the result: nothing is left to do.

@@ -12,8 +12,6 @@ pub struct ToggleGroup {
     /// Stable: saved buttons keep it.
     pub id: String,
     pub name: String,
-    #[serde(default)]
-    pub description: String,
     /// The action map of the actions.
     pub map: String,
     pub toggle: Option<String>,
@@ -26,6 +24,8 @@ pub struct ToggleGroup {
     /// How the game starts, where nothing tells.
     #[serde(default)]
     pub start_on: bool,
+    /// The set it belongs to: only one of its groups is on at a time.
+    pub one_of: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -54,6 +54,13 @@ impl ToggleGroup {
         [&self.toggle, &self.on, &self.off]
             .into_iter()
             .filter_map(|a| a.as_deref())
+    }
+
+    /// The groups that are off while this one is on.
+    pub fn alternatives(&self) -> impl Iterator<Item = &'static ToggleGroup> {
+        groups()
+            .iter()
+            .filter(|g| self.one_of.is_some() && g.one_of == self.one_of && g.id != self.id)
     }
 
     /// The action that brings it to `on`: the one for that state, else the
@@ -125,6 +132,30 @@ mod tests {
                 group.id
             );
         }
+    }
+
+    #[test]
+    fn the_ship_modes_are_alternatives() {
+        let modes: Vec<&str> = groups()
+            .iter()
+            .filter(|g| g.alternatives().next().is_some())
+            .map(|g| g.id.as_str())
+            .collect();
+        assert_eq!(
+            modes,
+            [
+                "seat_general.mining_mode",
+                "seat_general.salvage_mode",
+                "seat_general.scan_mode",
+                "seat_general.quantum_mode",
+                "seat_general.missile_mode",
+                "seat_general.guns_mode",
+                "seat_general.flight_mode",
+            ]
+        );
+        let guns = find("seat_general.guns_mode").unwrap();
+        assert_eq!(guns.alternatives().count(), modes.len() - 1);
+        assert!(guns.alternatives().all(|g| g.id != guns.id));
     }
 
     /// 5.0: the door actions live in seat_general only.

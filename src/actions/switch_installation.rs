@@ -6,7 +6,7 @@ use sc_core::Channel;
 use serde_json::{Map, Value};
 
 use crate::faces::installation_face;
-use crate::loader::spawn_reload;
+use crate::loader::{spawn_reload, switch_installation};
 use crate::state::Installs;
 
 const NEXT: &str = "next";
@@ -27,7 +27,8 @@ impl Action for SwitchInstallation {
     fn definition(&self) -> ActionDefinition {
         ActionDefinition::new("Switch installation")
             .description(
-                "Selects the Star Citizen channel whose bindings the plugin uses, and reloads them",
+                "Selects the Star Citizen channel whose bindings the plugin uses, and loads them. The \
+                 choice is kept after a restart.",
             )
             .param(
                 Param::dynamic_choice("channel", "Installation")
@@ -58,10 +59,9 @@ impl Action for SwitchInstallation {
         match req.str_param("channel").unwrap_or(NEXT) {
             RESCAN => spawn_reload(cx, true),
             NEXT => {
-                if installs.select_next().is_none() {
+                if !switch_installation(cx, None) {
                     return no_installations(&installs);
                 }
-                spawn_reload(cx, false);
             }
             name => {
                 let Some(channel) = Channel::from_str_loose(name) else {
@@ -70,13 +70,12 @@ impl Action for SwitchInstallation {
                         format!("Unknown channel {name}."),
                     );
                 };
-                if !installs.select(channel) {
+                if !switch_installation(cx, Some(channel)) {
                     return ActionResult::failed_with(
                         ActionError::NotFound,
                         format!("{} is not installed.", channel.display_name()),
                     );
                 }
-                spawn_reload(cx, false);
             }
         }
         ActionResult::Success

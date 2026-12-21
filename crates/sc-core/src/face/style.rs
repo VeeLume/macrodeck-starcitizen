@@ -1,10 +1,11 @@
-/// Key icon visual styles.
-///
-/// A `KeyStyle` describes the complete visual appearance of a rendered key:
-/// background, text colors, border, and font sizing.
-///
-/// Built-in presets (`default`, `sck3`) are always available.  Users can add
-/// custom styles by placing TOML files in `<user dir>/styles/`.
+//! Key styles.
+//!
+//! A `KeyStyle` describes how a rendered face looks: background, text color,
+//! border, and font sizing.
+//!
+//! Built-in presets (`default`, `sck3`) are always available.  Users can add
+//! custom styles by placing TOML files in `<user dir>/styles/`.
+
 use serde::{Deserialize, Serialize};
 use streamdeck_render::{BorderStyle, Color};
 
@@ -35,28 +36,26 @@ pub enum BorderDef {
 
 // ── Key Style ────────────────────────────────────────────────────────────────
 
-/// Complete visual style for rendering a key icon.
+/// Complete visual style of a rendered face. What a user's file leaves out is
+/// as in the Default style, except the id and the name.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct KeyStyle {
-    /// Unique identifier (e.g. `"default"`, `"sck3"`, or a custom name).
+    /// Unique identifier (e.g. `"default"`, `"sck3"`, or a custom name). Empty
+    /// when a user's file has none, so it cannot pass for the Default style.
+    #[serde(default)]
     pub id: String,
-    /// Human-readable display name shown in PI dropdowns.
+    /// The name shown in the Style lists. Empty when a user's file has none.
+    #[serde(default)]
     pub name: String,
 
     // ── Colors ───────────────────────────────────────────────────────────
     /// Background fill color.
     #[serde(with = "hex_color")]
     pub bg: Color,
-    /// Primary text color.
+    /// Text color, also of the pack's icons and frames.
     #[serde(with = "hex_color")]
     pub text_color: Color,
-    /// Accent color (borders, highlights).
-    #[serde(with = "hex_color")]
-    pub accent: Color,
-    /// Dimmed/secondary text color.
-    #[serde(with = "hex_color")]
-    pub dimmed: Color,
 
     // ── Border ───────────────────────────────────────────────────────────
     pub border: BorderDef,
@@ -140,8 +139,6 @@ pub fn style_default() -> KeyStyle {
         name: "Default".into(),
         bg: Color::rgba(20, 20, 35, 255),
         text_color: Color::WHITE,
-        accent: Color::rgba(100, 140, 255, 255),
-        dimmed: Color::rgba(120, 120, 140, 255),
         border: BorderDef::None,
         font_size_max: 28.0,
         font_size_min: 10.0,
@@ -159,10 +156,8 @@ pub fn style_sck3() -> KeyStyle {
     KeyStyle {
         id: "sck3".into(),
         name: "SCK3".into(),
-        bg: Color::rgba(0, 0, 0, 0), // transparent — black key surface shows through
+        bg: Color::rgba(0, 0, 0, 0), // transparent: the tile's background shows through
         text_color: Color::WHITE,
-        accent: Color::WHITE,
-        dimmed: Color::rgba(180, 180, 180, 255),
         border: BorderDef::Solid {
             thickness: 2.0,
             radius: 25.0,

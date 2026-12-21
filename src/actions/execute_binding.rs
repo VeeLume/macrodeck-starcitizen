@@ -64,11 +64,7 @@ impl Action for ExecuteBinding {
                     .placeholder("Auto from the action")
                     .description(TITLE_HELP),
             );
-        decor_params(def)
-            .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
-            .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))
-            .param(Param::dynamic_choice("font", "Font").placeholder("Style default"))
-            .provides_icon()
+        decor_params(def).provides_icon()
     }
 
     fn execute(&self, cx: &Context, req: &ExecuteRequest) -> ActionResult {

@@ -18,7 +18,7 @@ use crate::faces::{
     is_look_parameter, look_options, table_faces,
 };
 use crate::state::{Bindings, Remembered};
-use crate::systems::{self, Position};
+use crate::systems::{self, Position, state_id};
 use crate::telemetry::{Seat, Situation, Telemetry, situation};
 use sc_core::face::pack::ActionFaces;
 
@@ -84,12 +84,7 @@ impl Action for Toggle {
                     .description(faces::TITLE_HELP),
             )
             .param(Param::text("titleOn", "Title when on").placeholder("Same as Title"));
-        decor_params(def)
-            .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
-            .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))
-            .param(Param::dynamic_choice("font", "Font").placeholder("Style default"))
-            .provides_icon()
-            .provides_state()
+        decor_params(def).provides_icon().provides_state()
     }
 
     fn execute(&self, cx: &Context, req: &ExecuteRequest) -> ActionResult {
@@ -259,46 +254,24 @@ fn is_toggle(group: &ToggleGroup, action: &str) -> bool {
     toggle.is_some_and(|toggle| value(group, toggle) == action)
 }
 
-fn state_id(position: Position) -> &'static str {
-    systems::state_id(position)
-}
-
 /// Whether the telemetry shows the group's state.
 fn shown_by_game(group: &ToggleGroup) -> bool {
-    group.actions().any(|a| systems::is_shown(&value(group, a)))
+    systems::of(group).is_some()
 }
 
 /// Whether the telemetry shows the group's state but cannot say it right now.
 fn unclear(cx: &Context, group: &ToggleGroup) -> bool {
-    group
-        .actions()
-        .any(|a| systems::is_unclear(cx, &value(group, a)))
+    systems::of(group).is_some_and(|s| s.is_unclear(cx))
 }
 
 /// Whether the telemetry shows the system moving from one state to the other.
 fn moves(group: &ToggleGroup) -> bool {
-    group.actions().any(|a| systems::moves(&value(group, a)))
+    systems::of(group).is_some_and(|s| s.moves)
 }
 
 /// Where the telemetry shows the group, if it does.
 fn telemetry(cx: &Context, group: &ToggleGroup) -> Option<Position> {
-    let position = group
-        .actions()
-        .find_map(|a| systems::position_of(cx, &value(group, a)))?;
-    Some(if inverted(group) {
-        position.inverted()
-    } else {
-        position
-    })
-}
-
-/// Whether the group calls on what the telemetry calls off (gimbals: the group
-/// says unlocked, the telemetry locked).
-fn inverted(group: &ToggleGroup) -> bool {
-    group
-        .on
-        .as_deref()
-        .is_some_and(|on| systems::switches_off(&value(group, on)))
+    systems::of(group)?.position(cx)
 }
 
 /// Where the group stands: the telemetry, else what was last set. `None` while
@@ -339,7 +312,7 @@ pub fn note_states(cx: &Context) {
     for group in toggles::groups().iter().filter(|g| shown_by_game(g)) {
         if let Some(position) = telemetry(cx, group) {
             let on = matches!(position, Position::On | Position::Deploying);
-            remembered.set(memory_key(&seat, group), on);
+            set_last(&remembered, &seat, group, on);
         }
     }
 }
@@ -356,12 +329,10 @@ fn seat(cx: &Context) -> Seat {
 /// stops when the player gets up is kept for this sitting only.
 fn memory_key(seat: &Seat, group: &ToggleGroup) -> String {
     let Seat { name, sitting, .. } = seat;
-    if !shown_by_game(group) {
-        group.id.clone()
-    } else if group.actions().any(|a| systems::stops(&value(group, a))) {
-        format!("{}@{name}#{sitting}", group.id)
-    } else {
-        format!("{}@{name}", group.id)
+    match systems::of(group) {
+        None => group.id.clone(),
+        Some(system) if system.stops => format!("{}@{name}#{sitting}", group.id),
+        Some(_) => format!("{}@{name}", group.id),
     }
 }
 
@@ -370,6 +341,16 @@ fn last_set(remembered: &Remembered, seat: &Seat, group: &ToggleGroup) -> bool {
     remembered
         .get(&memory_key(seat, group))
         .unwrap_or(group.start_on)
+}
+
+/// Keep what the group was set to. Its alternatives go off when it goes on.
+fn set_last(remembered: &Remembered, seat: &Seat, group: &ToggleGroup, on: bool) {
+    if on {
+        for other in group.alternatives() {
+            remembered.set(memory_key(seat, other), false);
+        }
+    }
+    remembered.set(memory_key(seat, group), on);
 }
 
 /// Whether it is on or on the way there: a press does the opposite.
@@ -403,7 +384,7 @@ fn action_for(cx: &Context, group: &ToggleGroup, on: bool) -> Result<String, Act
 /// Keep the state for where the telemetry does not show it, and redraw.
 fn remember(cx: &Context, group: &ToggleGroup, on: bool) -> ActionResult {
     if let Some(remembered) = cx.try_ext::<Remembered>() {
-        remembered.set(memory_key(&seat(cx), group), on);
+        set_last(&remembered, &seat(cx), group, on);
     }
     faces::refresh_states(cx, &[Toggle::ID]);
     ActionResult::Success
@@ -453,25 +434,14 @@ fn face_source(cx: &Context, parameters: &Map<String, Value>) -> Option<FaceSour
 /// The pack's faces for a system: those of its toggle action, else its on or
 /// off action.
 fn group_faces(group: &ToggleGroup) -> Option<&'static ActionFaces> {
-    [&group.toggle, &group.on, &group.off]
-        .into_iter()
-        .flatten()
-        .find_map(|action| table_faces(&format!("{}{SEPARATOR}{action}", group.map)))
+    group
+        .actions()
+        .find_map(|action| table_faces(&value(group, action)))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn only_the_gimbals_are_the_other_way_round() {
-        let inverted: Vec<&str> = toggles::groups()
-            .iter()
-            .filter(|g| inverted(g))
-            .map(|g| g.id.as_str())
-            .collect();
-        assert_eq!(inverted, ["spaceship_weapons.gimbal_lock"]);
-    }
 
     #[test]
     fn eleven_systems_show_the_game_state() {
@@ -518,7 +488,7 @@ mod tests {
         let (telemetry, remembered) = (Telemetry::default(), Remembered::default());
         let press = |seat: &Seat, group| {
             let on = !last_set(&remembered, seat, group);
-            remembered.set(memory_key(seat, group), on);
+            set_last(&remembered, seat, group, on);
             on
         };
 
@@ -538,6 +508,30 @@ mod tests {
         let again = sit(&telemetry, "GRIN_STV_Seat_Driver_2");
         assert!(last_set(&remembered, &again, lights));
         assert!(!last_set(&remembered, &again, thrusters));
+    }
+
+    #[test]
+    fn a_ship_mode_switches_the_others_off() {
+        let (remembered, seat) = (Remembered::default(), Seat::default());
+        let set = |id: &str, on| set_last(&remembered, &seat, toggles::find(id).unwrap(), on);
+        let on = || -> Vec<&str> {
+            toggles::groups()
+                .iter()
+                .filter(|g| !g.start_on && last_set(&remembered, &seat, g))
+                .map(|g| g.id.as_str())
+                .collect()
+        };
+        assert!(on().is_empty(), "no mode is guessed");
+        set("player.helmet", true);
+        set("seat_general.mining_mode", true);
+        set("seat_general.guns_mode", true);
+        assert_eq!(on(), ["seat_general.guns_mode", "player.helmet"]);
+        // Out of a mode, the plugin does not know which one comes.
+        set("seat_general.guns_mode", false);
+        assert_eq!(on(), ["player.helmet"]);
+        set("seat_general.mining_mode", true);
+        set("seat_general.scan_mode", false);
+        assert_eq!(on(), ["seat_general.mining_mode", "player.helmet"]);
     }
 
     #[test]

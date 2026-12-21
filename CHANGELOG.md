@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Actions that need a long press or a double tap now work.** They got only a short tap, for example
+  self-destruct, autoland, respawn and the default key of master mode.
+- **Generate binds no longer gives one key to two actions in ground vehicles and turrets.** Generate
+  and load the profile again to get new keys. Keys from an earlier profile that the game already saved
+  as yours stay, so choose *Ignore my own bindings* if you have no others, or clear them in the game.
+- **Seat modes switch each other off.** After Mining and then Guns, only Guns shows as on.
+- **The plugin finds a newly installed game or channel by itself**, without a restart.
+- **The channel you select is kept after a restart**, so PTU stays PTU.
+- Right after you switch the channel, a press no longer sends a key of the old one.
+- Line breaks you write in a title stay, titles with four or more lines fit on the button, and
+  `[WORD]` draws a box in every style.
+- Actions that a button cannot press, such as the axes of mouse, stick and head tracking, are no
+  longer in the list and get no generated key.
+- A key can no longer stay down when two presses overlap or one fails.
+- Buttons are drawn anew after you change your own styles, fonts or label modes.
+- A style file without an `id` no longer replaces the *Default* style. It is now a style of its own,
+  named after the file: pick it again where you used it as *Default*.
+
+### Changed
+
+- The toggle *Gimbal Lock* is now called *Gimbals*, because its on state means they move.
+- `sc_telemetry_problem` says what to do when the game refuses the passphrase.
+- [Your own fonts, styles and key rules](https://github.com/VeeLume/macrodeck-starcitizen/blob/main/docs/customizing.md)
+  are now described, with examples.
+
 ## 0.1.0
 
 The first release of Star Citizen for Macro Deck.

@@ -6,11 +6,13 @@
 //! [`CRASH_GAP`]: a crash or a restart does not reset it. It is kept in a file,
 //! so restarting Macro Deck does not either.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use serde::{Deserialize, Serialize};
-use tracing::{debug, info, warn};
+use tracing::{info, warn};
+
+use crate::user_file;
 
 /// Back within this long, the session goes on.
 const CRASH_GAP: u64 = 15 * 60_000;
@@ -130,7 +132,10 @@ pub struct Session {
 impl Session {
     /// The session last written to `file`.
     pub fn load(file: Option<PathBuf>) -> Self {
-        let money = file.as_deref().and_then(read).unwrap_or_default();
+        let money = file
+            .as_deref()
+            .and_then(user_file::read)
+            .unwrap_or_default();
         Self {
             state: Mutex::new(State {
                 money,
@@ -171,27 +176,10 @@ impl Session {
 
     fn save(&self, money: &Money) {
         let Some(file) = &self.file else { return };
-        if let Err(e) = write(file, money) {
+        if let Err(e) = user_file::write(file, money) {
             warn!("session not saved: {e}");
         }
     }
-}
-
-fn read(file: &Path) -> Option<Money> {
-    let text = std::fs::read_to_string(file).ok()?;
-    serde_json::from_str(&text)
-        .inspect_err(|e| debug!("session file ignored: {e}"))
-        .ok()
-}
-
-/// Written beside and renamed, so a crash leaves the old one.
-fn write(file: &Path, money: &Money) -> std::io::Result<()> {
-    if let Some(dir) = file.parent() {
-        std::fs::create_dir_all(dir)?;
-    }
-    let new = file.with_extension("json.new");
-    std::fs::write(&new, serde_json::to_vec(money)?)?;
-    std::fs::rename(new, file)
 }
 
 #[cfg(test)]

@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 
 use arc_swap::ArcSwap;
 use macrodeck_lib::prelude::*;
@@ -30,7 +30,9 @@ use crate::actions::generate_binds::GenerateBinds;
 use crate::actions::show_face::ShowFace;
 use crate::actions::switch_installation::SwitchInstallation;
 use crate::actions::toggle::Toggle;
+use crate::background::spawn;
 use crate::state::{Bindings, BindingsStatus, Installs};
+use crate::user_file;
 
 /// The folder the Stream Deck plugin used for fonts, styles, label modes and
 /// abbreviations; shared, so a user's additions work in both.
@@ -98,28 +100,36 @@ pub struct FacesData {
     pub icon_ids: Arc<HashMap<String, &'static str>>,
 }
 
-pub struct Faces(ArcSwap<FacesData>);
+pub struct Faces {
+    data: ArcSwap<FacesData>,
+    /// One update at a time: the kit, the settings and the icon ids load at once.
+    updating: Mutex<()>,
+}
 
 impl Default for Faces {
     fn default() -> Self {
-        Self(ArcSwap::from_pointee(FacesData {
-            kit: Arc::new(FaceKit::builtin()),
-            settings: FaceSettings::default(),
-            pack: None,
-            icon_ids: Arc::default(),
-        }))
+        Self {
+            data: ArcSwap::from_pointee(FacesData {
+                kit: Arc::new(FaceKit::builtin()),
+                settings: FaceSettings::default(),
+                pack: None,
+                icon_ids: Arc::default(),
+            }),
+            updating: Mutex::default(),
+        }
     }
 }
 
 impl Faces {
     pub fn snapshot(&self) -> Arc<FacesData> {
-        self.0.load_full()
+        self.data.load_full()
     }
 
     fn update(&self, f: impl FnOnce(&mut FacesData)) {
+        let _one_at_a_time = self.updating.lock().unwrap_or_else(PoisonError::into_inner);
         let mut next = (*self.snapshot()).clone();
         f(&mut next);
-        self.0.store(Arc::new(next));
+        self.data.store(Arc::new(next));
     }
 }
 
@@ -173,8 +183,7 @@ pub fn spawn_map_icons(cx: &Context) {
                 .map(|r| r.and_then(|r| r.icon_id().map(str::to_string)))
         };
         let kept: HashMap<String, String> = icon_ids_file()
-            .and_then(|f| std::fs::read_to_string(f).ok())
-            .and_then(|text| serde_json::from_str(&text).ok())
+            .and_then(|f| user_file::read(&f))
             .unwrap_or_default();
         let probe = names[0];
         let probed = match id_of(probe) {
@@ -211,11 +220,9 @@ pub fn spawn_map_icons(cx: &Context) {
                 }
             }
             if let Some(file) = icon_ids_file()
-                && let Err(e) = serde_json::to_string(&ids)
-                    .map_err(anyhow::Error::from)
-                    .and_then(|text| Ok(std::fs::write(&file, text)?))
+                && let Err(e) = user_file::write(&file, &ids)
             {
-                warn!("icon ids not kept: {e:#}");
+                warn!("icon ids not kept: {e}");
             }
             ids
         };
@@ -300,16 +307,6 @@ pub fn refresh_states(cx: &Context, actions: &[&'static str]) {
     });
 }
 
-fn spawn(cx: &Context, name: &str, f: impl FnOnce(&Context) + Send + 'static) {
-    let cx = cx.clone();
-    if let Err(e) = std::thread::Builder::new()
-        .name(name.into())
-        .spawn(move || f(&cx))
-    {
-        warn!("could not start {name}: {e}");
-    }
-}
-
 // ── The parameters of a face ────────────────────────────────────────────────
 
 /// The icon picker: Macro Deck's icon browser.
@@ -350,9 +347,10 @@ const ORNAMENTS: &[(&str, &str)] = &[
 ];
 const LOOKS: &[(&str, &str)] = &[("plain", "Plain"), ("highlight", "Glow"), ("on", "On fill")];
 
-/// Frame, ornament and look, over the picked icon's own. Lists filled by
-/// [`look_options`], so each can also take a variable holding the value
-/// (`highlight` for the glow, say).
+/// How the face looks: frame, ornament and look, over the picked icon's own,
+/// then style, label mode and font, over the plugin's. The end of every form
+/// with a face. Lists filled by [`look_options`], so each can also take a
+/// variable holding the value (`highlight` for the glow, say).
 pub fn decor_params(def: ActionDefinition) -> ActionDefinition {
     let decor = |name: &str, label: &str| {
         Param::dynamic_choice(name, label).placeholder("As the icon has it")
@@ -360,6 +358,9 @@ pub fn decor_params(def: ActionDefinition) -> ActionDefinition {
     def.param(decor("frame", "Frame"))
         .param(decor("ornament", "Ornament"))
         .param(decor("look", "Look"))
+        .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
+        .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))
+        .param(Param::dynamic_choice("font", "Font").placeholder("Style default"))
 }
 
 /// The parameters [`look_options`] fills.
@@ -511,9 +512,11 @@ pub struct FaceSource {
     picture: FacePicture,
     /// `#rrggbb`, or empty.
     background: String,
-    /// Drawn faint, as switched off.
-    /// How much of it shows, in %.
+    /// How much of it shows, in %: less for something switched off.
     opacity: u8,
+    /// [`FaceKit::fingerprint`]: the ids above stay the same when the user
+    /// edits what they stand for.
+    kit: u64,
 }
 
 impl FaceSource {
@@ -529,7 +532,10 @@ impl FaceSource {
         Self::chosen(faces, overrides)
             .or_else(|| Self::from_table(faces, table_faces(value)?, false, overrides))
             .unwrap_or_else(|| {
-                let name = action_label(action, &bindings.locale);
+                // Square brackets would box a word (`[Experimental] VR`).
+                let name = action_label(action, &bindings.locale)
+                    .replace('[', "(")
+                    .replace(']', ")");
                 Self::text(faces, &name, overrides)
             })
     }
@@ -602,11 +608,13 @@ impl FaceSource {
             picture,
             background: faces.settings.background.clone(),
             opacity: 100,
+            kit: faces.kit.fingerprint(),
         }
     }
 
-    /// `text`, rendered. A line break in it stays one. With a frame, ornament
-    /// or look picked, in the pack's look.
+    /// `text`, rendered. A line break in it stays one, and a word in square
+    /// brackets gets a box. With a frame, ornament or look picked, in the
+    /// pack's look.
     pub fn text(faces: &FacesData, text: &str, overrides: &FaceOverrides) -> Self {
         if overrides.has_decor() {
             return Self::decorated_text(
@@ -636,6 +644,7 @@ impl FaceSource {
             },
             background,
             opacity: 100,
+            kit: faces.kit.fingerprint(),
         }
     }
 
@@ -693,9 +702,11 @@ impl FaceSource {
         self
     }
 
-    /// Changes whenever the picture would.
+    /// Changes whenever the picture would, also with an update of the plugin:
+    /// Macro Deck keeps a picture by its version while the plugin restarts.
     pub fn version(&self) -> String {
         let mut h = DefaultHasher::new();
+        env!("CARGO_PKG_VERSION").hash(&mut h);
         self.hash(&mut h);
         format!("{:016x}", h.finish())
     }
@@ -835,11 +846,7 @@ pub fn look_options(cx: &Context, parameter: &str, filter: Option<&str>) -> Opti
         "ornament" => return fixed(ORNAMENTS),
         "look" => return fixed(LOOKS),
         "iconName" => {
-            let words: Vec<String> = filter
-                .unwrap_or("")
-                .split_whitespace()
-                .map(str::to_lowercase)
-                .collect();
+            let words = crate::binding::search_words(filter);
             return OptionsResult::new(
                 pack::table()
                     .icon_names()
@@ -890,8 +897,8 @@ mod tests {
             name: name.into(),
             label_key: format!("@ui_{name}").into(),
             bindings: vec![],
+            axis: false,
             activation_mode: None,
-            states: vec![],
         }
     }
 
@@ -1068,6 +1075,54 @@ mod tests {
         let text = face_of("default::no_such_action", &Map::new());
         assert_eq!(icon.background, "#000000");
         assert_eq!(text.background, icon.background);
+    }
+
+    #[test]
+    fn brackets_box_words_of_a_title_but_not_of_a_game_name() {
+        let text_of = |face: FaceSource| match face.picture {
+            FacePicture::Label { text, .. } => text,
+            other => panic!("a text: {other:?}"),
+        };
+        let titled = face_of(DOORS, &params(&[("title", Value::from("[SHUT] ALL"))]));
+        assert_eq!(text_of(titled), "[SHUT] ALL");
+
+        let mut vr = action("hmd_toggle");
+        vr.label_key = "@vr".into();
+        let bindings = LoadedBindings {
+            locale: sc_core::LocaleMap::parse_utf8_bom("vr=[Experimental] VR - Toggle".as_bytes())
+                .unwrap(),
+            ..LoadedBindings::default()
+        };
+        let named = FaceSource::for_action(
+            &faces(),
+            &bindings,
+            "default::hmd_toggle",
+            &vr,
+            &FaceOverrides::default(),
+        );
+        assert_eq!(text_of(named), "(Experimental) VR - Toggle");
+    }
+
+    #[test]
+    fn an_edited_user_file_changes_the_version() {
+        let dir = std::env::temp_dir().join(format!("sc-faces-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("styles")).unwrap();
+        let version = |bg: &str| {
+            std::fs::write(dir.join("styles/neon.toml"), format!("bg = \"{bg}\"")).unwrap();
+            let mut faces = faces();
+            faces.kit = Arc::new(FaceKit::load(Some(&dir)));
+            let overrides = FaceOverrides {
+                title: "SHUT",
+                style: "neon",
+                ..FaceOverrides::default()
+            };
+            FaceSource::chosen(&faces, &overrides).unwrap().version()
+        };
+        let versions = [version("#00000000"), version("#11111100")];
+        let again = version("#00000000");
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert_ne!(versions[0], versions[1]);
+        assert_eq!(versions[0], again);
     }
 
     #[test]

@@ -14,6 +14,8 @@ use std::path::Path;
 use serde::Deserialize;
 use tracing::{debug, info, warn};
 
+use super::words::{map_words, words};
+
 // ── Public Types ────────────────────────────────────────────────────────────
 
 /// A single abbreviation option for a word.
@@ -30,7 +32,7 @@ pub struct AbbreviationEntry {
 /// A candidate abbreviation found in a specific text.
 #[derive(Debug, Clone)]
 pub struct Candidate {
-    /// Word index in the whitespace-split text.
+    /// Which word of the text it is, counted over all lines.
     pub word_index: usize,
     /// The original word as it appears in the text.
     pub original: String,
@@ -102,19 +104,11 @@ impl AbbreviationTable {
     /// Used by the `Abbreviate` step (unconditional abbreviation).
     /// Case-insensitive lookup; unmatched words preserve original case.
     pub fn apply(&self, text: &str) -> String {
-        text.split_whitespace()
-            .map(|word| {
-                let key = word.to_uppercase();
-                match self.words.get(&key) {
-                    Some(entries) if !entries.is_empty() => {
-                        // Use the highest-priority entry (first after sort)
-                        entries[0].short.clone()
-                    }
-                    _ => word.to_string(),
-                }
-            })
-            .collect::<Vec<_>>()
-            .join(" ")
+        map_words(text, |_, word| {
+            // The first entry has the highest priority.
+            let entries = self.words.get(&word.to_uppercase())?;
+            Some(entries.first()?.short.clone())
+        })
     }
 
     /// Find all abbreviation candidates in the text.
@@ -125,7 +119,7 @@ impl AbbreviationTable {
     pub fn candidates(&self, text: &str) -> Vec<Candidate> {
         let mut candidates = Vec::new();
 
-        for (i, word) in text.split_whitespace().enumerate() {
+        for (i, word) in words(text).enumerate() {
             let key = word.to_uppercase();
             if let Some(entries) = self.words.get(&key) {
                 for entry in entries {
@@ -166,14 +160,9 @@ impl AbbreviationTable {
             }
         }
 
-        text.split_whitespace()
-            .enumerate()
-            .map(|(i, word)| match replacements.get(&i) {
-                Some(abbr) => abbr.to_string(),
-                None => word.to_string(),
-            })
-            .collect::<Vec<_>>()
-            .join(" ")
+        map_words(text, |i, _| {
+            replacements.get(&i).map(|abbr| abbr.to_string())
+        })
     }
 }
 
@@ -412,6 +401,22 @@ mod tests {
         // Should have abbreviated exactly one word
         let word_count = result.split_whitespace().count();
         assert_eq!(word_count, 3);
+    }
+
+    #[test]
+    fn line_breaks_and_boxes_stay() {
+        let table = test_table();
+        let text = "Set [Quantum]\nThrottle  [Display\nCamera]";
+        let short = "Set [QTM]\nTHRTL [DISP\nCAM]";
+        assert_eq!(table.apply(text), short);
+        let candidates = table.candidates(text);
+        assert_eq!(candidates[0].original, "Quantum");
+        let all: Vec<usize> = (0..candidates.len()).collect();
+        assert_eq!(table.apply_candidates(text, &candidates, &all), short);
+        assert_eq!(
+            table.apply_candidates(text, &candidates, &[]),
+            "Set [Quantum]\nThrottle [Display\nCamera]"
+        );
     }
 
     #[test]

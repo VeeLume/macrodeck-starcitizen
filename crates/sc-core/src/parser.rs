@@ -1,10 +1,12 @@
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::time::Duration;
 
 use anyhow::{Context, Result};
 use tracing::debug;
 
-use super::model::*;
+use crate::input::parse_keys;
+use crate::model::*;
 
 /// Parse the defaultProfile.xml text into the binding data model.
 ///
@@ -23,8 +25,8 @@ pub fn parse_default_profile(xml: &str) -> Result<ParsedBindings> {
             .children()
             .filter(|n| n.has_tag_name("ActivationMode"))
         {
-            if let Some(mode) = parse_activation_mode(&mode_node) {
-                activation_modes.insert(mode.name.clone(), mode);
+            if let Some(name) = mode_node.attribute("name") {
+                activation_modes.insert(name.to_string(), parse_activation_mode(&mode_node));
             }
         }
     }
@@ -32,7 +34,7 @@ pub fn parse_default_profile(xml: &str) -> Result<ParsedBindings> {
 
     // Parse action maps (under <actionmap name="...">)
     for map_node in root.children().filter(|n| n.has_tag_name("actionmap")) {
-        if let Some(map) = parse_action_map(&map_node) {
+        if let Some(map) = parse_action_map(&map_node, &activation_modes) {
             action_maps.push(map);
         }
     }
@@ -49,33 +51,52 @@ pub fn parse_default_profile(xml: &str) -> Result<ParsedBindings> {
     })
 }
 
-fn parse_activation_mode(node: &roxmltree::Node) -> Option<ActivationMode> {
-    let name = node.attribute("name")?.to_string();
-    let on_press_str = node.attribute("onPress").unwrap_or("press");
-    let on_press = match on_press_str.to_lowercase().as_str() {
-        "press" | "pp_press" => ActivationBehavior::Press,
-        "hold" | "pp_hold" => ActivationBehavior::Hold,
-        "release" | "pp_release" => ActivationBehavior::Release,
-        "doubletap" | "pp_doubletap" => ActivationBehavior::DoubleTap,
-        _ => ActivationBehavior::Press,
-    };
-
-    let hold_trigger_delay = node
-        .attribute("holdTriggerDelay")
-        .and_then(|s| s.parse().ok());
-    let hold_repeat_delay = node
-        .attribute("holdRepeatDelay")
-        .and_then(|s| s.parse().ok());
-
-    Some(ActivationMode {
-        name,
-        on_press,
-        hold_trigger_delay,
-        hold_repeat_delay,
-    })
+/// The attribute `name` in any capitalisation, as the game reads it: some
+/// actions have `ActivationMode` for `activationMode`.
+fn attribute<'a>(node: &roxmltree::Node<'a, '_>, name: &str) -> Option<&'a str> {
+    node.attributes()
+        .find(|a| a.name().eq_ignore_ascii_case(name))
+        .map(|a| a.value())
 }
 
-fn parse_action_map(node: &roxmltree::Node) -> Option<ActionMap> {
+/// What an `<ActivationMode>`, or an action with the same attributes, asks of
+/// a press.
+fn parse_activation_mode(node: &roxmltree::Node) -> ActivationMode {
+    // -1 stands for no threshold.
+    let seconds = |name| {
+        attribute(node, name)
+            .and_then(|v| v.parse().ok())
+            .and_then(|v| Duration::try_from_secs_f64(v).ok())
+            .filter(|d| !d.is_zero())
+    };
+    let is_on = |name| attribute(node, name) == Some("1");
+    // An action that acts only while held starts after the hold delay.
+    let held = is_on("onHold") && !is_on("onPress");
+    ActivationMode {
+        press_threshold: seconds("pressTriggerThreshold")
+            .or_else(|| seconds("holdTriggerDelay").filter(|_| held))
+            .unwrap_or_default(),
+        taps: parse_taps(attribute(node, "multiTap")).unwrap_or(1),
+    }
+}
+
+/// A `multiTap` value.
+pub(crate) fn parse_taps(value: Option<&str>) -> Option<u32> {
+    value?.parse().ok().filter(|taps| *taps > 0)
+}
+
+/// The mode `node` names, if any.
+fn named_mode(
+    node: &roxmltree::Node,
+    modes: &HashMap<String, ActivationMode>,
+) -> Option<ActivationMode> {
+    modes.get(attribute(node, "activationMode")?).copied()
+}
+
+fn parse_action_map(
+    node: &roxmltree::Node,
+    modes: &HashMap<String, ActivationMode>,
+) -> Option<ActionMap> {
     let name = node.attribute("name")?;
     let name: Arc<str> = Arc::from(name);
 
@@ -94,7 +115,7 @@ fn parse_action_map(node: &roxmltree::Node) -> Option<ActionMap> {
 
     let mut actions = Vec::new();
     for action_node in node.children().filter(|n| n.has_tag_name("action")) {
-        if let Some(action) = parse_game_action(&action_node) {
+        if let Some(action) = parse_game_action(&action_node, modes) {
             actions.push(action);
         }
     }
@@ -107,15 +128,10 @@ fn parse_action_map(node: &roxmltree::Node) -> Option<ActionMap> {
     })
 }
 
-/// Device attribute names and their corresponding device types.
-const DEVICE_ATTRS: &[(&str, Device)] = &[
-    ("keyboard", Device::Keyboard),
-    ("mouse", Device::Mouse),
-    ("joystick", Device::Joystick),
-    ("gamepad", Device::Gamepad),
-];
-
-fn parse_game_action(node: &roxmltree::Node) -> Option<GameAction> {
+fn parse_game_action(
+    node: &roxmltree::Node,
+    modes: &HashMap<String, ActivationMode>,
+) -> Option<GameAction> {
     let name = node.attribute("name")?;
     let name: Arc<str> = Arc::from(name);
 
@@ -127,210 +143,140 @@ fn parse_game_action(node: &roxmltree::Node) -> Option<GameAction> {
         Arc::from(format!("@ui_{name}"))
     };
 
-    let activation_mode = node.attribute("activationMode").map(|s| s.to_string());
+    // The mode it names, else the one its own attributes describe.
+    let activation_mode = named_mode(node, modes).unwrap_or_else(|| parse_activation_mode(node));
 
     let mut bindings = Vec::new();
 
-    // 1. Parse device attribute bindings (defaultProfile format)
-    //    e.g. keyboard="ralt+y", gamepad="shoulderl+a"
-    for &(attr, device) in DEVICE_ATTRS {
-        if let Some(value) = node.attribute(attr)
-            && let Some(binding) = parse_attribute_binding(value, device, attr)
-        {
-            bindings.push(binding);
+    // 1. Device attributes, e.g. keyboard="ralt+y", gamepad="shoulderl+a"
+    for device in Device::ALL {
+        if let Some(value) = node.attribute(device.name()) {
+            bindings.extend(parse_keys(device, value));
         }
     }
 
-    // 2. Parse device-specific child overrides (e.g. <gamepad input="..."/>)
-    //    Also handles <inputdata> children inside device elements, e.g.:
-    //      <keyboard><inputdata input="enter"/></keyboard>
-    for &(tag, device) in DEVICE_ATTRS {
-        for child in node.children().filter(|n| n.has_tag_name(tag)) {
-            if let Some(value) = child.attribute("input") {
-                if let Some(binding) = parse_attribute_binding(value, device, tag) {
-                    bindings.push(binding);
-                }
-            } else {
-                for inputdata in child.children().filter(|n| n.has_tag_name("inputdata")) {
-                    if let Some(value) = inputdata.attribute("input")
-                        && let Some(binding) = parse_attribute_binding(value, device, tag)
-                    {
-                        bindings.push(binding);
-                    }
+    // 2. Device elements, e.g. <keyboard activationMode="double_tap" input="q"/>,
+    //    or with several inputs: <keyboard><inputdata input="enter"/></keyboard>
+    for device in Device::ALL {
+        for element in node.children().filter(|n| n.has_tag_name(device.name())) {
+            let inputs = element.children().filter(|n| n.has_tag_name("inputdata"));
+            for input in std::iter::once(element).chain(inputs) {
+                if let Some(value) = input.attribute("input")
+                    && let Some(binding) = parse_keys(device, value)
+                {
+                    bindings.push(Binding {
+                        activation_mode: named_mode(&element, modes),
+                        ..binding
+                    });
                 }
             }
         }
     }
 
-    // 3. Parse <rebind> child elements (user overlay / alternate format)
-    for rebind in node.children().filter(|n| n.has_tag_name("rebind")) {
-        if let Some(binding) = parse_rebind_binding(&rebind) {
-            bindings.push(binding);
-        }
-    }
-
-    // 4. Parse <states> children (toggle state declarations)
-    let mut states = Vec::new();
-    if let Some(states_node) = node.children().find(|n| n.has_tag_name("states")) {
-        for state_node in states_node.children().filter(|n| n.has_tag_name("state")) {
-            if let Some(state_name) = state_node.attribute("name") {
-                states.push(ActionState {
-                    name: state_name.to_string(),
-                    label_key: state_node.attribute("UILabel").unwrap_or("").to_string(),
-                });
-            }
-        }
-    }
+    // Only an axis has `optionGroup` (its curve and direction) without a
+    // binding of any device, next to the four directions of a view.
+    let tuned = || {
+        node.has_attribute("optionGroup")
+            && !["_left", "_right", "_up", "_down"]
+                .iter()
+                .any(|direction| name.ends_with(direction))
+    };
+    let axis = if bindings.is_empty() {
+        tuned()
+    } else {
+        bindings.iter().all(Binding::is_axis)
+    };
 
     Some(GameAction {
         name,
         label_key,
         bindings,
-        activation_mode,
-        states,
+        axis,
+        activation_mode: Some(activation_mode),
     })
-}
-
-/// Parse a binding from a device attribute value like "ralt+y" or "m".
-///
-/// The value may contain modifiers separated by `+`. Modifier keys are identified
-/// from a known list (lshift, rshift, lctrl, rctrl, lalt, ralt). The remaining
-/// non-modifier part is the main key.
-fn parse_attribute_binding(value: &str, device: Device, device_prefix: &str) -> Option<Binding> {
-    let trimmed = value.trim();
-    if trimmed.is_empty() || trimmed == " " {
-        return None;
-    }
-
-    let parts: Vec<&str> = trimmed.split('+').collect();
-    let mut modifiers = Vec::new();
-    let mut main_key = None;
-
-    for part in &parts {
-        if is_modifier_key(part) {
-            modifiers.push(part.to_string());
-        } else if main_key.is_none() {
-            // First non-modifier part is the main key
-            main_key = Some(*part);
-        } else {
-            // Subsequent non-modifier parts are device-specific modifiers
-            // (e.g. gamepad "shoulderl" in "dpad_up+shoulderl")
-            modifiers.push(part.to_string());
-        }
-    }
-
-    // If all parts are modifiers, the last one is the main key (standalone modifier press)
-    let popped;
-    if main_key.is_none() && !modifiers.is_empty() {
-        popped = modifiers.pop().unwrap();
-        main_key = Some(&popped);
-    }
-
-    let key = main_key?;
-    let input = format!("{device_prefix}+{key}");
-
-    Some(Binding {
-        device,
-        input,
-        modifiers,
-    })
-}
-
-/// Parse a binding from a <rebind input="kb1_f"/> element.
-fn parse_rebind_binding(node: &roxmltree::Node) -> Option<Binding> {
-    let input = node.attribute("input")?;
-    if input.is_empty() || input == " " {
-        return None;
-    }
-
-    let device = detect_device(input);
-
-    Some(Binding {
-        device,
-        input: input.to_string(),
-        modifiers: Vec::new(),
-    })
-}
-
-pub(crate) fn is_modifier_key(name: &str) -> bool {
-    matches!(
-        name.to_lowercase().as_str(),
-        "lshift" | "rshift" | "lctrl" | "rctrl" | "lalt" | "ralt"
-    )
-}
-
-/// Detect the input device from the binding string prefix.
-fn detect_device(input: &str) -> Device {
-    let lower = input.to_lowercase();
-    if lower.starts_with("kb") || lower.starts_with("keyboard") {
-        Device::Keyboard
-    } else if lower.starts_with("mo") || lower.starts_with("mouse") {
-        Device::Mouse
-    } else if lower.starts_with("gp") || lower.starts_with("gamepad") || lower.starts_with("xi_") {
-        Device::Gamepad
-    } else if lower.starts_with("js") || lower.starts_with("joystick") {
-        Device::Joystick
-    } else {
-        // Default to keyboard for unrecognized prefixes
-        Device::Keyboard
-    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    #[test]
-    fn detect_device_from_input() {
-        assert_eq!(detect_device("kb1_f"), Device::Keyboard);
-        assert_eq!(detect_device("keyboard+f"), Device::Keyboard);
-        assert_eq!(detect_device("mo1_button1"), Device::Mouse);
-        assert_eq!(detect_device("mouse+button1"), Device::Mouse);
-        assert_eq!(detect_device("gp1_a"), Device::Gamepad);
-        assert_eq!(detect_device("xi_a"), Device::Gamepad);
-        assert_eq!(detect_device("js1_button1"), Device::Joystick);
-        assert_eq!(detect_device("joystick+button1"), Device::Joystick);
+    /// An excerpt of 5.0's `defaultProfile.xml`.
+    fn excerpt() -> ParsedBindings {
+        parse_default_profile(include_str!("../tests/fixtures/defaultProfile-excerpt.xml")).unwrap()
+    }
+
+    fn mode(bindings: &ParsedBindings, map: &str, action: &str) -> (u128, u32) {
+        let (_, action) = bindings.find_exact(map, action).unwrap();
+        let mode = action.activation_mode.unwrap();
+        (mode.press_threshold.as_millis(), mode.taps)
     }
 
     #[test]
-    fn parse_rebind_format() {
-        let xml = r#"<?xml version="1.0" encoding="utf-8"?>
-<ActionMaps>
-  <ActivationModes>
-    <ActivationMode name="press" onPress="pp_press"/>
-    <ActivationMode name="hold" onPress="pp_hold" holdTriggerDelay="0.5"/>
-  </ActivationModes>
-  <actionmap name="spaceship_general" UICategory="@ui_CCSpaceFlight">
-    <action name="v_power_toggle" UILabel="@ui_CIPowerToggle" activationMode="press">
-      <rebind input="kb1_f"/>
-    </action>
-    <action name="v_strafe_forward" UILabel="@ui_CIStrafeForward">
-      <rebind input="kb1_w"/>
-      <rebind input="js1_y"/>
-    </action>
-  </actionmap>
-</ActionMaps>"#;
+    fn the_games_activation_modes() {
+        let modes = excerpt().activation_modes;
+        assert_eq!(modes.len(), 18);
+        let of = |name: &str| (modes[name].press_threshold.as_millis(), modes[name].taps);
+        // At once, also where the release counts or must come soon.
+        for name in ["press", "tap", "hold", "all", "smart_toggle"] {
+            assert_eq!(of(name), (0, 1), "{name}");
+        }
+        assert_eq!(of("delayed_press_quicker"), (150, 1));
+        assert_eq!(of("delayed_press"), (250, 1));
+        assert_eq!(of("delayed_press_medium"), (500, 1));
+        assert_eq!(of("delayed_press_long"), (1500, 1));
+        assert_eq!(of("delayed_hold"), (250, 1));
+        assert_eq!(of("delayed_hold_long"), (1500, 1));
+        assert_eq!(of("double_tap"), (0, 2));
+        assert_eq!(of("double_tap_nonblocking"), (0, 2));
+    }
 
-        let result = parse_default_profile(xml).unwrap();
+    #[test]
+    fn actions_have_the_mode_they_name_or_describe() {
+        let b = excerpt();
+        let of = |map, action| mode(&b, map, action);
+        assert_eq!(
+            of("spaceship_movement", "v_master_mode_cycle_long"),
+            (250, 1)
+        );
+        assert_eq!(of("spaceship_general", "v_self_destruct"), (500, 1));
+        assert_eq!(of("spaceship_power", "v_power_throttle_min"), (0, 2));
+        assert_eq!(of("spaceship_power", "v_power_toggle"), (0, 1));
+        // Its own attributes: only while held, or on the press already.
+        let held = "v_engineering_assignment_engine_max";
+        assert_eq!(of("spaceship_power", held), (250, 1));
+        let both = "v_weapon_countermeasure_decoy_launch";
+        assert_eq!(of("spaceship_defensive", both), (0, 1));
+        // Written `ActivationMode`.
+        assert_eq!(of("stopwatch", "stopwatch_reset"), (250, 1));
+    }
 
-        assert_eq!(result.activation_modes.len(), 2);
-        assert!(result.activation_modes.contains_key("press"));
-        assert!(result.activation_modes.contains_key("hold"));
+    #[test]
+    fn a_device_can_have_its_own_mode() {
+        let b = excerpt();
+        let (_, roll) = b.find_exact("prone", "prone_rollleft").unwrap();
+        let key = roll.executable_binding().unwrap();
+        assert_eq!(key.input, "q");
+        assert_eq!(key.activation_mode, Some(b.activation_modes["double_tap"]));
+    }
 
-        assert_eq!(result.action_maps.len(), 1);
-        let map = &result.action_maps[0];
-        assert_eq!(map.name.as_ref(), "spaceship_general");
-        assert_eq!(map.actions.len(), 2);
-
-        let power = &map.actions[0];
-        assert_eq!(power.name.as_ref(), "v_power_toggle");
-        assert_eq!(power.bindings.len(), 1);
-        assert_eq!(power.bindings[0].device, Device::Keyboard);
-
-        let strafe = &map.actions[1];
-        assert_eq!(strafe.bindings.len(), 2);
-        assert_eq!(strafe.bindings[0].device, Device::Keyboard);
-        assert_eq!(strafe.bindings[1].device, Device::Joystick);
+    #[test]
+    fn an_axis_is_nothing_to_press() {
+        let b = excerpt();
+        let action = |map, name| b.find_exact(map, name).unwrap().1;
+        let look = action("spaceship_movement", "v_pitch_mouse");
+        assert!(look.is_axis() && look.executable_binding().is_none());
+        // Of a stick only, or bound to nothing.
+        assert!(action("spaceship_movement", "v_roll").is_axis());
+        assert!(action("spaceship_movement", "v_strafe_vertical").is_axis());
+        assert!(action("spaceship_movement", "v_roll_mouse").is_axis());
+        // A direction can be pressed.
+        assert!(!action("spaceship_view", "v_view_yaw_left").is_axis());
+        // Has a button as well.
+        let mouse = action("default", "flashui_mouse");
+        assert!(!mouse.is_axis());
+        assert_eq!(mouse.executable_binding().unwrap().input, "mouse1");
+        // Not bound at all.
+        assert!(!action("stopwatch", "stopwatch_reset").is_axis());
     }
 
     #[test]
@@ -367,7 +313,7 @@ mod tests {
             .iter()
             .find(|b| b.device == Device::Keyboard)
             .unwrap();
-        assert_eq!(kb.input, "keyboard+u");
+        assert_eq!(kb.input, "u");
         assert_eq!(kb.modifiers, vec!["lshift"]);
         // joystick=" " → should not produce a binding
         assert!(exit.bindings.iter().all(|b| b.device != Device::Joystick));
@@ -379,7 +325,7 @@ mod tests {
             .iter()
             .find(|b| b.device == Device::Keyboard)
             .unwrap();
-        assert_eq!(kb.input, "keyboard+y");
+        assert_eq!(kb.input, "y");
         assert_eq!(kb.modifiers, vec!["ralt"]);
 
         // v_toggle_mining_mode: keyboard="m" → key=m, no modifiers
@@ -389,7 +335,7 @@ mod tests {
             .iter()
             .find(|b| b.device == Device::Keyboard)
             .unwrap();
-        assert_eq!(kb.input, "keyboard+m");
+        assert_eq!(kb.input, "m");
         assert!(kb.modifiers.is_empty());
 
         // v_unbound_action: keyboard=" " → no keyboard binding
@@ -423,14 +369,14 @@ mod tests {
             .iter()
             .find(|b| b.device == Device::Keyboard)
             .unwrap();
-        assert_eq!(kb.input, "keyboard+backspace");
+        assert_eq!(kb.input, "backspace");
         // gamepad child element binding
         let gp = action
             .bindings
             .iter()
             .find(|b| b.device == Device::Gamepad)
             .unwrap();
-        assert_eq!(gp.input, "gamepad+dpad_up");
+        assert_eq!(gp.input, "dpad_up");
     }
 
     #[test]
@@ -489,8 +435,8 @@ mod tests {
             .filter(|b| b.device == Device::Keyboard)
             .collect();
         assert_eq!(kb.len(), 2, "expected enter + np_enter keyboard bindings");
-        assert_eq!(kb[0].input, "keyboard+enter");
-        assert_eq!(kb[1].input, "keyboard+np_enter");
+        assert_eq!(kb[0].input, "enter");
+        assert_eq!(kb[1].input, "np_enter");
 
         // ui_textfield_enter: keyboard bindings from <inputdata>
         let textfield = &result.action_maps[1].actions[0];
@@ -501,7 +447,7 @@ mod tests {
             .filter(|b| b.device == Device::Keyboard)
             .collect();
         assert_eq!(kb.len(), 2);
-        assert_eq!(kb[0].input, "keyboard+enter");
+        assert_eq!(kb[0].input, "enter");
 
         // flashui_return: gamepad + joystick attributes + keyboard <inputdata>
         let flashui = &result.action_maps[2].actions[0];
@@ -533,8 +479,8 @@ mod tests {
             .filter(|b| b.device == Device::Mouse)
             .collect();
         assert_eq!(mouse_bindings.len(), 2);
-        assert_eq!(mouse_bindings[0].input, "mouse+mouse1");
-        assert_eq!(mouse_bindings[1].input, "mouse+maxis_x");
+        assert_eq!(mouse_bindings[0].input, "mouse1");
+        assert_eq!(mouse_bindings[1].input, "maxis_x");
 
         // ui_up: keyboard attribute + gamepad <inputdata>
         let ui_up = &result.action_maps[2].actions[2];
@@ -545,14 +491,14 @@ mod tests {
             .filter(|b| b.device == Device::Gamepad)
             .collect();
         assert_eq!(gp.len(), 2, "gamepad <inputdata> bindings missing");
-        assert_eq!(gp[0].input, "gamepad+dpad_up");
-        assert_eq!(gp[1].input, "gamepad+thumbr_up");
+        assert_eq!(gp[0].input, "dpad_up");
+        assert_eq!(gp[1].input, "thumbr_up");
         // keyboard attribute should still be parsed
         assert!(
             ui_up
                 .bindings
                 .iter()
-                .any(|b| b.device == Device::Keyboard && b.input == "keyboard+up"),
+                .any(|b| b.device == Device::Keyboard && b.input == "up"),
             "keyboard attribute binding missing"
         );
     }

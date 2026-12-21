@@ -34,7 +34,7 @@ const GLOW_REACH: f32 = 66.0;
 /// The on fill: this share of the text colour.
 const ON_SHADE: f32 = 0.5;
 /// A box around a word: its stroke.
-const BOX_STROKE: f32 = 4.0;
+pub(crate) const BOX_STROKE: f32 = 4.0;
 
 /// Which sides of the frame are drawn.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

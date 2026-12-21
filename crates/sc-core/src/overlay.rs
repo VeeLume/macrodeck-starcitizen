@@ -1,38 +1,81 @@
+use std::collections::HashMap;
+
 use anyhow::{Context, Result};
-use tracing::debug;
+use tracing::{debug, warn};
 
-use super::model::*;
-use super::parser::is_modifier_key;
+use crate::input::{DeviceInput, parse_keys, split_device};
+use crate::model::*;
+use crate::parser::parse_taps;
 
-/// A user override from actionmaps.xml.
+/// What the user changed about one action, from actionmaps.xml.
 #[derive(Debug, Clone)]
 pub struct UserOverride {
     pub action_map: String,
     pub action_name: String,
-    pub bindings: Vec<Binding>,
-    /// Devices whose binding the user explicitly cleared (SC writes `kb1_ ` / `mo1_ `).
-    pub cleared_devices: Vec<Device>,
-    /// The `<rebind>` elements as written, for handing them back unchanged:
-    /// the device instance (`js2`) and the activation mode are not in
-    /// `bindings`.
-    pub rebinds: Vec<RawRebind>,
+    /// The `<rebind>` elements as written, so that a generated profile can
+    /// hand them back unchanged.
+    pub rebinds: Vec<Rebind>,
+}
+
+impl UserOverride {
+    /// Whether the user took the binding of `device` away.
+    pub fn clears(&self, device: Device) -> bool {
+        self.rebinds
+            .iter()
+            .any(|r| r.device() == Some(device) && r.binding().is_none())
+    }
 }
 
 /// The attributes of one `<rebind>`, in order.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct RawRebind(pub Vec<(String, String)>);
+pub struct Rebind(pub Vec<(String, String)>);
 
-impl RawRebind {
-    /// The `input` attribute.
-    pub fn input(&self) -> &str {
+impl Rebind {
+    fn attribute(&self, name: &str) -> Option<&str> {
         self.0
             .iter()
-            .find(|(name, _)| name == "input")
-            .map_or("", |(_, value)| value)
+            .find(|(n, _)| n == name)
+            .map(|(_, value)| value.as_str())
     }
 
-    pub fn device(&self) -> Device {
-        detect_device_from_input(self.input())
+    /// The `input` attribute taken apart; `None` for a device the plugin does
+    /// not know.
+    pub fn input(&self) -> Option<DeviceInput<'_>> {
+        split_device(self.attribute("input")?)
+    }
+
+    pub fn device(&self) -> Option<Device> {
+        self.input().map(|i| i.device)
+    }
+
+    /// What it binds; `None` where it clears the device's binding (the game
+    /// writes `kb1_ ` with a space for the key).
+    pub fn binding(&self) -> Option<Binding> {
+        let input = self.input()?;
+        parse_keys(input.device, input.keys)
+    }
+
+    /// `usual`, changed by the rebind's own `activationMode` and `multiTap`.
+    fn activation_mode(
+        &self,
+        usual: Option<ActivationMode>,
+        modes: &HashMap<String, ActivationMode>,
+    ) -> Option<ActivationMode> {
+        let named = self.attribute("activationMode").and_then(|name| {
+            let mode = modes.get(name).copied();
+            if mode.is_none() {
+                warn!(mode = name, "unknown activation mode in a rebind");
+            }
+            mode
+        });
+        let mode = named.or(usual);
+        match parse_taps(self.attribute("multiTap")) {
+            Some(taps) => Some(ActivationMode {
+                taps,
+                ..mode.unwrap_or_default()
+            }),
+            None => mode,
+        }
     }
 }
 
@@ -72,33 +115,23 @@ pub fn parse_user_overlay(xml: &str) -> Result<Vec<UserOverride>> {
                 None => continue,
             };
 
-            let mut bindings = Vec::new();
-            let mut cleared_devices = Vec::new();
-            let mut rebinds = Vec::new();
-            for rebind in action_node.children().filter(|n| n.has_tag_name("rebind")) {
-                if let Some(input) = rebind.attribute("input") {
-                    rebinds.push(RawRebind(
+            let rebinds: Vec<Rebind> = action_node
+                .children()
+                .filter(|n| n.has_tag_name("rebind") && n.has_attribute("input"))
+                .map(|rebind| {
+                    Rebind(
                         rebind
                             .attributes()
                             .map(|a| (a.name().to_string(), a.value().to_string()))
                             .collect(),
-                    ));
-                    // SC writes "kb1_ " (space as key) to clear a binding
-                    let key_part = strip_device_prefix(input).trim();
-                    if key_part.is_empty() {
-                        cleared_devices.push(detect_device_from_input(input));
-                    } else if let Some(binding) = parse_rebind_input(input) {
-                        bindings.push(binding);
-                    }
-                }
-            }
+                    )
+                })
+                .collect();
 
-            if !bindings.is_empty() || !cleared_devices.is_empty() {
+            if !rebinds.is_empty() {
                 overrides.push(UserOverride {
                     action_map: map_name.clone(),
                     action_name,
-                    bindings,
-                    cleared_devices,
                     rebinds,
                 });
             }
@@ -109,127 +142,64 @@ pub fn parse_user_overlay(xml: &str) -> Result<Vec<UserOverride>> {
     Ok(overrides)
 }
 
-/// Parse a rebind input string like `kb1_ralt+rctrl+f2` into a proper Binding.
-///
-/// Splits on `+` after stripping the device prefix, classifies modifier keys,
-/// and normalizes the input to `"keyboard+{main_key}"` format.
-fn parse_rebind_input(input: &str) -> Option<Binding> {
-    let device = detect_device_from_input(input);
-    let device_prefix = match device {
-        Device::Keyboard => "keyboard",
-        Device::Mouse => "mouse",
-        Device::Gamepad => "gamepad",
-        Device::Joystick => "joystick",
-    };
-
-    let stripped = strip_device_prefix(input);
-    let parts: Vec<&str> = stripped.split('+').collect();
-
-    let mut modifiers = Vec::new();
-    let mut main_key: Option<String> = None;
-
-    for part in &parts {
-        if is_modifier_key(part) {
-            modifiers.push(part.to_string());
-        } else if main_key.is_none() {
-            main_key = Some(part.to_string());
-        } else {
-            // Additional non-modifier parts treated as device-specific modifiers
-            modifiers.push(part.to_string());
-        }
-    }
-
-    // If all parts are modifiers, the last one is the main key
-    if main_key.is_none() && !modifiers.is_empty() {
-        main_key = modifiers.pop();
-    }
-
-    let key = main_key?;
-    let normalized_input = format!("{device_prefix}+{key}");
-
-    Some(Binding {
-        device,
-        input: normalized_input,
-        modifiers,
-    })
-}
-
-/// Strip the device prefix from a rebind input string.
-///
-/// `kb1_f` → `f`, `kb1_ralt+rctrl+f2` → `ralt+rctrl+f2`, `mo1_button1` → `button1`
-fn strip_device_prefix(input: &str) -> &str {
-    let lower = input.to_lowercase();
-    // Handle kbN_, moN_, gpN_, jsN_ prefixes
-    for prefix in &["kb", "mo", "gp", "js"] {
-        if lower.starts_with(prefix)
-            && let Some(pos) = input.find('_')
-        {
-            return &input[pos + 1..];
-        }
-    }
-    // Handle "keyboard+", "mouse+" etc.
-    for prefix in &["keyboard+", "mouse+", "gamepad+", "joystick+"] {
-        if let Some(rest) = input.strip_prefix(prefix) {
-            return rest;
-        }
-    }
-    input
-}
-
 /// Apply user overrides on top of the default bindings.
 ///
 /// For each override, find the matching action map and action, then:
-/// - Replace bindings for devices that have a new binding
 /// - Remove bindings for devices the user explicitly cleared
+/// - Replace bindings for devices that have a new binding
 pub fn apply_overlay(bindings: &mut ParsedBindings, overrides: &[UserOverride]) {
+    let modes = &bindings.activation_modes;
     for ovr in overrides {
-        for map in &mut bindings.action_maps {
-            if map.name.as_ref() == ovr.action_map {
-                for action in &mut map.actions {
-                    if action.name.as_ref() == ovr.action_name {
-                        // Remove bindings for cleared devices
-                        for &device in &ovr.cleared_devices {
-                            action.bindings.retain(|b| b.device != device);
-                        }
-                        // Merge: add new device bindings, replace existing ones for same device
-                        for new_bind in &ovr.bindings {
-                            if let Some(existing) = action
-                                .bindings
-                                .iter_mut()
-                                .find(|b| b.device == new_bind.device)
-                            {
-                                *existing = new_bind.clone();
-                            } else {
-                                action.bindings.push(new_bind.clone());
-                            }
-                        }
-                    }
+        let actions = bindings
+            .action_maps
+            .iter_mut()
+            .filter(|m| m.name.as_ref() == ovr.action_map)
+            .flat_map(|m| &mut m.actions)
+            .filter(|a| a.name.as_ref() == ovr.action_name);
+        for action in actions {
+            action.bindings.retain(|b| !ovr.clears(b.device));
+            for rebind in &ovr.rebinds {
+                let Some(new) = rebind.binding() else {
+                    continue;
+                };
+                let existing = action.bindings.iter_mut().find(|b| b.device == new.device);
+                // The mode of the binding it replaces goes on, unless the
+                // rebind names one.
+                let usual = existing
+                    .as_ref()
+                    .and_then(|b| b.activation_mode)
+                    .or(action.activation_mode);
+                let new = Binding {
+                    activation_mode: rebind.activation_mode(usual, modes),
+                    ..new
+                };
+                match existing {
+                    Some(existing) => *existing = new,
+                    None => action.bindings.push(new),
                 }
             }
         }
     }
 }
 
-fn detect_device_from_input(input: &str) -> Device {
-    let lower = input.to_lowercase();
-    if lower.starts_with("kb") || lower.starts_with("keyboard") {
-        Device::Keyboard
-    } else if lower.starts_with("mo") || lower.starts_with("mouse") {
-        Device::Mouse
-    } else if lower.starts_with("gp") || lower.starts_with("gamepad") || lower.starts_with("xi_") {
-        Device::Gamepad
-    } else if lower.starts_with("js") || lower.starts_with("joystick") {
-        Device::Joystick
-    } else {
-        Device::Keyboard
-    }
-}
-
 #[cfg(test)]
 mod tests {
-    use std::sync::Arc;
-
     use super::*;
+    use crate::parser::parse_default_profile;
+
+    /// What an override binds, as `(device, key, modifiers)`.
+    fn bound(ovr: &UserOverride) -> Vec<(Device, String, Vec<String>)> {
+        ovr.rebinds
+            .iter()
+            .filter_map(Rebind::binding)
+            .map(|b| (b.device, b.input, b.modifiers))
+            .collect()
+    }
+
+    fn key(device: Device, key: &str, modifiers: &[&str]) -> (Device, String, Vec<String>) {
+        let modifiers = modifiers.iter().map(|m| m.to_string()).collect();
+        (device, key.to_string(), modifiers)
+    }
 
     #[test]
     fn parse_simple_overlay_xml() {
@@ -246,8 +216,7 @@ mod tests {
         assert_eq!(overrides.len(), 1);
         assert_eq!(overrides[0].action_map, "spaceship_general");
         assert_eq!(overrides[0].action_name, "v_power_toggle");
-        assert_eq!(overrides[0].bindings[0].input, "keyboard+g");
-        assert!(overrides[0].bindings[0].modifiers.is_empty());
+        assert_eq!(bound(&overrides[0]), [key(Device::Keyboard, "g", &[])]);
     }
 
     #[test]
@@ -284,94 +253,109 @@ mod tests {
         let turret = &overrides[0];
         assert_eq!(turret.action_map, "seat_general");
         assert_eq!(turret.action_name, "v_enter_remote_turret_1");
-        assert_eq!(turret.bindings[0].device, Device::Keyboard);
-        assert_eq!(turret.bindings[0].input, "keyboard+f2");
-        assert_eq!(turret.bindings[0].modifiers, vec!["ralt", "rctrl"]);
+        assert_eq!(
+            bound(turret),
+            [key(Device::Keyboard, "f2", &["ralt", "rctrl"])]
+        );
 
         // Second action: kb1_ralt+f2 → modifier [ralt], key f2
         let flight = &overrides[1];
         assert_eq!(flight.action_name, "v_set_flight_mode");
-        assert_eq!(flight.bindings[0].input, "keyboard+f2");
-        assert_eq!(flight.bindings[0].modifiers, vec!["ralt"]);
+        assert_eq!(bound(flight), [key(Device::Keyboard, "f2", &["ralt"])]);
 
         // Third action: kb1_lalt+f4 → modifier [lalt], key f4
         let doors = &overrides[2];
         assert_eq!(doors.action_map, "spaceship_general");
-        assert_eq!(doors.bindings[0].input, "keyboard+f4");
-        assert_eq!(doors.bindings[0].modifiers, vec!["lalt"]);
+        assert_eq!(bound(doors), [key(Device::Keyboard, "f4", &["lalt"])]);
+    }
+
+    /// The excerpt of the game's defaults with `rebind` made by the user for
+    /// `action` in `map`: the action then.
+    fn rebound(map: &str, action: &str, rebind: &str) -> GameAction {
+        let defaults = include_str!("../tests/fixtures/defaultProfile-excerpt.xml");
+        let mut bindings = parse_default_profile(defaults).unwrap();
+        let xml = format!(
+            r#"<ActionMaps><actionmap name="{map}"><action name="{action}">{rebind}</action></actionmap></ActionMaps>"#
+        );
+        apply_overlay(&mut bindings, &parse_user_overlay(&xml).unwrap());
+        bindings.find_exact(map, action).unwrap().1.clone()
     }
 
     #[test]
-    fn parse_rebind_input_simple_key() {
-        let b = parse_rebind_input("kb1_g").unwrap();
-        assert_eq!(b.device, Device::Keyboard);
-        assert_eq!(b.input, "keyboard+g");
-        assert!(b.modifiers.is_empty());
+    fn a_rebind_replaces_the_binding() {
+        let action = rebound(
+            "spaceship_power",
+            "v_power_toggle",
+            r#"<rebind input="kb1_ralt+g"/>"#,
+        );
+        assert_eq!(action.bindings.len(), 1);
+        assert_eq!(action.bindings[0].input, "g");
+        assert_eq!(action.bindings[0].modifiers, ["ralt"]);
     }
 
     #[test]
-    fn parse_rebind_input_with_modifiers() {
-        let b = parse_rebind_input("kb1_ralt+rctrl+f2").unwrap();
-        assert_eq!(b.device, Device::Keyboard);
-        assert_eq!(b.input, "keyboard+f2");
-        assert_eq!(b.modifiers, vec!["ralt", "rctrl"]);
-    }
-
-    #[test]
-    fn parse_rebind_input_numpad() {
-        let b = parse_rebind_input("kb1_lalt+rctrl+np_7").unwrap();
-        assert_eq!(b.device, Device::Keyboard);
-        assert_eq!(b.input, "keyboard+np_7");
-        assert_eq!(b.modifiers, vec!["lalt", "rctrl"]);
-    }
-
-    #[test]
-    fn parse_rebind_input_mouse_device() {
-        let b = parse_rebind_input("mo1_rctrl+j").unwrap();
-        assert_eq!(b.device, Device::Mouse);
-        assert_eq!(b.input, "mouse+j");
-        assert_eq!(b.modifiers, vec!["rctrl"]);
-    }
-
-    #[test]
-    fn apply_overlay_replaces_binding() {
-        let mut bindings = ParsedBindings {
-            action_maps: vec![ActionMap {
-                name: Arc::from("spaceship_general"),
-                label_key: Arc::from("Spaceship"),
-                ui_category: Arc::from("@ui_CCSpaceFlight"),
-                actions: vec![GameAction {
-                    name: Arc::from("v_power_toggle"),
-                    label_key: Arc::from("Toggle Power"),
-                    bindings: vec![Binding {
-                        device: Device::Keyboard,
-                        input: "keyboard+f".to_string(),
-                        modifiers: vec![],
-                    }],
-                    activation_mode: None,
-                    states: vec![],
-                }],
-            }],
-            activation_modes: Default::default(),
+    fn a_rebind_can_change_the_activation_mode() {
+        let mode = |map, action, rebind| {
+            let action = rebound(map, action, rebind);
+            let mode = action.executable_binding().unwrap().activation_mode;
+            let mode = mode.unwrap();
+            (mode.press_threshold.as_millis(), mode.taps)
         };
+        let cycle = |rebind| mode("spaceship_movement", "v_master_mode_cycle_long", rebind);
+        assert_eq!(cycle(r#"<rebind input="kb1_g"/>"#), (250, 1), "stays");
+        assert_eq!(
+            cycle(r#"<rebind input="kb1_g" activationMode="press"/>"#),
+            (0, 1)
+        );
+        assert_eq!(
+            cycle(r#"<rebind input="kb1_g" activationMode="delayed_press_long"/>"#),
+            (1500, 1)
+        );
+        assert_eq!(
+            cycle(r#"<rebind input="kb1_g" activationMode="press" multiTap="2"/>"#),
+            (0, 2)
+        );
+        assert_eq!(
+            cycle(r#"<rebind input="kb1_g" activationMode="not_there"/>"#),
+            (250, 1)
+        );
+        let throttle = |rebind| mode("spaceship_power", "v_power_throttle_min", rebind);
+        assert_eq!(throttle(r#"<rebind input="kb1_g" multiTap="1"/>"#), (0, 1));
+        // The mode of the keyboard element it replaces.
+        let roll = mode("prone", "prone_rollleft", r#"<rebind input="kb1_g"/>"#);
+        assert_eq!(roll, (0, 2));
+    }
 
-        let overrides = vec![UserOverride {
-            action_map: "spaceship_general".to_string(),
-            action_name: "v_power_toggle".to_string(),
-            bindings: vec![Binding {
-                device: Device::Keyboard,
-                input: "keyboard+g".to_string(),
-                modifiers: vec!["ralt".to_string()],
-            }],
-            cleared_devices: vec![],
-            rebinds: vec![],
-        }];
+    #[test]
+    fn an_axis_with_a_key_of_the_user_is_pressed_with_it() {
+        let look = rebound(
+            "spaceship_movement",
+            "v_pitch_mouse",
+            r#"<rebind input="kb1_f1"/>"#,
+        );
+        assert!(!look.is_axis());
+        assert_eq!(look.executable_binding().unwrap().input, "f1");
+    }
 
-        apply_overlay(&mut bindings, &overrides);
+    #[test]
+    fn a_cleared_binding_is_gone() {
+        let power = rebound(
+            "spaceship_power",
+            "v_power_toggle",
+            r#"<rebind input="kb1_ "/>"#,
+        );
+        assert!(power.bindings.is_empty());
+    }
 
-        let action = &bindings.action_maps[0].actions[0];
-        assert_eq!(action.bindings[0].input, "keyboard+g");
-        assert_eq!(action.bindings[0].modifiers, vec!["ralt"]);
+    /// Kept for the generated profile, but nothing the plugin can use.
+    #[test]
+    fn a_rebind_of_an_unknown_device_changes_nothing() {
+        let xml = r#"<ActionMaps><actionmap name="m"><action name="a">
+            <rebind input="xx1_f"/></action></actionmap></ActionMaps>"#;
+        let overrides = parse_user_overlay(xml).unwrap();
+        assert_eq!(overrides[0].rebinds.len(), 1);
+        assert!(bound(&overrides[0]).is_empty());
+        assert!(Device::ALL.iter().all(|&d| !overrides[0].clears(d)));
     }
 
     #[test]
@@ -393,49 +377,11 @@ mod tests {
         assert_eq!(overrides.len(), 1);
         assert_eq!(overrides[0].action_name, "v_emergency_exit");
         assert!(
-            overrides[0].bindings.is_empty(),
+            bound(&overrides[0]).is_empty(),
             "cleared binding should not produce a Binding"
         );
-        assert_eq!(overrides[0].cleared_devices, vec![Device::Keyboard]);
-    }
-
-    #[test]
-    fn apply_overlay_clears_binding() {
-        let mut bindings = ParsedBindings {
-            action_maps: vec![ActionMap {
-                name: Arc::from("seat_general"),
-                label_key: Arc::from("Seat"),
-                ui_category: Arc::from("@ui_CCSeatGeneral"),
-                actions: vec![GameAction {
-                    name: Arc::from("v_emergency_exit"),
-                    label_key: Arc::from("Emergency Exit"),
-                    bindings: vec![Binding {
-                        device: Device::Keyboard,
-                        input: "keyboard+u".to_string(),
-                        modifiers: vec!["lshift".to_string()],
-                    }],
-                    activation_mode: None,
-                    states: vec![],
-                }],
-            }],
-            activation_modes: Default::default(),
-        };
-
-        let overrides = vec![UserOverride {
-            action_map: "seat_general".to_string(),
-            action_name: "v_emergency_exit".to_string(),
-            bindings: vec![],
-            cleared_devices: vec![Device::Keyboard],
-            rebinds: vec![],
-        }];
-
-        apply_overlay(&mut bindings, &overrides);
-
-        let action = &bindings.action_maps[0].actions[0];
-        assert!(
-            action.bindings.is_empty(),
-            "keyboard binding should be removed after clear"
-        );
+        assert!(overrides[0].clears(Device::Keyboard));
+        assert!(!overrides[0].clears(Device::Mouse));
     }
 
     /// Parse the real multi-override example file and verify all override types
@@ -459,8 +405,8 @@ mod tests {
             .find(|o| o.action_name == "v_emergency_exit")
             .unwrap();
         assert_eq!(exit.action_map, "seat_general");
-        assert!(exit.bindings.is_empty());
-        assert_eq!(exit.cleared_devices, vec![Device::Keyboard]);
+        assert!(bound(exit).is_empty());
+        assert!(exit.clears(Device::Keyboard));
 
         // v_ads_hold: keyboard rebind to S
         let ads = overrides
@@ -468,10 +414,8 @@ mod tests {
             .find(|o| o.action_name == "v_ads_hold")
             .unwrap();
         assert_eq!(ads.action_map, "spaceship_view");
-        assert_eq!(ads.bindings.len(), 1);
-        assert_eq!(ads.bindings[0].device, Device::Keyboard);
-        assert_eq!(ads.bindings[0].input, "keyboard+s");
-        assert!(ads.cleared_devices.is_empty());
+        assert_eq!(bound(ads), [key(Device::Keyboard, "s", &[])]);
+        assert!(!ads.clears(Device::Keyboard));
 
         // v_view_dynamic_zoom_rel: mouse rebind to maxis_y
         let zoom = overrides
@@ -479,10 +423,8 @@ mod tests {
             .find(|o| o.action_name == "v_view_dynamic_zoom_rel")
             .unwrap();
         assert_eq!(zoom.action_map, "spaceship_view");
-        assert_eq!(zoom.bindings.len(), 1);
-        assert_eq!(zoom.bindings[0].device, Device::Mouse);
-        assert_eq!(zoom.bindings[0].input, "mouse+maxis_y");
-        assert!(zoom.cleared_devices.is_empty());
+        assert_eq!(bound(zoom), [key(Device::Mouse, "maxis_y", &[])]);
+        assert!(!zoom.clears(Device::Mouse));
 
         // v_view_pitch_mouse: mouse clear
         let pitch = overrides
@@ -490,7 +432,7 @@ mod tests {
             .find(|o| o.action_name == "v_view_pitch_mouse")
             .unwrap();
         assert_eq!(pitch.action_map, "spaceship_view");
-        assert!(pitch.bindings.is_empty());
-        assert_eq!(pitch.cleared_devices, vec![Device::Mouse]);
+        assert!(bound(pitch).is_empty());
+        assert!(pitch.clears(Device::Mouse));
     }
 }
