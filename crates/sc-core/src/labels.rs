@@ -3,7 +3,7 @@
 
 use sc_extract::LocaleMap;
 
-use crate::model::{ActionMap, ActionState, Binding, GameAction};
+use crate::model::{ActionMap, Binding, GameAction};
 
 /// Resolve a localization key, or `None` when the key is empty or unknown.
 pub fn resolve<'a>(locale: &'a LocaleMap, key: &str) -> Option<&'a str> {
@@ -38,21 +38,9 @@ pub fn vehicle_name(class: &str, locale: &LocaleMap) -> String {
         .unwrap_or_else(|| class.replace('_', " "))
 }
 
-/// The state's label: its key resolved, else the state name.
-pub fn state_label(state: &ActionState, locale: &LocaleMap) -> String {
-    resolve(locale, &state.label_key)
-        .map(str::to_string)
-        .unwrap_or_else(|| state.name.clone())
-}
-
-/// Format a binding for display: `keyboard+f2` with `[ralt, rctrl]` → `RAlt+RCtrl+F2`.
+/// Format a binding for display: `f2` with `[ralt, rctrl]` → `RAlt+RCtrl+F2`.
 pub fn format_binding(b: &Binding) -> String {
-    let key = b
-        .input
-        .strip_prefix("keyboard+")
-        .or_else(|| b.input.strip_prefix("mouse+"))
-        .unwrap_or(&b.input);
-    let display_key = humanize_key(key);
+    let display_key = humanize_key(&b.input);
     if b.modifiers.is_empty() {
         display_key
     } else {
@@ -179,7 +167,6 @@ pub fn humanize_key(name: &str) -> String {
         "lbracket" => "[".into(),
         "rbracket" => "]".into(),
         s if s.starts_with("np_") => format!("NP{}", &name[3..]),
-        s if s.starts_with("numpad_") => format!("NP{}", &name[7..]),
         s if s.starts_with("mouse") => name.to_uppercase(),
         s if s.starts_with("button") => name.to_uppercase(),
         s if s.starts_with("mwheel_") => {
@@ -230,8 +217,9 @@ mod tests {
     fn format_binding_with_modifiers() {
         let b = Binding {
             device: Device::Keyboard,
-            input: "keyboard+f2".into(),
+            input: "f2".into(),
             modifiers: vec!["ralt".into(), "rctrl".into()],
+            activation_mode: None,
         };
         assert_eq!(format_binding(&b), "RAlt+RCtrl+F2");
     }
@@ -243,8 +231,8 @@ mod tests {
             name: "v_power_toggle".into(),
             label_key: "@ui_v_power_toggle".into(),
             bindings: vec![],
+            axis: false,
             activation_mode: None,
-            states: vec![],
         };
         assert_eq!(action_label(&action, &locale), "V Power Toggle");
     }

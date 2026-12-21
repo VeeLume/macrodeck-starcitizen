@@ -1,94 +1,94 @@
-# Curated toggle group definitions for Star Citizen.
+# The systems the Toggle action can switch: which game actions do it and what
+# the two states are called. Made by hand. Read by src/toggles.rs.
 #
-# Schema:
-#   id           required, stable slug used as the saved setting
-#   name         required, label shown in the PI dropdown
-#   description  optional, tooltip shown under the dropdown
-#   map          required, action map containing the binding
-#   toggle       optional, toggle action name
-#   on / off     optional, idempotent enable/disable actions
-#   label_on     optional, button label when state is ON
-#   label_off    optional, button label when state is OFF
-#   start_on     optional bool (default false)
-#
-# From the Stream Deck plugin.
+#   id           stable: saved buttons keep it
+#   name         what the Toggle action lists it as; it must fit what on means
+#   map          the action map of its actions
+#   toggle       optional, the action that switches to the other state
+#   on / off     optional, the actions that only go to that state
+#   label_on     optional, the text on the button while it is on
+#   label_off    optional, the text on the button while it is off
+#   start_on     optional, whether it is on when the game starts (default false)
+#   one_of       optional, the set it belongs to: of the groups that name the
+#                same set only one is on at a time
 
 # ── seat_general ──
+# The ship is in one of the modes at a time. The telemetry does not tell which,
+# and none is known to be the first.
 
 [[group]]
 id = "seat_general.mining_mode"
 name = "Mining Mode"
-description = "Switch to the mining mode."
 map = "seat_general"
 toggle = "v_toggle_mining_mode"
 on = "v_set_mining_mode"
 label_on = "Mining"
 label_off = "Mining"
+one_of = "ship_mode"
 
 [[group]]
 id = "seat_general.salvage_mode"
 name = "Salvage Mode"
-description = "Switch to the salvage mode."
 map = "seat_general"
 toggle = "v_toggle_salvage_mode"
 on = "v_set_salvage_mode"
 label_on = "Salvage"
 label_off = "Salvage"
+one_of = "ship_mode"
 
 [[group]]
 id = "seat_general.scan_mode"
 name = "Scanning Mode"
-description = "Switch to the scanning mode."
 map = "seat_general"
 toggle = "v_toggle_scan_mode"
 on = "v_set_scan_mode"
 label_on = "Scan"
 label_off = "Scan"
+one_of = "ship_mode"
 
 [[group]]
 id = "seat_general.quantum_mode"
 name = "Quantum Mode"
-description = "Switch to the quantum mode."
 map = "seat_general"
 toggle = "v_toggle_quantum_mode"
 on = "v_set_quantum_mode"
 label_on = "Quantum"
 label_off = "Quantum"
+one_of = "ship_mode"
 
 [[group]]
 id = "seat_general.missile_mode"
 name = "Missile Mode"
-description = "Switch to the missile mode."
 map = "seat_general"
 toggle = "v_toggle_missile_mode"
 on = "v_set_missile_mode"
 label_on = "Missiles"
 label_off = "Missiles"
+one_of = "ship_mode"
 
 [[group]]
 id = "seat_general.guns_mode"
 name = "Guns Mode"
-description = "Switch to the guns mode."
 map = "seat_general"
 toggle = "v_toggle_guns_mode"
 on = "v_set_guns_mode"
 label_on = "Guns"
 label_off = "Guns"
+one_of = "ship_mode"
 
 [[group]]
 id = "seat_general.flight_mode"
 name = "Flight Mode"
-description = "Switch to the flight mode."
 map = "seat_general"
 toggle = "v_toggle_flight_mode"
 on = "v_set_flight_mode"
 label_on = "Flight"
 label_off = "Flight"
+one_of = "ship_mode"
 
 [[group]]
 id = "seat_general.light_amplification"
 name = "Light Amplification"
-description = "Brighten dark scenes (night-vision style)."
 map = "seat_general"
 toggle = "v_light_amplification_toggle"
 on = "v_light_amplification_on"
@@ -105,7 +105,6 @@ label_off = "Light Amp"
 [[group]]
 id = "spaceship_general.all_doors"
 name = "All Doors"
-description = "Open or close all doors of the ship or vehicle at once."
 map = "seat_general"
 toggle = "v_toggle_all_doors"
 on = "v_open_all_doors"
@@ -116,7 +115,6 @@ label_off = "Doors Closed"
 [[group]]
 id = "spaceship_general.all_doorlocks"
 name = "All Door Locks"
-description = "Lock or unlock all doors of the ship or vehicle."
 map = "seat_general"
 toggle = "v_toggle_all_doorlocks"
 on = "v_unlock_all_doors"
@@ -127,7 +125,6 @@ label_off = "Doors Locked"
 [[group]]
 id = "spaceship_general.all_portlocks"
 name = "All Port Locks"
-description = "Lock or unlock all cargo ports of the ship or vehicle."
 map = "seat_general"
 toggle = "v_toggle_all_portlocks"
 on = "v_unlock_all_ports"
@@ -140,7 +137,6 @@ label_off = "Ports Locked"
 [[group]]
 id = "spaceship_movement.decoupled_mode"
 name = "Coupled Mode"
-description = "Coupled, the ship flies where it points; decoupled, it drifts on its current vector."
 map = "spaceship_movement"
 toggle = "v_ifcs_vector_decoupling_toggle"
 on = "v_ifcs_vector_decoupling_off"
@@ -152,7 +148,6 @@ start_on = true
 [[group]]
 id = "spaceship_movement.master_mode"
 name = "SCM or NAV Master Mode"
-description = "Switch between SCM (combat, weapons available) and NAV (travel, faster) master modes."
 map = "spaceship_movement"
 toggle = "v_master_mode_cycle_long"
 on = "v_master_mode_set_scm"
@@ -164,7 +159,6 @@ start_on = true
 [[group]]
 id = "spaceship_movement.speed_limiter"
 name = "Speed Limiter"
-description = "Cap the throttle below the ship's max speed (e.g. for landings)."
 map = "spaceship_movement"
 toggle = "v_ifcs_speed_limiter_toggle"
 on = "v_ifcs_speed_limiter_on"
@@ -175,7 +169,6 @@ label_off = "Limiter Off"
 [[group]]
 id = "spaceship_movement.lock_rotation"
 name = "Lock Pitch and Yaw"
-description = "Lock pitch and yaw rotation (precision strafing)."
 map = "spaceship_movement"
 toggle = "v_lock_rotation"
 label_on = "Rot Locked"
@@ -184,7 +177,6 @@ label_off = "Rot Free"
 [[group]]
 id = "spaceship_movement.gforce_safety"
 name = "G-Force Safety"
-description = "Limit acceleration to prevent black-out / red-out."
 map = "spaceship_movement"
 toggle = "v_ifcs_toggle_gforce_safety"
 on = "v_ifcs_gsafe_on"
@@ -204,7 +196,6 @@ label_off = "ESP Off"
 [[group]]
 id = "spaceship_movement.landing_system"
 name = "Landing System"
-description = "Deploy or retract the landing gear."
 map = "spaceship_movement"
 toggle = "v_toggle_landing_system"
 on = "v_deploy_landing_system"
@@ -215,7 +206,6 @@ label_off = "Gear Up"
 [[group]]
 id = "spaceship_movement.vtol"
 name = "VTOL"
-description = "Toggle vertical-takeoff thrust mode (compatible ships only)."
 map = "spaceship_movement"
 toggle = "v_vtol_toggle"
 on = "v_vtol_on"
@@ -247,7 +237,6 @@ label_off = "IFCS Cmd Off"
 [[group]]
 id = "spaceship_movement.ifcs_core"
 name = "IFCS Core"
-description = "Master enable for the IFCS flight computer."
 map = "spaceship_movement"
 toggle = "v_ifcs_core_toggle"
 on = "v_ifcs_core_on"
@@ -259,7 +248,6 @@ start_on = true
 [[group]]
 id = "spaceship_movement.advanced_hud"
 name = "Advanced HUD"
-description = "Show the advanced flight HUD overlay."
 map = "spaceship_movement"
 toggle = "v_flight_advanced_hud_toggle"
 on = "v_flight_advanced_hud_on"
@@ -270,7 +258,6 @@ label_off = "Adv HUD"
 [[group]]
 id = "spaceship_movement.transform"
 name = "Ship Configuration"
-description = "Expand or retract the ship's transform configuration."
 map = "spaceship_movement"
 toggle = "v_transform_cycle"
 on = "v_transform_deploy"
@@ -281,7 +268,6 @@ label_off = "Retracted"
 [[group]]
 id = "spaceship_movement.gravity_compensation"
 name = "Gravity Compensation"
-description = "Counteract gravitational drift while hovering."
 map = "spaceship_movement"
 toggle = "v_ifcs_gravity_compensation_toggle"
 on = "v_ifcs_gravity_compensation_on"
@@ -293,7 +279,6 @@ start_on = true
 [[group]]
 id = "spaceship_movement.wind_compensation"
 name = "Wind Compensation"
-description = "Counteract wind drift in atmosphere."
 map = "spaceship_movement"
 toggle = "v_ifcs_wind_compensation_toggle"
 on = "v_ifcs_wind_compensation_on"
@@ -305,7 +290,6 @@ start_on = true
 [[group]]
 id = "spaceship_movement.auto_precision_mode"
 name = "Auto Precision Mode"
-description = "Automatically engage precision mode when aiming at near targets."
 map = "spaceship_movement"
 toggle = "v_auto_precision_mode_toggle"
 on = "v_auto_precision_mode_on"
@@ -328,7 +312,6 @@ label_off = "Prox Assist"
 [[group]]
 id = "spaceship_mining.laser_fire"
 name = "Mining Laser Fire"
-description = "Toggle continuous mining laser fire."
 map = "spaceship_mining"
 toggle = "v_toggle_mining_laser_fire"
 label_on = "Mining"
@@ -337,7 +320,6 @@ label_off = "Mining"
 [[group]]
 id = "spaceship_mining.laser_type"
 name = "Mining Laser Mode"
-description = "Switch between fracture and extraction modes."
 map = "spaceship_mining"
 toggle = "v_toggle_mining_laser_type"
 label_on = "Mode"
@@ -348,7 +330,6 @@ label_off = "Mode"
 [[group]]
 id = "spaceship_salvage.fire_focused"
 name = "Fire Focused"
-description = "Toggle continuous focused-beam salvage fire."
 map = "spaceship_salvage"
 toggle = "v_salvage_toggle_fire_focused"
 label_on = "Focused"
@@ -357,7 +338,6 @@ label_off = "Focused"
 [[group]]
 id = "spaceship_salvage.fire_left"
 name = "Fire Left Beam"
-description = "Toggle continuous left-beam salvage fire."
 map = "spaceship_salvage"
 toggle = "v_salvage_toggle_fire_left"
 label_on = "Left Beam"
@@ -366,7 +346,6 @@ label_off = "Left Beam"
 [[group]]
 id = "spaceship_salvage.fire_right"
 name = "Fire Right Beam"
-description = "Toggle continuous right-beam salvage fire."
 map = "spaceship_salvage"
 toggle = "v_salvage_toggle_fire_right"
 label_on = "Right Beam"
@@ -375,7 +354,6 @@ label_off = "Right Beam"
 [[group]]
 id = "spaceship_salvage.fire_fracture"
 name = "Fire Fracture"
-description = "Toggle continuous fracture-mode salvage fire."
 map = "spaceship_salvage"
 toggle = "v_salvage_toggle_fire_fracture"
 label_on = "Fracture"
@@ -384,7 +362,6 @@ label_off = "Fracture"
 [[group]]
 id = "spaceship_salvage.fire_disintegrate"
 name = "Fire Disintegrate"
-description = "Toggle continuous disintegrate-mode salvage fire."
 map = "spaceship_salvage"
 toggle = "v_salvage_toggle_fire_disintegrate"
 label_on = "Disinteg."
@@ -393,7 +370,6 @@ label_off = "Disinteg."
 [[group]]
 id = "spaceship_salvage.gimbal_mode"
 name = "Salvage Gimbal Mode"
-description = "Toggle the salvage tool's gimbal lock."
 map = "spaceship_salvage"
 toggle = "v_salvage_toggle_gimbal_mode"
 label_on = "Gimbal"
@@ -404,7 +380,6 @@ label_off = "Gimbal"
 [[group]]
 id = "turret_movement.mouse_mode"
 name = "Turret Mouse Mode"
-description = "Cycle between turret mouse control modes."
 map = "turret_movement"
 toggle = "turret_toggle_mouse_mode"
 label_on = "Mouse"
@@ -413,7 +388,6 @@ label_off = "Mouse"
 [[group]]
 id = "turret_movement.gyro_stab"
 name = "Gyro Stabilization"
-description = "Stabilize the turret against ship motion."
 map = "turret_movement"
 toggle = "turret_gyromode"
 label_on = "Gyro On"
@@ -433,7 +407,6 @@ label_off = "ESP Off"
 [[group]]
 id = "turret_advanced.speed_limiter"
 name = "Turret Speed Limiter"
-description = "Cap turret rotation speed for smoother tracking."
 map = "turret_advanced"
 toggle = "turret_limiter_toggle"
 label_on = "Limiter On"
@@ -441,10 +414,10 @@ label_off = "Limiter Off"
 
 # ── spaceship_weapons ──
 
+# On is unlocked: the weapons turn on their gimbals. Off fixes them forward.
 [[group]]
 id = "spaceship_weapons.gimbal_lock"
-name = "Gimbal Lock"
-description = "Lock gimballed weapons to fixed-forward fire."
+name = "Gimbals"
 map = "spaceship_weapons"
 toggle = "v_weapon_gimbals_state_toggle"
 on = "v_weapon_gimbals_state_set_unlocked"
@@ -455,7 +428,6 @@ label_off = "Fixed"
 [[group]]
 id = "spaceship_weapons.staggered_fire"
 name = "Staggered Fire"
-description = "Alternate fire across weapons rather than fire all simultaneously."
 map = "spaceship_weapons"
 toggle = "v_weapon_staggered_fire_toggle"
 on = "v_weapon_staggered_fire_on"
@@ -466,7 +438,6 @@ label_off = "Volley"
 [[group]]
 id = "spaceship_weapons.pip_lead_lag"
 name = "PIP Lead or Lag"
-description = "Switch the predicted-impact pip between lead and lag indicator."
 map = "spaceship_weapons"
 toggle = "v_weapon_pip_toggle_lead_lag"
 label_on = "Lead PIP"
@@ -476,7 +447,6 @@ start_on = true
 [[group]]
 id = "spaceship_weapons.pip_combination"
 name = "PIP Combination"
-description = "Show one PIP per weapon vs one combined PIP."
 map = "spaceship_weapons"
 toggle = "v_weapon_pip_combination_type_toggle"
 label_on = "Per-Weapon"
@@ -517,7 +487,6 @@ label_off = "Mag Off"
 [[group]]
 id = "spaceship_power.all"
 name = "Main Power"
-description = "Toggle main power for the entire ship."
 map = "spaceship_power"
 toggle = "v_power_toggle"
 on = "v_power_set_on"
@@ -528,7 +497,6 @@ label_off = "Power Off"
 [[group]]
 id = "spaceship_power.thrusters"
 name = "Thruster Power"
-description = "Toggle power to the thruster system."
 map = "spaceship_power"
 toggle = "v_power_toggle_thrusters"
 on = "v_power_set_thrusters_on"
@@ -540,7 +508,6 @@ label_off = "Thrust Off"
 [[group]]
 id = "spaceship_power.shields"
 name = "Shield Power"
-description = "Toggle power to the shield system."
 map = "spaceship_power"
 toggle = "v_power_toggle_shields"
 on = "v_power_set_shields_on"
@@ -552,7 +519,6 @@ start_on = true
 [[group]]
 id = "spaceship_power.weapons"
 name = "Weapon Power"
-description = "Toggle power to the weapon system."
 map = "spaceship_power"
 toggle = "v_power_toggle_weapons"
 on = "v_power_set_weapons_on"
@@ -566,7 +532,6 @@ start_on = true
 [[group]]
 id = "lights_controller.headlights"
 name = "Headlights"
-description = "Toggle the ship's headlights."
 map = "lights_controller"
 toggle = "v_lights"
 on = "v_lights_on"
@@ -577,7 +542,6 @@ label_off = "Headlights"
 [[group]]
 id = "lights_controller.running_lights"
 name = "Running Lights"
-description = "Toggle the ship's exterior running / marker lights."
 map = "lights_controller"
 toggle = "v_toggle_running_lights"
 label_on = "Running"
@@ -586,7 +550,6 @@ label_off = "Running"
 [[group]]
 id = "lights_controller.cabin_lights"
 name = "Cabin Lights"
-description = "Toggle the ship's interior cabin lighting."
 map = "lights_controller"
 toggle = "v_toggle_cabin_lights"
 label_on = "Cabin"
@@ -597,7 +560,6 @@ label_off = "Cabin"
 [[group]]
 id = "player.crouch"
 name = "Crouch"
-description = "Crouch / stand toggle."
 map = "player"
 toggle = "crouch"
 label_on = "Crouched"
@@ -606,7 +568,6 @@ label_off = "Standing"
 [[group]]
 id = "player.prone"
 name = "Prone"
-description = "Prone / stand toggle."
 map = "player"
 toggle = "prone"
 label_on = "Prone"
@@ -615,7 +576,6 @@ label_off = "Standing"
 [[group]]
 id = "player.weapon_stance"
 name = "Weapon Stance"
-description = "Lower or raise the equipped weapon."
 map = "player"
 toggle = "toggle_lowered"
 label_on = "Lowered"
@@ -624,7 +584,6 @@ label_off = "Raised"
 [[group]]
 id = "player.flashlight"
 name = "Flashlight"
-description = "Toggle the personal flashlight."
 map = "player"
 toggle = "toggle_flashlight"
 label_on = "Light On"
@@ -633,7 +592,6 @@ label_off = "Light Off"
 [[group]]
 id = "player.helmet"
 name = "Helmet"
-description = "Equip or stow the helmet."
 map = "player"
 toggle = "toggleEquipHelmet"
 label_on = "Helmet On"
@@ -644,7 +602,6 @@ label_off = "Helmet Off"
 [[group]]
 id = "vehicle_general.all_doors"
 name = "Vehicle Doors"
-description = "Open or close all vehicle doors at once."
 map = "vehicle_general"
 toggle = "v_toggle_all_doors"
 on = "v_open_all_doors"
@@ -655,7 +612,6 @@ label_off = "Doors Closed"
 [[group]]
 id = "vehicle_general.all_doorlocks"
 name = "Vehicle Door Locks"
-description = "Lock or unlock all vehicle doors."
 map = "vehicle_general"
 toggle = "v_toggle_all_doorlocks"
 on = "v_unlock_all_doors"
@@ -666,7 +622,6 @@ label_off = "Doors Locked"
 [[group]]
 id = "vehicle_general.all_portlocks"
 name = "Vehicle Port Locks"
-description = "Lock or unlock all vehicle cargo ports."
 map = "vehicle_general"
 toggle = "v_toggle_all_portlocks"
 on = "v_unlock_all_ports"
@@ -679,7 +634,6 @@ label_off = "Ports Locked"
 [[group]]
 id = "vehicle_driver.lock_rotation"
 name = "Lock Pitch and Yaw"
-description = "Lock pitch and yaw rotation while driving."
 map = "vehicle_driver"
 toggle = "v_lock_rotation"
 label_on = "Rot Locked"
@@ -688,7 +642,6 @@ label_off = "Rot Free"
 [[group]]
 id = "vehicle_driver.auto_brake"
 name = "Auto Brake On Idle"
-description = "Apply the brake automatically when the throttle is released."
 map = "vehicle_driver"
 toggle = "v_mgv_switch_brake_on_idle"
 label_on = "Auto Brake"
@@ -700,7 +653,6 @@ start_on = true
 [[group]]
 id = "default.chat"
 name = "Chat Window"
-description = "Open or close the chat window."
 map = "default"
 toggle = "toggle_chat"
 label_on = "Chat"

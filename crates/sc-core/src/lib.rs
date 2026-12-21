@@ -7,6 +7,7 @@
 pub mod executor;
 pub mod face;
 pub mod generate;
+pub mod input;
 pub mod labels;
 pub mod load;
 pub mod model;

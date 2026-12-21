@@ -3,7 +3,7 @@
 
 use macrodeck_lib::input::DefaultExecutor;
 use macrodeck_lib::prelude::*;
-use sc_core::executor::{Phase, binding_to_combo, send};
+use sc_core::executor::{KeyPress, Phase, binding_to_press, send};
 use sc_core::labels::{action_label, format_binding, map_label};
 use sc_core::model::{ActionMap, GameAction};
 use sc_core::{HIDDEN_ACTION_MAPS, LoadedBindings};
@@ -50,12 +50,6 @@ impl From<FireError> for ActionResult {
 /// Press `phase` of the binding of the game action `value` names. Blocks for
 /// as long as the activation mode holds the key.
 pub fn fire(cx: &Context, value: &str, phase: Phase) -> Result<(), FireError> {
-    let Some((map_name, action_name)) = value.split_once(SEPARATOR) else {
-        return Err(FireError::new(
-            ActionError::InvalidParameter,
-            "No action selected.",
-        ));
-    };
     let Some(state) = cx.try_ext::<Bindings>().map(|b| b.snapshot()) else {
         return Err(FireError::new(
             ActionError::ProviderError,
@@ -68,33 +62,53 @@ pub fn fire(cx: &Context, value: &str, phase: Phase) -> Result<(), FireError> {
             state.unavailable_reason(),
         ));
     };
-    let bindings = &loaded.bindings;
-    let Some((_, action)) = bindings.find(map_name, action_name) else {
+    let press = key_press(loaded, value)?;
+    send(&DefaultExecutor::new(), &press, phase).map_err(|e| {
+        FireError::new(
+            ActionError::ProviderError,
+            format!("Could not send {press}: {e}"),
+        )
+    })?;
+    tracing::debug!(%press, ?phase, action = value, "sent");
+    Ok(())
+}
+
+/// The keys to press for the game action `value` names.
+fn key_press(loaded: &LoadedBindings, value: &str) -> Result<KeyPress, FireError> {
+    let Some((map_name, action_name)) = value.split_once(SEPARATOR) else {
+        return Err(FireError::new(
+            ActionError::InvalidParameter,
+            "No action selected.",
+        ));
+    };
+    let Some((_, action)) = loaded.bindings.find(map_name, action_name) else {
         return Err(FireError::new(
             ActionError::NotFound,
             format!("{action_name} is not in this build's bindings. Pick the action again."),
         ));
     };
-    let Some(combo) = action
-        .executable_binding()
-        .and_then(|b| binding_to_combo(b, &bindings.activation_modes, action))
-    else {
+    let label = action_label(action, &loaded.locale);
+    if action.is_axis() {
+        return Err(FireError::new(
+            ActionError::InvalidParameter,
+            format!("{label} is an axis and cannot be pressed by a button. Pick another action."),
+        ));
+    }
+    let Some(binding) = action.executable_binding() else {
         return Err(FireError::new(
             ActionError::NotConfigured,
-            format!(
-                "{} has no keyboard or mouse binding.",
-                action_label(action, &loaded.locale)
-            ),
+            format!("{label} has no keyboard or mouse binding."),
         ));
     };
-    send(&DefaultExecutor::new(), &combo, phase).map_err(|e| {
+    binding_to_press(binding, action).ok_or_else(|| {
         FireError::new(
-            ActionError::ProviderError,
-            format!("Could not send {combo}: {e}"),
+            ActionError::NotConfigured,
+            format!(
+                "{label} is bound to {}, which the plugin cannot press.",
+                format_binding(binding)
+            ),
         )
-    })?;
-    tracing::debug!(%combo, ?phase, action = action_name, "sent");
-    Ok(())
+    })
 }
 
 /// The lowercase words of a search text.
@@ -116,9 +130,11 @@ fn visible_maps(loaded: &LoadedBindings) -> impl Iterator<Item = &ActionMap> {
 }
 
 /// The actions of a map a user can pick. `_long` variants are the long-press
-/// half of another action.
+/// half of another action; a button cannot do an axis.
 fn visible_actions(map: &ActionMap) -> impl Iterator<Item = &GameAction> {
-    map.actions.iter().filter(|a| !a.name.ends_with("_long"))
+    map.actions
+        .iter()
+        .filter(|a| !a.name.ends_with("_long") && !a.is_axis())
 }
 
 /// How many actions can be picked, and how many of those have no keyboard or
@@ -181,6 +197,8 @@ mod tests {
   <actionmap name="mining" UILabel="@ui_Mining">
     <action name="v_mining_mode" keyboard="m"/>
     <action name="v_mining_gadget" keyboard=" " gamepad="a"/>
+    <action name="v_mining_throttle" keyboard="maxis_z"/>
+    <action name="v_mining_block" mouse="mouse1_2"/>
   </actionmap>
   <actionmap name="debug">
     <action name="d_crash" keyboard="f12"/>
@@ -195,14 +213,68 @@ mod tests {
     #[test]
     fn the_search_matches_name_category_and_bind() {
         let all = binding_options(&loaded(), None);
-        assert_eq!(all.len(), 4, "debug map and _long variants are hidden");
+        assert_eq!(
+            all.len(),
+            5,
+            "debug map, _long variants and axes are hidden"
+        );
         // What is counted is what can be picked; gamepad-only is unbound.
-        assert_eq!(counts(&loaded()), (4, 1));
+        assert_eq!(counts(&loaded()), (5, 1));
         let seats = binding_options(&loaded(), Some("seats"));
         let values: Vec<&str> = seats.iter().map(|(v, _)| v.as_str()).collect();
         assert_eq!(values, ["seat_general::v_eject", "seat_more::v_exit"]);
         assert_eq!(seats[0].1, "V Eject [RAlt+Y] (Seats)");
         assert_eq!(binding_options(&loaded(), Some("eject")).len(), 1);
         assert_eq!(binding_options(&loaded(), Some("ralt+y")).len(), 1);
+    }
+
+    #[test]
+    fn what_cannot_be_pressed_says_why() {
+        let error = |value| key_press(&loaded(), value).unwrap_err().message;
+        assert_eq!(
+            error("mining::v_mining_throttle"),
+            "V Mining Throttle is an axis and cannot be pressed by a button. Pick another action."
+        );
+        assert_eq!(
+            error("mining::v_mining_gadget"),
+            "V Mining Gadget has no keyboard or mouse binding."
+        );
+        assert_eq!(
+            error("mining::v_mining_block"),
+            "V Mining Block is bound to MOUSE1_2, which the plugin cannot press."
+        );
+        assert!(error("mining::gone").contains("not in this build"));
+        assert_eq!(error(""), "No action selected.");
+        assert!(key_press(&loaded(), "seat_general::v_eject").is_ok());
+    }
+
+    /// The numbers of the installed build. Skips itself without the game.
+    #[test]
+    fn the_installed_build_can_be_pressed() {
+        let Some(install) = sc_core::sc_discovery::discover()
+            .ok()
+            .and_then(|i| i.into_iter().next())
+        else {
+            return;
+        };
+        let (bindings, locale) = sc_core::load_defaults(&install).unwrap();
+        let defaults = LoadedBindings {
+            bindings,
+            locale,
+            ..Default::default()
+        };
+        let users = sc_core::load(&install).unwrap();
+        for (whose, loaded) in [("defaults", &defaults), ("user", &users)] {
+            let (listed, unbound) = counts(loaded);
+            eprintln!("{whose}: {listed} listed, {unbound} without a key");
+            let failing: Vec<String> = binding_options(loaded, None)
+                .into_iter()
+                .filter_map(|(value, _)| key_press(loaded, &value).err())
+                .map(|e| e.message)
+                .filter(|m| !m.contains("has no keyboard or mouse binding"))
+                .collect();
+            eprintln!("bound, but not possible: {failing:?}");
+            assert!(failing.len() < 5, "{failing:?}");
+        }
     }
 }

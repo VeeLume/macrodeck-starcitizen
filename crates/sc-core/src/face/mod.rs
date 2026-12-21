@@ -1,12 +1,11 @@
 //! Key faces: the picture a button shows.
 //!
-//! Either an icon file from the user's icon folder (the SCK3 pack draws the
-//! label into its icons), or a label rendered with the OSD font in a key
-//! style, abbreviated to fit by a label mode. Platform-neutral: everything
-//! ends in PNG bytes.
+//! Either a picture of the bundled icon pack ([`pack`]) with the frame and
+//! look drawn around it ([`decor`]), or a label rendered with the OSD font in
+//! a key style, abbreviated to fit by a label mode. Platform-neutral:
+//! everything ends in PNG bytes.
 //!
-//! User additions live in one directory the plugin chooses (the Stream Deck
-//! plugin used `%APPDATA%/icu.veelume.starcitizen`):
+//! User additions live in one directory the plugin chooses:
 //!
 //! | Path | Content |
 //! |------|---------|
@@ -18,27 +17,29 @@
 pub mod abbreviations;
 pub mod decor;
 pub mod label_mode;
+mod layout;
 pub mod pack;
 pub mod style;
+mod words;
 
 use std::collections::HashMap;
-use std::path::Path;
+use std::collections::hash_map::DefaultHasher;
+use std::hash::{Hash, Hasher};
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
 use image::{Rgba, RgbaImage};
 use serde::de::DeserializeOwned;
 pub use streamdeck_render::Color;
 use streamdeck_render::{
-    Canvas, FontHandle, FontRegistry, TextLine, TextOptions, VAlign, WrapOptions, measure_line,
-    wrap_text,
+    Canvas, FontHandle, FontRegistry, TextLine, TextOptions, VAlign, measure_line,
 };
 use tracing::{debug, info, warn};
 
 use self::abbreviations::AbbreviationTable;
-use self::decor::{
-    BOX_MIN_HALF, BOX_PAD, Decor, PACK, PACK_ADVANCE, PACK_CAP, PACK_PITCH, Painter, overlay,
-};
+use self::decor::{Decor, Painter, overlay};
 use self::label_mode::{LabelContext, LabelMode};
+use self::layout::{BoxedLine, PackGrid, fit_text, multiline_layout};
 use self::style::KeyStyle;
 
 /// Pixels per side of a rendered face.
@@ -57,6 +58,7 @@ pub struct FaceKit {
     styles: Vec<KeyStyle>,
     modes: Vec<LabelMode>,
     abbreviations: AbbreviationTable,
+    fingerprint: u64,
 }
 
 impl FaceKit {
@@ -72,6 +74,7 @@ impl FaceKit {
             styles: style::builtins(),
             modes: label_mode::builtins(),
             abbreviations: AbbreviationTable::builtin(),
+            fingerprint: fingerprint(&[]),
         }
     }
 
@@ -83,6 +86,7 @@ impl FaceKit {
         let Some(dir) = user_dir else {
             return kit;
         };
+        kit.fingerprint = fingerprint(&user_files(dir));
         kit.load_fonts(&dir.join("fonts"));
         for mut style in load_toml_dir::<KeyStyle>(&dir.join("styles")) {
             if style.item.id.is_empty() {
@@ -139,6 +143,12 @@ impl FaceKit {
         }
     }
 
+    /// Stands for the user files the kit was loaded from: the same files give
+    /// the same value on every start, an edited one another.
+    pub fn fingerprint(&self) -> u64 {
+        self.fingerprint
+    }
+
     /// `(id, name)` of every font, for a picker.
     pub fn fonts(&self) -> &[(String, String)] {
         &self.font_names
@@ -178,16 +188,31 @@ impl FaceKit {
             .unwrap_or_else(|| self.default_font.clone())
     }
 
-    /// The label text after `mode` (uppercase, abbreviations, …), without
-    /// drawing it.
-    pub fn label_text(&self, text: &str, style: &KeyStyle, mode: &LabelMode, font: &str) -> String {
-        let font = self.font(if font.is_empty() { &style.font } else { font });
-        let lctx = self.label_context(style, &font);
+    /// `font`, or the style's font when that is empty.
+    fn font_for(&self, style: &KeyStyle, font: &str) -> FontHandle {
+        self.font(if font.is_empty() { &style.font } else { font })
+    }
+
+    /// The label text after `mode` (uppercase, abbreviations, …), with a
+    /// literal `\n` made a line break.
+    fn label_text(
+        &self,
+        text: &str,
+        style: &KeyStyle,
+        mode: &LabelMode,
+        font: &FontHandle,
+    ) -> String {
+        let lctx = LabelContext {
+            abbrevs: &self.abbreviations,
+            font,
+            style,
+        };
         label_mode::apply(mode, &text.replace("\\n", "\n"), &lctx)
     }
 
     /// Render `text` as a PNG face. `font` overrides the style's font when
-    /// not empty. A literal `\n` in `text` breaks the line.
+    /// not empty. A literal `\n` in `text` breaks the line, and a word in
+    /// square brackets gets a box (`SET\n[SLV]\nMODE`).
     pub fn render_label(
         &self,
         text: &str,
@@ -195,57 +220,38 @@ impl FaceKit {
         mode: &LabelMode,
         font: &str,
     ) -> Result<Vec<u8>> {
-        let font = self.font(if font.is_empty() { &style.font } else { font });
-        let lctx = self.label_context(style, &font);
-        let text = label_mode::apply(mode, &text.replace("\\n", "\n"), &lctx);
+        let font = self.font_for(style, font);
+        let text = self.label_text(text, style, mode, &font);
+        let (size, lines) = fit_text(&font, &text, style);
 
         let mut canvas = Canvas::new(FACE_SIZE, FACE_SIZE);
         let (fill, border) = style.fill_and_border();
         canvas.fill(fill);
         canvas.draw_border(&border);
 
+        let boxed = BoxedLine::parse_all(&lines);
+        if boxed.iter().any(|l| !l.boxes.is_empty()) {
+            let mut img = canvas_image(canvas)?;
+            draw_on_grid(&mut img, &boxed, &font, style)?;
+            return encode_png(&img);
+        }
+        let options = TextOptions::new(font, size).color(style.text_color);
         if text.contains('\n') {
-            // Explicit lines: one size that fits every line on its own.
-            let raw_lines: Vec<&str> = text.split('\n').collect();
-            let size = fit_all_lines(&font, &raw_lines, style);
-            let (first, spacing) = multiline_layout(raw_lines.len(), size, style.line_height);
-            for (i, line) in raw_lines.iter().enumerate() {
-                let wrapped = wrap_text(
-                    &font,
-                    size,
-                    line,
-                    &WrapOptions {
-                        max_width: style.max_width,
-                        max_lines: 1,
-                    },
-                );
-                if !wrapped.is_empty() {
-                    let baseline = first + i as f32 * spacing;
-                    canvas.draw_text(
-                        &wrapped,
-                        &TextOptions::new(font.clone(), size)
-                            .color(style.text_color)
-                            .v_align(VAlign::Baseline(baseline)),
-                    )?;
-                }
+            let (first, spacing) = multiline_layout(lines.len(), size, style.line_height);
+            for (i, line) in lines.into_iter().enumerate() {
+                let baseline = VAlign::Baseline(first + i as f32 * spacing);
+                canvas.draw_text(&[line], &options.clone().v_align(baseline))?;
             }
         } else {
-            let (size, lines) = fit_wrapped(&font, &text, style);
-            if !lines.is_empty() {
-                canvas.draw_text(
-                    &lines,
-                    &TextOptions::new(font, size).color(style.text_color),
-                )?;
-            }
+            canvas.draw_text(&lines, &options)?;
         }
         Ok(canvas.finish().to_png_bytes()?)
     }
 
-    /// Render `text` in the look the SCK3 pack draws: `decor` adds the frame,
-    /// an ornament and the on or highlight look, and a word in square
-    /// brackets gets a box (`SET\n[SLV]\nMODE`). A literal `\n` breaks the
-    /// line. The frame sits where the pack's icons have it, so the face is
-    /// padded like an icon, not like a label.
+    /// Render `text` in the look the SCK3 pack draws: as [`Self::render_label`],
+    /// but `decor` adds the frame, an ornament and the on or highlight look in
+    /// place of the style's border. The frame sits where the pack's icons have
+    /// it, so the face is padded like an icon, not like a label.
     pub fn render_decorated(
         &self,
         text: &str,
@@ -254,75 +260,62 @@ impl FaceKit {
         font: &str,
         decor: &Decor,
     ) -> Result<Vec<u8>> {
-        let font = self.font(if font.is_empty() { &style.font } else { font });
-        let lctx = self.label_context(style, &font);
-        let text = label_mode::apply(mode, &text.replace("\\n", "\n"), &lctx);
-        let raw: Vec<String> = if text.contains('\n') {
-            text.split('\n').map(str::to_string).collect()
-        } else {
-            fit_wrapped(&font, &text, style)
-                .1
-                .into_iter()
-                .map(|l| l.text)
-                .collect()
-        };
-        let lines: Vec<BoxedLine> = raw.iter().map(|l| BoxedLine::parse(l)).collect();
-        let grid = PackGrid::fit(&font, &lines, style);
-        let baselines = grid.baselines(&lines);
+        let font = self.font_for(style, font);
+        let text = self.label_text(text, style, mode, &font);
+        let (_, lines) = fit_text(&font, &text, style);
 
         let mut img = RgbaImage::from_pixel(FACE_SIZE, FACE_SIZE, rgba(style.bg));
-        let mut canvas = Canvas::new(FACE_SIZE, FACE_SIZE);
-        {
-            let mut painter = Painter::new(&mut img, style.text_color);
-            painter.look(decor);
-            painter.lines(decor);
-            let size = grid.size;
-            for (line, &baseline) in lines.iter().zip(&baselines) {
-                let width = measure_line(&font, size, &line.text);
-                let start = (FACE_SIZE as f32 - width) / 2.0;
-                for &(a, b) in &line.boxes {
-                    let x0 = start + measure_line(&font, size, &line.text[..a]);
-                    let x1 = start + measure_line(&font, size, &line.text[..b]);
-                    let centre = (x0 + x1) / 2.0;
-                    let half = ((x1 - x0) / 2.0 + grid.pad).max(grid.min_half);
-                    painter.word_box(
-                        centre - half,
-                        baseline - grid.cap - grid.pad,
-                        centre + half,
-                        baseline + grid.pad,
-                    );
-                }
-                if !line.text.trim().is_empty() {
-                    canvas.draw_text(
-                        &[TextLine {
-                            text: line.text.clone(),
-                            width_px: width,
-                        }],
-                        &TextOptions::new(font.clone(), size)
-                            .color(style.text_color)
-                            .v_align(VAlign::Baseline(baseline)),
-                    )?;
-                }
-            }
-        }
-        let text_layer = image::load_from_memory(&canvas.finish().to_png_bytes()?)
-            .context("decode text")?
-            .to_rgba8();
-        overlay(&mut img, &text_layer);
+        draw_decor(&mut img, style.text_color, decor);
+        draw_on_grid(&mut img, &BoxedLine::parse_all(&lines), &font, style)?;
         encode_png(&img)
     }
+}
 
-    fn label_context<'a>(&'a self, style: &KeyStyle, font: &'a FontHandle) -> LabelContext<'a> {
-        LabelContext {
-            abbrevs: &self.abbreviations,
-            font,
-            max_width: style.max_width,
-            max_lines: style.max_lines,
-            font_size_max: style.font_size_max,
-            font_size_min: style.font_size_min,
-            font_size_step: style.font_size_step,
+/// Draw `lines` and their boxes the way the pack does.
+fn draw_on_grid(
+    img: &mut RgbaImage,
+    lines: &[BoxedLine],
+    font: &FontHandle,
+    style: &KeyStyle,
+) -> Result<()> {
+    let grid = PackGrid::fit(font, lines, style);
+    let mut painter = Painter::new(img, style.text_color);
+    let mut canvas = Canvas::new(FACE_SIZE, FACE_SIZE);
+    for (line, baseline) in lines.iter().zip(grid.baselines(lines)) {
+        let measure = |text: &str| measure_line(font, grid.size, text);
+        let width_px = measure(&line.text);
+        let start = (FACE_SIZE as f32 - width_px) / 2.0;
+        for &(a, b) in &line.boxes {
+            let x0 = start + measure(&line.text[..a]);
+            let x1 = start + measure(&line.text[..b]);
+            let centre = (x0 + x1) / 2.0;
+            let half = grid.box_half(line, x1 - x0);
+            painter.word_box(
+                centre - half,
+                baseline - grid.cap - grid.pad,
+                centre + half,
+                baseline + grid.pad,
+            );
         }
+        canvas.draw_text(
+            &[TextLine {
+                text: line.text.clone(),
+                width_px,
+            }],
+            &TextOptions::new(font.clone(), grid.size)
+                .color(style.text_color)
+                .v_align(VAlign::Baseline(baseline)),
+        )?;
     }
+    overlay(img, &canvas_image(canvas)?);
+    Ok(())
+}
+
+/// The canvas as an image to draw on; it only gives out PNG bytes.
+fn canvas_image(canvas: Canvas) -> Result<RgbaImage> {
+    Ok(image::load_from_memory(&canvas.finish().to_png_bytes()?)
+        .context("decode canvas")?
+        .to_rgba8())
 }
 
 /// A picture from the pack (any image type) on what `decor` draws: the on
@@ -353,10 +346,14 @@ pub fn decor_layer(size: u32, color: Color, decor: &Decor) -> Result<Vec<u8>> {
 
 fn decor_image(size: u32, color: Color, decor: &Decor) -> RgbaImage {
     let mut img = RgbaImage::new(size, size);
-    let mut painter = Painter::new(&mut img, color);
+    draw_decor(&mut img, color, decor);
+    img
+}
+
+fn draw_decor(img: &mut RgbaImage, color: Color, decor: &Decor) {
+    let mut painter = Painter::new(img, color);
     painter.look(decor);
     painter.lines(decor);
-    img
 }
 
 fn rgba(c: Color) -> Rgba<u8> {
@@ -395,9 +392,7 @@ pub fn dim_face(face: &[u8], opacity: f32) -> Result<Vec<u8>> {
     for pixel in img.pixels_mut() {
         pixel.0[3] = (f32::from(pixel.0[3]) * opacity).round() as u8;
     }
-    let mut out = std::io::Cursor::new(Vec::new());
-    img.write_to(&mut out, image::ImageFormat::Png)?;
-    Ok(out.into_inner())
+    encode_png(&img)
 }
 
 /// `face` (PNG, JPEG, WebP or GIF) shrunk by `margin` of its edge on every
@@ -408,7 +403,7 @@ pub fn dim_face(face: &[u8], opacity: f32) -> Result<Vec<u8>> {
 /// icon on its Action Button): the tile's rounded corners clip anything drawn
 /// near the edge. A tile drawn by the plugin pads its own tree instead.
 pub fn pad_for_tile(face: &[u8], margin: f32, background: Option<Color>) -> Result<Vec<u8>> {
-    use image::{GenericImageView, ImageFormat, Rgba, RgbaImage, imageops};
+    use image::{GenericImageView, imageops};
 
     let img = image::load_from_memory(face).context("decode face")?;
     let (w, h) = img.dimensions();
@@ -416,8 +411,8 @@ pub fn pad_for_tile(face: &[u8], margin: f32, background: Option<Color>) -> Resu
     let inner = ((side as f32) * (1.0 - 2.0 * margin.clamp(0.0, 0.4))).round() as u32;
     let scaled = img.resize(inner, inner, imageops::FilterType::Lanczos3);
     let (sw, sh) = scaled.dimensions();
-    let fill = background.map_or([0; 4], |c| [c.r, c.g, c.b, c.a]);
-    let mut canvas = RgbaImage::from_pixel(side, side, Rgba(fill));
+    let fill = background.map_or(Rgba([0; 4]), rgba);
+    let mut canvas = RgbaImage::from_pixel(side, side, fill);
     imageops::overlay(
         &mut canvas,
         &scaled.to_rgba8(),
@@ -428,153 +423,34 @@ pub fn pad_for_tile(face: &[u8], margin: f32, background: Option<Color>) -> Resu
         // Blending rounds some pixels down to 254.
         canvas.pixels_mut().for_each(|p| p.0[3] = 255);
     }
-    let mut out = std::io::Cursor::new(Vec::new());
-    canvas.write_to(&mut out, ImageFormat::Png)?;
-    Ok(out.into_inner())
-}
-
-// ── Layout ──────────────────────────────────────────────────────────────────
-
-/// Room left for glyph overshoot the measurement misses.
-const WIDTH_MARGIN: f32 = 4.0;
-
-/// Shrink from the style's largest size until the wrapped text fits.
-fn fit_wrapped(font: &FontHandle, text: &str, style: &KeyStyle) -> (f32, Vec<TextLine>) {
-    let width = style.max_width - WIDTH_MARGIN;
-    let opts = WrapOptions {
-        max_width: width,
-        max_lines: style.max_lines,
-    };
-    let mut size = style.font_size_max;
-    loop {
-        let lines = wrap_text(font, size, text, &opts);
-        let fits = lines.len() <= style.max_lines && lines.iter().all(|l| l.width_px <= width);
-        if fits || size <= style.font_size_min {
-            return (size, lines);
-        }
-        size = (size - style.font_size_step).max(style.font_size_min);
-    }
-}
-
-/// Shrink until every line fits on its own.
-fn fit_all_lines(font: &FontHandle, lines: &[&str], style: &KeyStyle) -> f32 {
-    let width = style.max_width - WIDTH_MARGIN;
-    let mut size = style.font_size_max;
-    loop {
-        if lines.iter().all(|l| measure_line(font, size, l) <= width) || size <= style.font_size_min
-        {
-            return size;
-        }
-        size = (size - style.font_size_step).max(style.font_size_min);
-    }
-}
-
-/// The pack's text grid at the size a face's text fits in, in face pixels.
-struct PackGrid {
-    size: f32,
-    cap: f32,
-    pitch: f32,
-    pad: f32,
-    min_half: f32,
-}
-
-impl PackGrid {
-    /// The pack's text size, shrunk until every line fits (a boxed line with
-    /// its box) in the style's width.
-    fn fit(font: &FontHandle, lines: &[BoxedLine], style: &KeyStyle) -> Self {
-        let k = FACE_SIZE as f32 / PACK;
-        // Advance of one character per unit of size: the font is monospaced.
-        let advance = measure_line(font, 100.0, "0") / 100.0;
-        let pack_size = PACK_ADVANCE * k / advance;
-        let width = style.max_width - WIDTH_MARGIN;
-        let mut size = pack_size;
-        loop {
-            let grid = Self::at(size, pack_size, k);
-            let fits = lines.iter().all(|l| {
-                let text = measure_line(font, size, &l.text);
-                let boxed = if l.boxes.is_empty() {
-                    text
-                } else {
-                    (text + 2.0 * grid.pad).max(2.0 * grid.min_half)
-                };
-                boxed <= width
-            });
-            if fits || size <= style.font_size_min {
-                return grid;
-            }
-            size = (size - style.font_size_step).max(style.font_size_min);
-        }
-    }
-
-    fn at(size: f32, pack_size: f32, k: f32) -> Self {
-        let s = k * size / pack_size;
-        Self {
-            size,
-            cap: PACK_CAP * s,
-            pitch: PACK_PITCH * s,
-            pad: BOX_PAD * s,
-            min_half: BOX_MIN_HALF * s,
-        }
-    }
-
-    /// Each line's baseline: the pack's pitch, a box's padding added to the
-    /// gap on each side of a boxed line, and the block centred with the boxes
-    /// in it (a box on the first line moves the text down, as in the pack).
-    fn baselines(&self, lines: &[BoxedLine]) -> Vec<f32> {
-        let mut out = vec![0.0_f32];
-        for pair in lines.windows(2) {
-            let boxed = !pair[0].boxes.is_empty() || !pair[1].boxes.is_empty();
-            let gap = self.pitch + if boxed { self.pad } else { 0.0 };
-            out.push(out.last().copied().unwrap_or(0.0) + gap);
-        }
-        let boxed = |l: Option<&BoxedLine>| l.is_some_and(|l| !l.boxes.is_empty());
-        let above = self.cap + if boxed(lines.first()) { self.pad } else { 0.0 };
-        let below = if boxed(lines.last()) { self.pad } else { 0.0 };
-        let block = above + out.last().copied().unwrap_or(0.0) + below;
-        let first = (FACE_SIZE as f32 - block) / 2.0 + above;
-        out.iter().map(|b| b + first).collect()
-    }
-}
-
-/// A line with the square brackets taken out: `boxes` are the byte ranges of
-/// `text` that were in brackets. An unclosed `[` stays text.
-struct BoxedLine {
-    text: String,
-    boxes: Vec<(usize, usize)>,
-}
-
-impl BoxedLine {
-    fn parse(line: &str) -> Self {
-        let mut text = String::with_capacity(line.len());
-        let mut boxes = Vec::new();
-        let mut rest = line;
-        while let Some(open) = rest.find('[') {
-            let Some(close) = rest[open..].find(']') else {
-                break;
-            };
-            text.push_str(&rest[..open]);
-            let start = text.len();
-            text.push_str(&rest[open + 1..open + close]);
-            boxes.push((start, text.len()));
-            rest = &rest[open + close + 1..];
-        }
-        text.push_str(rest);
-        Self { text, boxes }
-    }
-}
-
-/// First baseline and baseline spacing of `count` centred lines.
-fn multiline_layout(count: usize, size: f32, line_height: f32) -> (f32, f32) {
-    let canvas = FACE_SIZE as f32;
-    if count <= 1 {
-        return (canvas / 2.0 + size * 0.35, 0.0);
-    }
-    let spacing = size * line_height;
-    let block = spacing * (count - 1) as f32;
-    ((canvas - block) / 2.0 + size * 0.35, spacing)
+    encode_png(&canvas)
 }
 
 // ── User files ──────────────────────────────────────────────────────────────
+
+/// Every file in `user_dir` a kit may load, sorted.
+fn user_files(user_dir: &Path) -> Vec<PathBuf> {
+    let mut files: Vec<PathBuf> = ["fonts", "styles", "labels"]
+        .iter()
+        .filter_map(|folder| std::fs::read_dir(user_dir.join(folder)).ok())
+        .flat_map(|entries| entries.flatten().map(|e| e.path()))
+        .collect();
+    files.push(user_dir.join("abbreviations.toml"));
+    files.sort();
+    files
+}
+
+/// A value for the names and contents of `files`; one that cannot be read
+/// does not count. The hasher has fixed keys, so it is stable between runs.
+fn fingerprint(files: &[PathBuf]) -> u64 {
+    let mut hasher = DefaultHasher::new();
+    for file in files {
+        if let Ok(bytes) = std::fs::read(file) {
+            (file, bytes).hash(&mut hasher);
+        }
+    }
+    hasher.finish()
+}
 
 struct Loaded<T> {
     item: T,
@@ -640,15 +516,42 @@ mod tests {
 
     #[test]
     fn smart_mode_uppercases_and_abbreviates_to_fit() {
-        let kit = FaceKit::builtin();
-        let text = kit.label_text(
-            "Remote Turret Configuration",
-            kit.style("sck3"),
-            kit.mode("smart"),
-            "",
+        assert_eq!(
+            smart_text("Remote Turret Configuration"),
+            "REMOTE TURRET CFG"
         );
-        assert_eq!(text, text.to_uppercase());
-        assert!(text.len() < "REMOTE TURRET CONFIGURATION".len(), "{text}");
+    }
+
+    #[test]
+    fn a_written_line_break_stays_when_abbreviated() {
+        assert_eq!(
+            smart_text("Remote Turret\\nConfiguration"),
+            "RMTE TURT\nCFG"
+        );
+        assert_eq!(
+            smart_text("Remote Turret\\n[Configuration]"),
+            "RMTE TURT\n[CFG]"
+        );
+    }
+
+    fn smart_text(text: &str) -> String {
+        let kit = FaceKit::builtin();
+        kit.label_text(text, kit.style("sck3"), kit.mode("smart"), &kit.font(""))
+    }
+
+    #[test]
+    fn a_plain_label_draws_a_box_on_the_styles_own_look() {
+        let kit = FaceKit::builtin();
+        for id in ["default", "sck3"] {
+            let style = kit.style(id);
+            let png = kit
+                .render_label("[CPLD]", style, kit.mode("smart"), "")
+                .unwrap();
+            let img = image::load_from_memory(&png).unwrap().to_rgba8();
+            let row: Vec<u8> = (20..30).map(|x| img.get_pixel(x, 72).0[0]).collect();
+            assert!(row.contains(&255), "{id}: box edge near x 25: {row:?}");
+            assert_eq!(*img.get_pixel(12, 72), rgba(style.bg), "{id}");
+        }
     }
 
     #[test]
@@ -680,14 +583,6 @@ mod tests {
         let img = image::load_from_memory(&padded).unwrap().to_rgba8();
         assert!(img.pixels().all(|p| p.0[3] == 255), "nothing shows through");
         assert_eq!(img.get_pixel(0, 0).0, [0, 0, 0, 255]);
-    }
-
-    #[test]
-    fn brackets_mark_boxed_words() {
-        let line = BoxedLine::parse("SET [SLV] [MODE");
-        assert_eq!(line.text, "SET SLV [MODE");
-        assert_eq!(line.boxes, vec![(4, 7)]);
-        assert_eq!(&line.text[4..7], "SLV");
     }
 
     #[test]
@@ -740,5 +635,69 @@ mod tests {
         assert_eq!(kit.mode("smart").name, "My smart");
         assert_eq!(kit.modes().len(), label_mode::builtins().len());
         assert!(kit.styles().iter().all(|s| s.id != "broken"));
+    }
+
+    #[test]
+    fn a_style_file_without_an_id_goes_by_its_name() {
+        let dir = tempfile::tempdir().unwrap();
+        let styles = dir.path().join("styles");
+        std::fs::create_dir(&styles).unwrap();
+        // `accent` is a field styles once had: such a file still loads.
+        std::fs::write(
+            styles.join("neon.toml"),
+            "bg = \"#ff00ff\"\naccent = \"#00ff00\"\n",
+        )
+        .unwrap();
+        std::fs::write(styles.join("night.toml"), "max_lines = 2\n").unwrap();
+
+        let kit = FaceKit::load(Some(dir.path()));
+        let listed: Vec<(&str, &str)> = kit
+            .styles()
+            .iter()
+            .map(|s| (s.id.as_str(), s.name.as_str()))
+            .collect();
+        assert_eq!(
+            listed,
+            [
+                ("default", "Default"),
+                ("sck3", "SCK3"),
+                ("neon", "neon"),
+                ("night", "night")
+            ]
+        );
+        let builtin = style::style_default();
+        assert_eq!(kit.style("default").bg, builtin.bg);
+        assert_eq!(kit.style("neon").bg, Color::rgba(255, 0, 255, 255));
+        // The rest is as in the Default style.
+        assert_eq!(kit.style("night").bg, builtin.bg);
+        assert_eq!(kit.style("night").max_width, builtin.max_width);
+
+        std::fs::write(styles.join("own.toml"), "id = \"default\"\nmax_lines = 1").unwrap();
+        let kit = FaceKit::load(Some(dir.path()));
+        assert_eq!(kit.style("default").max_lines, 1);
+    }
+
+    #[test]
+    fn the_fingerprint_follows_the_user_files() {
+        let dir = tempfile::tempdir().unwrap();
+        let of = || FaceKit::load(Some(dir.path())).fingerprint();
+        let none = of();
+        assert_eq!(none, FaceKit::builtin().fingerprint());
+        let mut seen = vec![none];
+        for (file, text) in [
+            ("styles/neon.toml", "bg = \"#ff00ff\""),
+            ("styles/neon.toml", "bg = \"#ff00fe\""),
+            ("labels/short.toml", "steps = [{ type = \"abbreviate\" }]"),
+            ("abbreviations.toml", "[words]\nPOWER = \"PW\""),
+            ("fonts/mine.ttf", "not a font"),
+        ] {
+            let path = dir.path().join(file);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, text).unwrap();
+            let now = of();
+            assert_eq!(now, of(), "stable");
+            assert!(!seen.contains(&now), "{file} changes it");
+            seen.push(now);
+        }
     }
 }

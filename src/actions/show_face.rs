@@ -38,11 +38,7 @@ impl Action for ShowFace {
                 Param::text("title", "Text")
                     .description(&format!("{TITLE_HELP} Variables are not filled in.")),
             );
-        decor_params(def)
-            .param(Param::dynamic_choice("style", "Style").placeholder("Plugin default"))
-            .param(Param::dynamic_choice("labelMode", "Label mode").placeholder("Plugin default"))
-            .param(Param::dynamic_choice("font", "Font").placeholder("Style default"))
-            .provides_icon()
+        decor_params(def).provides_icon()
     }
 
     fn execute(&self, _cx: &Context, _req: &ExecuteRequest) -> ActionResult {

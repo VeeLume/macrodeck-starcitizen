@@ -3,6 +3,7 @@
 
 mod actions;
 mod adapters;
+mod background;
 mod binding;
 mod faces;
 mod loader;
@@ -14,6 +15,7 @@ mod systems;
 mod telemetry;
 #[cfg(test)]
 mod ui_text;
+mod user_file;
 mod variables;
 
 use std::sync::Arc;
@@ -44,6 +46,7 @@ fn main() -> anyhow::Result<()> {
         _ => {}
     });
 
+    let user_file = |name: &str| faces::user_dir().map(|dir| dir.join(name));
     let plugin = Plugin::new()
         .identity("Star Citizen", env!("CARGO_PKG_VERSION"))
         .add_action(actions::execute_binding::ExecuteBinding)
@@ -59,14 +62,12 @@ fn main() -> anyhow::Result<()> {
                 .single_entry()
                 .optional(),
         )
-        .add_extension(Arc::new(state::Installs::default()))
+        .add_extension(Arc::new(state::Installs::load(user_file("channel.json"))))
         .add_extension(Arc::new(state::Bindings::default()))
         .add_extension(Arc::new(state::Game::default()))
         .add_extension(Arc::new(state::Remembered::default()))
         .add_extension(Arc::new(telemetry::Telemetry::default()))
-        .add_extension(Arc::new(session::Session::load(
-            faces::user_dir().map(|dir| dir.join("session.json")),
-        )))
+        .add_extension(Arc::new(session::Session::load(user_file("session.json"))))
         .add_extension(Arc::new(faces::Faces::default()))
         .set_hooks(hooks);
 

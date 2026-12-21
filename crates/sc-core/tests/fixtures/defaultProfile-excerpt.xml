@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An excerpt of Star Citizen 5.0's defaultProfile.xml: all activation modes and a few actions. -->
+<profile version="1" optionsVersion="2" rebindVersion="2">
+  <ActivationModes>
+    <ActivationMode name="tap" onPress="0" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="0.25" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="double_tap" onPress="1" onHold="0" onRelease="0" multiTap="2" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="double_tap_nonblocking" onPress="1" onHold="0" onRelease="0" multiTap="2" multiTapBlock="0" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="tap_quicker" onPress="0" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="0.15" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="press" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="press_quicker" onPress="1" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="0.15" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="delayed_press" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="0.25" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="delayed_press_quicker" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="0.15" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="delayed_press_medium" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="0.5" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="delayed_press_long" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="1.5" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="hold" onPress="1" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="1"/>
+    <ActivationMode name="hold_no_retrigger" onPress="1" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="all" onPress="1" onHold="1" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="1"/>
+    <ActivationMode name="delayed_hold" onPress="1" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="0.25" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="1"/>
+    <ActivationMode name="delayed_hold_long" onPress="1" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="1.5" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="1"/>
+    <ActivationMode name="delayed_hold_no_retrigger" onPress="1" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="0.15" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="hold_toggle" onPress="1" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="smart_toggle" onPress="1" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0.25" retriggerable="0"/>
+  </ActivationModes>
+  <actionmap name="spaceship_general" version="2" UILabel="@ui_CGSpaceFlightCockpit" UICategory="@ui_CCSpaceFlight">
+    <action name="v_self_destruct" activationMode="delayed_press_medium" keyboard="backspace" joystick=" " UILabel="@ui_CISelfDestruct" UIDescription="@ui_CISelfDestructDesc" Category="ShipSystems">
+      <gamepad activationMode="delayed_press_medium" input=" "/>
+    </action>
+  </actionmap>
+  <actionmap name="spaceship_movement" version="18" UILabel="@ui_CGSpaceFlightMovement" UICategory="@ui_CCSpaceFlight">
+    <action name="v_pitch_mouse" mouse="maxis_y" optionGroup="flight_move_pitch" UILabel="@ui_CIPitch" UIDescription="@ui_CIPitchDesc" UICategory="@ui_CCOrientationControl"/>
+    <action name="v_roll" gamepad="thumbrx" joystick="rotz" optionGroup="flight_move_roll" UILabel="@ui_CIRoll" UIDescription="@ui_CIRollDesc"/>
+    <action name="v_roll_mouse" keyboard=" " optionGroup="flight_move_roll" UILabel="@ui_CIRoll" UIDescription="@ui_CIRollDesc" UICategory="@ui_CCOrientationControl"/>
+    <action name="v_strafe_vertical" keyboard=" " gamepad="shoulderl+thumbly" joystick=" " optionGroup="flight_move_strafe_vertical" UILabel="@ui_CIStrafeUpDown" UIDescription="@ui_CIStrafeUpDownDesc"/>
+    <action name="v_master_mode_cycle" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_master_mode_cycle" UIDescription="@ui_v_master_mode_cycle_desc"/>
+    <action name="v_master_mode_cycle_long" activationMode="delayed_press" keyboard="b" gamepad=" " joystick=" " UILabel="@ui_v_master_mode_cycle_long" UIDescription="@ui_v_master_mode_cycle_long_desc"/>
+  </actionmap>
+  <actionmap name="spaceship_view" version="21" UILabel="@ui_CGSpaceFlightView" UICategory="@ui_CCSpaceFlight">
+    <action name="v_view_yaw_left" onPress="1" onRelease="1" keyboard=" " joystick=" " optionGroup="flight_view_yaw_left" UILabel="@ui_CIRotateViewLeft" UIDescription="@ui_CIRotateViewLeftDesc"/>
+  </actionmap>
+  <actionmap name="spaceship_defensive" version="2" UILabel="@ui_CGSpaceFlightDefensive" UICategory="@ui_CCSpaceFlight">
+    <action name="v_weapon_countermeasure_decoy_launch" onPress="1" onRelease="1" onHold="1" holdTriggerDelay="0.25" keyboard="h" gamepad="x" joystick="button3" UILabel="@ui_CI_Countermeasures_Launch_Decoy" UIDescription="@ui_CI_Countermeasures_Launch_DecoyDesc"/>
+  </actionmap>
+  <actionmap name="spaceship_power" version="2" UILabel="@ui_CGSpaceFlightPower" UICategory="@ui_CCSpaceFlight">
+    <action name="v_power_toggle" activationMode="press" keyboard="u" gamepad=" " joystick=" " UILabel="@ui_CIPowerToggle" UIDescription="@ui_CIPowerToggleDesc" Category="ShipSystems">
+      <states>
+        <state name="on" UILabel="@ui_CIPowerToggle_Disable"/>
+        <state name="off" UILabel="@ui_CIPowerToggle_Enable"/>
+      </states>
+    </action>
+    <action name="v_power_throttle_min" activationMode="double_tap" keyboard="f9" gamepad=" " joystick=" " UILabel="@ui_CIPowerThrottleMin" UIDescription="@ui_CIPowerThrottleMinDesc"/>
+    <action name="v_power_throttle_max" activationMode="double_tap" keyboard="f10" gamepad=" " joystick=" " UILabel="@ui_CIPowerThrottleMax" UIDescription="@ui_CIPowerThrottleMaxDesc"/>
+    <action name="v_engineering_assignment_engine_max" onHold="1" holdTriggerDelay="0.25" keyboard="f6" gamepad=" " joystick=" " UILabel="@ui_v_capacitor_assignment_engine_max" UIDescription="@ui_v_capacitor_assignment_engine_max_desc"/>
+  </actionmap>
+  <actionmap name="stopwatch" version="1" UILabel="@ui_CGStopWatch">
+    <action name="stopwatch_reset" ActivationMode="delayed_press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_stopwatch_reset" UIDescription="@ui_v_hud_stopwatch_reset_desc" Category="VehicleActions"/>
+  </actionmap>
+  <actionmap name="prone" version="1" UILabel="@ui_CGFPSMovement" UICategory="@ui_CCFPS">
+    <action name="prone_rollleft" joystick=" " UILabel="@ui_CIFPSProneRollLeft" UIDescription="@ui_CIFPSProneRollLeftDesc">
+      <keyboard activationMode="double_tap" input="q"/>
+      <gamepad activationMode="tap" input="shoulderl+thumbl_left"/>
+    </action>
+  </actionmap>
+  <actionmap name="default" version="24" UILabel="@ui_CGUIGeneral" UIDescription="@ui_CGUGeneralDesc" UICategory="@ui_CGUIGeneral">
+    <action name="flashui_mouse">
+      <mouse>
+        <inputdata input="mouse1"/>
+        <inputdata input="maxis_x"/>
+        <inputdata input="maxis_y"/>
+        <inputdata input="mwheel_up"/>
+        <inputdata input="mwheel_down"/>
+      </mouse>
+    </action>
+  </actionmap>
+</profile>

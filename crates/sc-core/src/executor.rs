@@ -1,4 +1,7 @@
-use std::collections::HashMap;
+use std::fmt;
+use std::sync::{Condvar, Mutex, MutexGuard, PoisonError};
+use std::thread::sleep;
+use std::time::Duration;
 
 use deck_input::{
     Action, ExecuteResult, InputCombo, Key, Modifiers, MouseButton, RawInputExecutor,
@@ -6,9 +9,33 @@ use deck_input::{
 };
 use tracing::{debug, warn};
 
-use super::model::{ActivationBehavior, ActivationMode, Binding, Device, GameAction};
+use crate::model::{Binding, Device, GameAction};
 
-/// Convert a game action's binding into an `InputCombo` ready for execution.
+/// Added to the time a long press needs, so that the game has surely seen it.
+const HOLD_MARGIN: Duration = Duration::from_millis(50);
+/// How long a tap of a double tap is down, and the pause after it. Each lasts a
+/// few frames of the game, and two taps are still quick.
+const TAP_HOLD: Duration = Duration::from_millis(50);
+const TAP_GAP: Duration = Duration::from_millis(50);
+/// Between a modifier and its key.
+const MODIFIER_GAP: Duration = Duration::from_millis(10);
+
+/// The keys to press for a binding, and how.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct KeyPress {
+    /// With how long the key stays down for a tap.
+    pub combo: InputCombo,
+    /// How often the key is pressed: 2 for a double tap.
+    pub taps: u32,
+}
+
+impl fmt::Display for KeyPress {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.combo.fmt(f)
+    }
+}
+
+/// Convert a game action's binding into the keys to press.
 ///
 /// Supports keyboard keys, mouse buttons, and scroll wheel. SC sometimes stores
 /// mouse inputs (mouse1, mwheel_down, etc.) in the `keyboard` attribute, so we
@@ -16,74 +43,41 @@ use super::model::{ActivationBehavior, ActivationMode, Binding, Device, GameActi
 ///
 /// Returns `None` if the binding's device is unsupported (joystick, gamepad) or the
 /// key name can't be mapped.
-pub fn binding_to_combo(
-    binding: &Binding,
-    activation_modes: &HashMap<String, ActivationMode>,
-    action: &GameAction,
-) -> Option<InputCombo> {
+pub fn binding_to_press(binding: &Binding, action: &GameAction) -> Option<KeyPress> {
     // Only keyboard and mouse bindings can be simulated
     if !matches!(binding.device, Device::Keyboard | Device::Mouse) {
         return None;
     }
 
-    let key_name = strip_device_prefix(&binding.input);
-    let input_action = sc_name_to_action(key_name)?;
-
-    let mut combo = match input_action {
+    let mut combo = match sc_name_to_action(&binding.input)? {
         Action::Key(key) => InputCombo::key(key),
         Action::Mouse(button) => InputCombo::mouse(button),
         Action::Scroll(direction, amount) => InputCombo::scroll(direction, amount),
     };
 
-    // Map modifier keys and apply them to the combo
-    let mut mods = Modifiers::empty();
     for modifier in &binding.modifiers {
-        let mod_name = strip_device_prefix(modifier);
-        if let Some(m) = sc_name_to_modifier(mod_name) {
-            mods |= m;
+        if let Some(m) = sc_name_to_modifier(modifier) {
+            combo = combo.also(m);
         } else {
-            warn!(modifier = mod_name, "Unknown SC modifier name");
+            warn!(modifier, "Unknown SC modifier name");
         }
     }
-    if !mods.is_empty() {
-        combo = combo.also(mods);
+
+    let mode = binding
+        .activation_mode
+        .or(action.activation_mode)
+        .unwrap_or_default();
+    if !mode.press_threshold.is_zero() {
+        combo = combo.held(mode.press_threshold + HOLD_MARGIN);
+    } else if mode.taps > 1 {
+        combo = combo.held(TAP_HOLD);
     }
 
-    // Apply hold duration from the activation mode if it's a "hold" type
-    if let Some(mode_name) = &action.activation_mode
-        && let Some(mode) = activation_modes.get(mode_name)
-        && mode.on_press == ActivationBehavior::Hold
-    {
-        let delay_ms = mode
-            .hold_trigger_delay
-            .map(|d| (d * 1000.0) as u64)
-            .unwrap_or(300);
-        // Add a small buffer to ensure the hold registers
-        combo = combo.held_ms(delay_ms + 50);
-    }
-
-    debug!(input = %binding.input, "Mapped SC binding to input");
-    Some(combo)
-}
-
-/// Strip the device prefix from a Star Citizen input string.
-///
-/// Examples: `"kb1_f"` → `"f"`, `"keyboard+lshift"` → `"lshift"`, `"kb1_numpad_5"` → `"numpad_5"`
-/// Also handles mouse prefixes: `"mouse+button1"` → `"button1"`, `"mo1_button1"` → `"button1"`
-fn strip_device_prefix(input: &str) -> &str {
-    // Handle "device+key" formats
-    for prefix in &["keyboard+", "mouse+"] {
-        if let Some(rest) = input.strip_prefix(prefix) {
-            return rest;
-        }
-    }
-    // Handle "kbN_key" or "moN_key" format (e.g. kb1_f, mo1_button1)
-    if (input.starts_with("kb") || input.starts_with("mo"))
-        && let Some(pos) = input.find('_')
-    {
-        return &input[pos + 1..];
-    }
-    input
+    debug!(input = binding.input, ?mode, "Mapped SC binding to input");
+    Some(KeyPress {
+        combo,
+        taps: mode.taps,
+    })
 }
 
 /// Map a Star Citizen key name to an `Action` (keyboard key, mouse button, or scroll).
@@ -101,12 +95,11 @@ fn sc_name_to_action(name: &str) -> Option<Action> {
     sc_key_to_key(name).map(Action::Key)
 }
 
-/// Map a Star Citizen key name (after prefix stripping) to a `Key` enum variant.
+/// Map a Star Citizen key name (see [`Binding::input`]) to a `Key` enum variant.
 ///
 /// Key variant names follow W3C UIEvents KeyboardEvent.code convention.
 fn sc_key_to_key(name: &str) -> Option<Key> {
-    let lower = name.to_lowercase();
-    match lower.as_str() {
+    match name {
         // Letters
         "a" => Some(Key::KeyA),
         "b" => Some(Key::KeyB),
@@ -194,22 +187,22 @@ fn sc_key_to_key(name: &str) -> Option<Key> {
         "slash" => Some(Key::Slash),
 
         // Numpad
-        "numpad_0" | "np_0" => Some(Key::Numpad0),
-        "numpad_1" | "np_1" => Some(Key::Numpad1),
-        "numpad_2" | "np_2" => Some(Key::Numpad2),
-        "numpad_3" | "np_3" => Some(Key::Numpad3),
-        "numpad_4" | "np_4" => Some(Key::Numpad4),
-        "numpad_5" | "np_5" => Some(Key::Numpad5),
-        "numpad_6" | "np_6" => Some(Key::Numpad6),
-        "numpad_7" | "np_7" => Some(Key::Numpad7),
-        "numpad_8" | "np_8" => Some(Key::Numpad8),
-        "numpad_9" | "np_9" => Some(Key::Numpad9),
-        "numpad_add" | "np_add" => Some(Key::NumpadAdd),
-        "numpad_subtract" | "np_subtract" => Some(Key::NumpadSubtract),
-        "numpad_multiply" | "np_multiply" => Some(Key::NumpadMultiply),
-        "numpad_divide" | "np_divide" => Some(Key::NumpadDivide),
-        "numpad_enter" | "np_enter" => Some(Key::NumpadEnter),
-        "numpad_decimal" | "np_period" => Some(Key::NumpadDecimal),
+        "np_0" => Some(Key::Numpad0),
+        "np_1" => Some(Key::Numpad1),
+        "np_2" => Some(Key::Numpad2),
+        "np_3" => Some(Key::Numpad3),
+        "np_4" => Some(Key::Numpad4),
+        "np_5" => Some(Key::Numpad5),
+        "np_6" => Some(Key::Numpad6),
+        "np_7" => Some(Key::Numpad7),
+        "np_8" => Some(Key::Numpad8),
+        "np_9" => Some(Key::Numpad9),
+        "np_add" => Some(Key::NumpadAdd),
+        "np_subtract" => Some(Key::NumpadSubtract),
+        "np_multiply" => Some(Key::NumpadMultiply),
+        "np_divide" => Some(Key::NumpadDivide),
+        "np_enter" => Some(Key::NumpadEnter),
+        "np_period" | "np_decimal" => Some(Key::NumpadDecimal),
         "numlock" => Some(Key::NumLock),
 
         // Modifiers (as standalone keys)
@@ -235,8 +228,7 @@ fn sc_key_to_key(name: &str) -> Option<Key> {
 
 /// Map a Star Citizen modifier key name to a `Modifiers` flag.
 fn sc_name_to_modifier(name: &str) -> Option<Modifiers> {
-    let lower = name.to_lowercase();
-    match lower.as_str() {
+    match name {
         "lctrl" => Some(Modifiers::CONTROL_LEFT),
         "rctrl" => Some(Modifiers::CONTROL_RIGHT),
         "lalt" => Some(Modifiers::ALT_LEFT),
@@ -252,8 +244,7 @@ fn sc_name_to_modifier(name: &str) -> Option<Modifiers> {
 /// SC uses `mouse1`/`mouse2`/`mouse3` in bindings. Also handles `button1` etc.
 /// for bindings under the `mouse` device attribute.
 fn sc_name_to_mouse_button(name: &str) -> Option<MouseButton> {
-    let lower = name.to_lowercase();
-    match lower.as_str() {
+    match name {
         "mouse1" | "button1" => Some(MouseButton::Left),
         "mouse2" | "button2" => Some(MouseButton::Right),
         "mouse3" | "button3" => Some(MouseButton::Middle),
@@ -265,8 +256,7 @@ fn sc_name_to_mouse_button(name: &str) -> Option<MouseButton> {
 
 /// Map a Star Citizen scroll name to `ScrollDirection`.
 fn sc_name_to_scroll(name: &str) -> Option<ScrollDirection> {
-    let lower = name.to_lowercase();
-    match lower.as_str() {
+    match name {
         "mwheel_up" => Some(ScrollDirection::Up),
         "mwheel_down" => Some(ScrollDirection::Down),
         _ => None,
@@ -276,9 +266,10 @@ fn sc_name_to_scroll(name: &str) -> Option<ScrollDirection> {
 /// Which part of a key press to simulate.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Phase {
-    /// Press and release (held as long as the activation mode needs).
+    /// Press and release, as often and as long as the activation mode needs.
     Tap,
-    /// Press the modifiers and the key, and leave them down.
+    /// Press the modifiers and the key, and leave them down. For a double
+    /// tap, after the first tap.
     Down,
     /// Release the key and the modifiers.
     Up,
@@ -296,54 +287,342 @@ const MODIFIER_KEYS: &[(Modifiers, Key)] = &[
     (Modifiers::META_RIGHT, Key::MetaRight),
 ];
 
-/// Simulate `phase` of `combo`. A scroll has no up: `Down` and `Tap` scroll,
-/// `Up` does nothing.
-pub fn send(executor: &dyn RawInputExecutor, combo: &InputCombo, phase: Phase) -> ExecuteResult {
-    let modifiers = MODIFIER_KEYS
+/// The modifier keys of `combo`, in pressing order.
+fn modifier_keys(combo: &InputCombo) -> impl DoubleEndedIterator<Item = Key> {
+    MODIFIER_KEYS
         .iter()
         .filter(|(bit, _)| combo.modifiers.contains(*bit))
-        .map(|&(_, key)| key);
+        .map(|&(_, key)| key)
+}
+
+/// Lets one caller through at a time, in the order they came. Presses come on
+/// threads of their own: without it a release could overtake the end of its
+/// own double tap and leave the key down, and the modifiers of two presses
+/// could mix. (A mutex alone keeps no order.)
+struct Queue {
+    /// The next number to hand out, and the one whose turn it is.
+    numbers: Mutex<(u64, u64)>,
+    next: Condvar,
+}
+
+/// The turn of one caller, until dropped.
+struct Turn<'a>(&'a Queue);
+
+impl Queue {
+    const fn new() -> Self {
+        Self {
+            numbers: Mutex::new((0, 0)),
+            next: Condvar::new(),
+        }
+    }
+
+    fn numbers(&self) -> MutexGuard<'_, (u64, u64)> {
+        self.numbers.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    fn wait(&self) -> Turn<'_> {
+        let mut numbers = self.numbers();
+        let mine = numbers.0;
+        numbers.0 += 1;
+        while numbers.1 != mine {
+            numbers = self
+                .next
+                .wait(numbers)
+                .unwrap_or_else(PoisonError::into_inner);
+        }
+        Turn(self)
+    }
+}
+
+impl Drop for Turn<'_> {
+    fn drop(&mut self) {
+        self.0.numbers().1 += 1;
+        self.0.next.notify_all();
+    }
+}
+
+static SENDING: Queue = Queue::new();
+
+/// Simulate `phase` of `press`. Blocks while the key is held, and while an
+/// earlier press is still being sent. A scroll has no up: `Down` and `Tap`
+/// scroll, `Up` does nothing. When it fails, no key is left down.
+pub fn send(executor: &dyn RawInputExecutor, press: &KeyPress, phase: Phase) -> ExecuteResult {
+    let _turn = SENDING.wait();
+    if phase != Phase::Up
+        && let Err(e) = press_down(executor, press)
+    {
+        let _ = release(executor, &press.combo);
+        return Err(e);
+    }
     match phase {
-        Phase::Tap => executor.execute(combo),
-        Phase::Down => {
-            for key in modifiers {
-                executor.key_down(key)?;
-            }
-            match combo.action {
-                Action::Key(key) => executor.key_down(key),
-                Action::Mouse(button) => executor.mouse_down(button),
-                Action::Scroll(direction, amount) => {
-                    executor.scroll(direction, i32::try_from(amount).unwrap_or(1))
-                }
-            }
+        Phase::Tap => {
+            sleep(press.combo.hold.unwrap_or_default());
+            release(executor, &press.combo)
         }
-        Phase::Up => {
-            match combo.action {
-                Action::Key(key) => executor.key_up(key)?,
-                Action::Mouse(button) => executor.mouse_up(button)?,
-                Action::Scroll(..) => {}
-            }
-            for key in modifiers.collect::<Vec<_>>().into_iter().rev() {
-                executor.key_up(key)?;
-            }
-            Ok(())
+        Phase::Down => Ok(()),
+        Phase::Up => release(executor, &press.combo),
+    }
+}
+
+/// Press the modifiers, do all taps but the last, and leave the key down.
+fn press_down(executor: &dyn RawInputExecutor, press: &KeyPress) -> ExecuteResult {
+    for key in modifier_keys(&press.combo) {
+        executor.key_down(key)?;
+    }
+    if !press.combo.modifiers.is_empty() {
+        sleep(MODIFIER_GAP);
+    }
+    for _ in 1..press.taps {
+        action_down(executor, press.combo.action)?;
+        sleep(TAP_HOLD);
+        action_up(executor, press.combo.action)?;
+        sleep(TAP_GAP);
+    }
+    action_down(executor, press.combo.action)
+}
+
+/// Release the key, then the modifiers. Tries all of them, whatever fails.
+fn release(executor: &dyn RawInputExecutor, combo: &InputCombo) -> ExecuteResult {
+    let mut result = action_up(executor, combo.action);
+    if !combo.modifiers.is_empty() {
+        sleep(MODIFIER_GAP);
+    }
+    for key in modifier_keys(combo).rev() {
+        result = result.and(executor.key_up(key));
+    }
+    result
+}
+
+fn action_down(executor: &dyn RawInputExecutor, action: Action) -> ExecuteResult {
+    match action {
+        Action::Key(key) => executor.key_down(key),
+        Action::Mouse(button) => executor.mouse_down(button),
+        Action::Scroll(direction, amount) => {
+            executor.scroll(direction, i32::try_from(amount).unwrap_or(1))
         }
+    }
+}
+
+fn action_up(executor: &dyn RawInputExecutor, action: Action) -> ExecuteResult {
+    match action {
+        Action::Key(key) => executor.key_up(key),
+        Action::Mouse(button) => executor.mouse_up(button),
+        Action::Scroll(..) => Ok(()),
     }
 }
 
 #[cfg(test)]
 mod tests {
+    use std::sync::Mutex;
+    use std::time::Instant;
+
+    use deck_input::InputExecutor;
+
     use super::*;
+    use crate::input::parse_keys;
+    use crate::model::ActivationMode;
+    use crate::overlay::{apply_overlay, parse_user_overlay};
+    use crate::parser::parse_default_profile;
+
+    /// Notes what would be sent, and when. Fails on the event `fails`.
+    #[derive(Default)]
+    struct Recorder {
+        events: Mutex<Vec<(String, Instant)>>,
+        fails: Option<&'static str>,
+    }
+
+    impl Recorder {
+        fn note(&self, event: String) -> ExecuteResult {
+            if self.fails == Some(&*event) {
+                return Err(deck_input::ExecuteError::ExecutionFailed(event));
+            }
+            self.events.lock().unwrap().push((event, Instant::now()));
+            Ok(())
+        }
+
+        fn events(&self) -> Vec<String> {
+            let events = self.events.lock().unwrap();
+            events.iter().map(|(event, _)| event.clone()).collect()
+        }
+
+        /// The time from the event before `index` to it.
+        fn before(&self, index: usize) -> Duration {
+            let events = self.events.lock().unwrap();
+            events[index].1 - events[index - 1].1
+        }
+    }
+
+    impl InputExecutor for Recorder {
+        fn execute(&self, combo: &InputCombo) -> ExecuteResult {
+            unreachable!("sent {combo} at once")
+        }
+        fn type_text(&self, text: &str, _: Duration) -> ExecuteResult {
+            unreachable!("typed {text}")
+        }
+    }
+
+    impl RawInputExecutor for Recorder {
+        fn key_down(&self, key: Key) -> ExecuteResult {
+            self.note(format!("{key} down"))
+        }
+        fn key_up(&self, key: Key) -> ExecuteResult {
+            self.note(format!("{key} up"))
+        }
+        fn mouse_down(&self, button: MouseButton) -> ExecuteResult {
+            self.note(format!("{button} down"))
+        }
+        fn mouse_up(&self, button: MouseButton) -> ExecuteResult {
+            self.note(format!("{button} up"))
+        }
+        fn mouse_move_to(&self, _: i32, _: i32) -> ExecuteResult {
+            unreachable!("moved the mouse")
+        }
+        fn mouse_move_by(&self, _: i32, _: i32) -> ExecuteResult {
+            unreachable!("moved the mouse")
+        }
+        fn scroll(&self, direction: ScrollDirection, amount: i32) -> ExecuteResult {
+            self.note(format!("{direction} {amount}"))
+        }
+    }
+
+    /// What pressing the action in the excerpt of the game's defaults sends,
+    /// with the user's `<rebind>` if there is one.
+    fn press(map: &str, action: &str, rebind: &str) -> KeyPress {
+        let defaults = include_str!("../tests/fixtures/defaultProfile-excerpt.xml");
+        let mut bindings = parse_default_profile(defaults).unwrap();
+        let xml = format!(
+            r#"<ActionMaps><actionmap name="{map}"><action name="{action}">{rebind}</action></actionmap></ActionMaps>"#
+        );
+        apply_overlay(&mut bindings, &parse_user_overlay(&xml).unwrap());
+        let (_, action) = bindings.find_exact(map, action).unwrap();
+        binding_to_press(action.executable_binding().unwrap(), action).unwrap()
+    }
+
+    fn sent(press: &KeyPress, phase: Phase) -> Recorder {
+        let recorder = Recorder::default();
+        send(&recorder, press, phase).unwrap();
+        recorder
+    }
 
     #[test]
-    fn strip_kb_prefix() {
-        assert_eq!(strip_device_prefix("kb1_f"), "f");
-        assert_eq!(strip_device_prefix("kb2_space"), "space");
-        assert_eq!(strip_device_prefix("keyboard+lshift"), "lshift");
-        assert_eq!(strip_device_prefix("kb1_numpad_5"), "numpad_5");
-        // Mouse prefixes
-        assert_eq!(strip_device_prefix("mouse+button1"), "button1");
-        assert_eq!(strip_device_prefix("mo1_button1"), "button1");
+    fn a_long_press_is_held_until_the_game_acts() {
+        for (map, action, key, ms) in [
+            (
+                "spaceship_movement",
+                "v_master_mode_cycle_long",
+                "KeyB",
+                250,
+            ),
+            ("spaceship_general", "v_self_destruct", "Backspace", 500),
+        ] {
+            let tap = sent(&press(map, action, ""), Phase::Tap);
+            assert_eq!(tap.events(), [format!("{key} down"), format!("{key} up")]);
+            let held = tap.before(1);
+            assert!(held > Duration::from_millis(ms), "{action}: {held:?}");
+        }
+    }
+
+    #[test]
+    fn a_double_tap_presses_twice() {
+        for (action, key) in [
+            ("v_power_throttle_min", "F9"),
+            ("v_power_throttle_max", "F10"),
+        ] {
+            let (down, up) = (&*format!("{key} down"), &*format!("{key} up"));
+            let press = press("spaceship_power", action, "");
+            let tap = sent(&press, Phase::Tap);
+            assert_eq!(tap.events(), [down, up, down, up]);
+            assert!((1..4).all(|i| tap.before(i) >= TAP_HOLD.min(TAP_GAP)));
+            // Held: the second tap stays down until the button is released.
+            assert_eq!(sent(&press, Phase::Down).events(), [down, up, down]);
+            assert_eq!(sent(&press, Phase::Up).events(), [up]);
+        }
+    }
+
+    #[test]
+    fn a_quick_release_waits_for_its_double_tap() {
+        let press = press("spaceship_power", "v_power_throttle_min", "");
+        let recorder = Recorder::default();
+        std::thread::scope(|s| {
+            s.spawn(|| send(&recorder, &press, Phase::Down).unwrap());
+            // Amid the first tap.
+            while recorder.events().is_empty() {
+                sleep(Duration::from_millis(1));
+            }
+            s.spawn(|| send(&recorder, &press, Phase::Up).unwrap());
+        });
+        assert_eq!(
+            recorder.events(),
+            ["F9 down", "F9 up", "F9 down", "F9 up"],
+            "the key is up at the end"
+        );
+    }
+
+    #[test]
+    fn a_failure_leaves_no_key_down() {
+        let rebind = r#"<rebind input="kb1_ralt+f1" activationMode="press"/>"#;
+        let press = press("spaceship_movement", "v_master_mode_cycle_long", rebind);
+        for fails in ["F1 down", "F1 up"] {
+            let recorder = Recorder {
+                fails: Some(fails),
+                ..Default::default()
+            };
+            assert!(send(&recorder, &press, Phase::Tap).is_err());
+            let events = recorder.events();
+            assert_eq!(events.last().unwrap(), "AltRight up", "{fails}: {events:?}");
+        }
+    }
+
+    #[test]
+    fn a_plain_press_is_one_press_at_once() {
+        let press = press("spaceship_power", "v_power_toggle", "");
+        assert_eq!((press.combo.hold, press.taps), (None, 1));
+        let tap = sent(&press, Phase::Tap);
+        assert_eq!(tap.events(), ["KeyU down", "KeyU up"]);
+    }
+
+    #[test]
+    fn a_rebind_with_its_own_mode_is_pressed_that_way() {
+        let cycle = |rebind| press("spaceship_movement", "v_master_mode_cycle_long", rebind);
+        let plain = cycle(r#"<rebind input="kb1_ralt+f1" activationMode="press"/>"#);
+        assert_eq!((plain.combo.hold, plain.taps), (None, 1));
+        let twice = cycle(r#"<rebind input="kb1_ralt+f1" activationMode="double_tap"/>"#);
+        // The modifier stays down for both taps.
+        assert_eq!(
+            sent(&twice, Phase::Tap).events(),
+            [
+                "AltRight down",
+                "F1 down",
+                "F1 up",
+                "F1 down",
+                "F1 up",
+                "AltRight up"
+            ]
+        );
+    }
+
+    #[test]
+    fn a_scroll_has_no_up() {
+        let action = action(None);
+        let binding = parse_keys(Device::Mouse, "mwheel_up").unwrap();
+        let press = binding_to_press(&binding, &action).unwrap();
+        assert_eq!(sent(&press, Phase::Tap).events(), ["ScrollUp 1"]);
+        assert!(sent(&press, Phase::Up).events().is_empty());
+    }
+
+    fn action(activation_mode: Option<ActivationMode>) -> GameAction {
+        GameAction {
+            name: "test".into(),
+            label_key: "Test".into(),
+            bindings: vec![],
+            axis: false,
+            activation_mode,
+        }
+    }
+
+    fn combo(device: Device, keys: &str) -> Option<InputCombo> {
+        let binding = parse_keys(device, keys).unwrap();
+        binding_to_press(&binding, &action(None)).map(|p| p.combo)
     }
 
     #[test]
@@ -351,7 +630,7 @@ mod tests {
         assert_eq!(sc_key_to_key("f"), Some(Key::KeyF));
         assert_eq!(sc_key_to_key("space"), Some(Key::Space));
         assert_eq!(sc_key_to_key("f1"), Some(Key::F1));
-        assert_eq!(sc_key_to_key("numpad_0"), Some(Key::Numpad0));
+        assert_eq!(sc_key_to_key("np_0"), Some(Key::Numpad0));
         assert_eq!(sc_key_to_key("lshift"), Some(Key::ShiftLeft));
         assert_eq!(sc_key_to_key("escape"), Some(Key::Escape));
         assert_eq!(sc_key_to_key("enter"), Some(Key::Enter));
@@ -391,136 +670,27 @@ mod tests {
     }
 
     #[test]
-    fn binding_to_combo_basic() {
-        let binding = Binding {
-            device: Device::Keyboard,
-            input: "kb1_f".to_string(),
-            modifiers: vec![],
-        };
-        let action = GameAction {
-            name: "test".into(),
-            label_key: "Test".into(),
-            bindings: vec![],
-            activation_mode: None,
-            states: vec![],
-        };
-        let modes = HashMap::new();
-
-        let combo = binding_to_combo(&binding, &modes, &action);
-        assert!(combo.is_some());
-    }
-
-    #[test]
-    fn binding_to_combo_mouse_in_keyboard_attr() {
-        // SC stores mouse buttons in the keyboard attribute sometimes
-        let binding = Binding {
-            device: Device::Keyboard,
-            input: "keyboard+mouse1".to_string(),
-            modifiers: vec![],
-        };
-        let action = GameAction {
-            name: "test".into(),
-            label_key: "Test".into(),
-            bindings: vec![],
-            activation_mode: None,
-            states: vec![],
-        };
-        let modes = HashMap::new();
-
-        let combo = binding_to_combo(&binding, &modes, &action).unwrap();
-        assert_eq!(combo.action, Action::Mouse(MouseButton::Left));
-    }
-
-    #[test]
-    fn non_simulatable_binding_returns_none() {
-        let binding = Binding {
-            device: Device::Joystick,
-            input: "js1_button1".to_string(),
-            modifiers: vec![],
-        };
-        let action = GameAction {
-            name: "test".into(),
-            label_key: "Test".into(),
-            bindings: vec![],
-            activation_mode: None,
-            states: vec![],
-        };
-        let modes = HashMap::new();
-
-        assert!(binding_to_combo(&binding, &modes, &action).is_none());
-    }
-
-    #[test]
-    fn binding_to_combo_includes_modifiers() {
-        // LAlt+F6 — should produce F6 with ALT_LEFT modifier
-        let binding = Binding {
-            device: Device::Keyboard,
-            input: "kb1_f6".to_string(),
-            modifiers: vec!["kb1_lalt".to_string()],
-        };
-        let action = GameAction {
-            name: "test".into(),
-            label_key: "Test".into(),
-            bindings: vec![],
-            activation_mode: None,
-            states: vec![],
-        };
-        let modes = HashMap::new();
-
-        let combo = binding_to_combo(&binding, &modes, &action).unwrap();
-        assert_eq!(combo.action, Action::Key(Key::F6));
-        assert!(combo.modifiers.contains(Modifiers::ALT_LEFT));
-    }
-
-    #[test]
-    fn binding_to_combo_multiple_modifiers() {
-        // RCtrl+RAlt+End
-        let binding = Binding {
-            device: Device::Keyboard,
-            input: "kb1_end".to_string(),
-            modifiers: vec!["kb1_rctrl".to_string(), "kb1_ralt".to_string()],
-        };
-        let action = GameAction {
-            name: "test".into(),
-            label_key: "Test".into(),
-            bindings: vec![],
-            activation_mode: None,
-            states: vec![],
-        };
-        let modes = HashMap::new();
-
-        let combo = binding_to_combo(&binding, &modes, &action).unwrap();
-        assert_eq!(combo.action, Action::Key(Key::End));
-        assert!(combo.modifiers.contains(Modifiers::CONTROL_RIGHT));
-        assert!(combo.modifiers.contains(Modifiers::ALT_RIGHT));
-    }
-
-    #[test]
-    fn hold_mode_adds_duration() {
-        let binding = Binding {
-            device: Device::Keyboard,
-            input: "kb1_f".to_string(),
-            modifiers: vec![],
-        };
-        let action = GameAction {
-            name: "test".into(),
-            label_key: "Test".into(),
-            bindings: vec![],
-            activation_mode: Some("hold".to_string()),
-            states: vec![],
-        };
-        let mut modes = HashMap::new();
-        modes.insert(
-            "hold".to_string(),
-            ActivationMode {
-                name: "hold".to_string(),
-                on_press: ActivationBehavior::Hold,
-                hold_trigger_delay: Some(0.5),
-                hold_repeat_delay: None,
-            },
+    fn a_mouse_button_may_be_bound_as_a_key() {
+        assert_eq!(
+            combo(Device::Keyboard, "mouse1"),
+            Some(InputCombo::mouse(MouseButton::Left))
         );
+    }
 
-        let combo = binding_to_combo(&binding, &modes, &action).unwrap();
-        assert!(combo.hold.is_some());
+    #[test]
+    fn a_stick_button_cannot_be_pressed() {
+        assert_eq!(combo(Device::Joystick, "button1"), None);
+    }
+
+    #[test]
+    fn modifiers_are_pressed_too() {
+        assert_eq!(
+            combo(Device::Keyboard, "lalt+f6"),
+            Some(InputCombo::key(Key::F6).with(Modifiers::ALT_LEFT))
+        );
+        assert_eq!(
+            combo(Device::Keyboard, "rctrl+ralt+end"),
+            Some(InputCombo::key(Key::End).with(Modifiers::CONTROL_RIGHT | Modifiers::ALT_RIGHT))
+        );
     }
 }

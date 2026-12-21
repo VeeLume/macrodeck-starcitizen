@@ -70,7 +70,8 @@ keybinding settings.
 
 ### Switch installation
 
-Selects LIVE, PTU or another channel, or the next one, and loads its bindings.
+Selects LIVE, PTU or another channel, or the next one, and loads its bindings. The choice is kept
+after a restart.
 
 ## Icons and looks
 
@@ -78,8 +79,9 @@ A button shows the icon you pick for it, else the action's own icon, else its na
 of the bundled SCK3 pack and texts share the same style, so they can be mixed. Icons of other packs
 are shown as they are. Style, label mode and font can be changed per button.
 
-Your own fonts, styles and label modes go into `%APPDATA%\icu.veelume.starcitizen` (folders
-`fonts`, `styles` and `labels`). A `generator.toml` there changes which keys Generate binds may use.
+You can add your own fonts, styles and label modes, and choose which keys Generate binds may use.
+[Your own fonts, styles and key rules](docs/customizing.md) shows the files with examples. Restart
+the plugin after adding one.
 
 ## Variables
 
@@ -126,7 +128,7 @@ Good to know:
 | Presses do not reach the game | Star Citizen probably runs as administrator. Run Macro Deck as administrator too |
 | A button does nothing | The action may have no key. The list shows `[no key]`; the setup or Generate binds gives it one |
 | No live data | Look at `sc_telemetry_problem`, and open the setup to turn telemetry on. Restart the game afterwards |
-| No installation found | Start the channel once from the RSI Launcher |
+| No installation found | Start the channel once from the RSI Launcher. The plugin notices it within a minute |
 | Bindings are missing after a patch | They load once the launcher is done. `sc_bindings_error` says what it is waiting for |
 
 Bindings you change in the game are loaded within a few seconds of the game saving them.
@@ -150,7 +152,8 @@ The data comes from the game on your own computer (`127.0.0.1:2942`) and is not 
 | `crates/sc-core/` | Star Citizen keybindings without any deck platform: parse `defaultProfile.xml`, apply `actionmaps.xml`, labels, and turning a binding into input. Uses [sc-holotable](https://github.com/VeeLume/sc-holotable) for installations, `Data.p4k` and `global.ini`. |
 | `src/` | The Macro Deck plugin: actions, variables, the loader and the state they answer from |
 | `bundle/` | Package source: manifest, icon, build recipe, the bundled SCK3 icon pack (`icon-packs/`) and its licence (`licenses/`). `licenses.ps1` adds those of the built-in libraries during the build |
-| `tools/sck3-icons/` | How the SCK3 icons were classified and named, and the script that builds the icon pack |
+| `docs/customizing.md` | The files users can add: fonts, styles, label modes and key rules |
+| `tools/sck3-icons/` | The reviewed list of the SCK3 icons, and the scripts that build the action table and the icon pack from it |
 
 ### Building another action
 
@@ -175,7 +178,7 @@ Needs the Macro Deck plugin CLI (`dotnet tool install --global MacroDeck.Plugin.
 cargo test --workspace
 ```
 
-One test loads the installed Star Citizen build and skips itself without one.
+Some tests load the installed Star Citizen build and skip themselves without one.
 
 ```powershell
 cargo clippy --all-targets --workspace -- -D warnings
@@ -219,11 +222,10 @@ $env:SC_PROBE = 'power,weapons'; cargo test probe_live -- --ignored --nocapture
 
 Rebuild the bundled icon pack from the SCK3 download (Python with Pillow, e.g. through `uv`).
 `SCK3_ICONS` lists the pack's white icon folders, 4.0.1 first, then v3.0 for the icons 4.0.1
-dropped; `merge2.py` turns the reviewed sheets in `out2/` into `styled.json` and the action table
-`table2.json`:
+dropped. `icons.py` checks the reviewed list `icons.jsonl` and writes the table the plugin embeds:
 
 ```powershell
-$env:SCK3_ICONS = '<SCK3 4.0.1>\Icons\SCK3_4-0-1_Icons_byKVT_V2_ffffff_white;<SCK3_IconPack_v3-0-260212_white_original>'; cd tools\sck3-icons; uv run --with pillow python merge2.py; uv run --with pillow python build_pack.py ..\..\bundle\icon-packs\sck3.macroDeckIconPack
+$env:SCK3_ICONS = '<SCK3 4.0.1>\Icons\SCK3_4-0-1_Icons_byKVT_V2_ffffff_white;<SCK3_IconPack_v3-0-260212_white_original>'; cd tools\sck3-icons; uv run python icons.py; uv run --with pillow python build_pack.py ..\..\bundle\icon-packs\sck3.macroDeckIconPack
 ```
 
 Replay recorded telemetry through the variables (a file of the stream's messages, each after its

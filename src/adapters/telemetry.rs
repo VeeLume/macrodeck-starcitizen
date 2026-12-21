@@ -99,14 +99,16 @@ fn game_passphrase(cx: &Context) -> Option<String> {
 }
 
 /// Why there is no stream, in words that help. Without a server at all the
-/// game may also just not be up yet, or be closed.
+/// game may also just not be up yet, or be closed. The game makes the
+/// passphrase soon after its first start with telemetry and uses the one in
+/// its profile on the next; the launcher's log names the profile to read.
 fn problem(error: &Error) -> &'static str {
     match error {
         Error::TelemetryOff => {
             "The game's telemetry is switched off. Turn it on in the plugin's setup, then restart the game."
         }
         Error::TelemetryPassphrase => {
-            "The game refused the telemetry passphrase saved in its profile."
+            "The telemetry passphrase in the game's profile is missing or out of date. If it stays that way, restart the game from the RSI Launcher."
         }
         _ => {
             "The game sends no telemetry yet. If it stays that way, turn it on in the plugin's setup and restart the game."

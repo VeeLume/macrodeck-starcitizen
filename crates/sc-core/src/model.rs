@@ -5,6 +5,9 @@
 
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::time::Duration;
+
+use crate::input::is_axis;
 
 /// Action maps a game update moved actions out of, and the map they went to:
 /// `(from, to)`. 5.0 put the door and port actions that `spaceship_general` and
@@ -18,6 +21,7 @@ pub const MOVED_ACTIONS: &[(&str, &str)] = &[
 #[derive(Debug, Clone, Default)]
 pub struct ParsedBindings {
     pub action_maps: Vec<ActionMap>,
+    /// The named activation modes, which rebinds of the user refer to.
     pub activation_modes: HashMap<String, ActivationMode>,
 }
 
@@ -82,44 +86,59 @@ pub struct GameAction {
     pub label_key: Arc<str>,
     /// Bindings for this action across input devices.
     pub bindings: Vec<Binding>,
-    /// Reference to the activation mode pool (e.g. "press", "hold").
-    pub activation_mode: Option<String>,
-    /// Explicit states declared in the XML (e.g. on/off, locked/unlocked).
-    /// Present only on toggle-type actions.
-    pub states: Vec<ActionState>,
+    /// Whether the game ships it as an axis, such as pitch or a zoom level.
+    /// The user's bindings do not change it.
+    pub axis: bool,
+    /// How its key has to be pressed; `None`: a plain press.
+    pub activation_mode: Option<ActivationMode>,
 }
 
 impl GameAction {
     /// The binding to simulate: keyboard first, then mouse.
     ///
     /// Keyboard is preferred because EasyAntiCheat blocks synthetic mouse
-    /// buttons in relative-mouse mode. `None` for joystick- or gamepad-only
-    /// actions, which cannot be simulated.
+    /// buttons in relative-mouse mode. `None` for actions with nothing to
+    /// press: bound to a joystick, a gamepad or an axis only, or not at all.
     pub fn executable_binding(&self) -> Option<&Binding> {
-        self.bindings
-            .iter()
-            .find(|b| b.device == Device::Keyboard)
-            .or_else(|| self.bindings.iter().find(|b| b.device == Device::Mouse))
+        let on = |device| {
+            self.bindings
+                .iter()
+                .find(|b| b.device == device && !b.is_axis())
+        };
+        on(Device::Keyboard).or_else(|| on(Device::Mouse))
+    }
+
+    /// Whether it is an axis a button cannot do: shipped as one or bound to the
+    /// mouse's, and without a key. It is not offered and gets no key generated.
+    pub fn is_axis(&self) -> bool {
+        let on_mouse =
+            |b: &Binding| matches!(b.device, Device::Keyboard | Device::Mouse) && b.is_axis();
+        self.executable_binding().is_none() && (self.axis || self.bindings.iter().any(on_mouse))
     }
 }
 
-/// A named state on a toggle action (parsed from `<states>/<state>` in the XML).
-#[derive(Debug, Clone)]
-pub struct ActionState {
-    /// Internal state name (e.g. "on", "off", "locked", "unlocked").
-    pub name: String,
-    /// Localization key of the label; empty when the XML has none.
-    pub label_key: String,
-}
-
-/// A single input binding for an action.
-#[derive(Debug, Clone)]
+/// A single input binding for an action, read by [`crate::input`].
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Binding {
     pub device: Device,
-    /// The raw input string (e.g. "keyboard+f", "js1_button3").
+    /// The key, button or axis alone, in the game's lowercase name: `f`,
+    /// `np_1`, `mouse1`, `maxis_x`.
     pub input: String,
     /// Modifier keys (e.g. ["lshift", "lctrl"]).
     pub modifiers: Vec<String>,
+    /// How the key has to be pressed, where the binding differs from its
+    /// action.
+    pub activation_mode: Option<ActivationMode>,
+}
+
+impl Binding {
+    /// Whether it is an axis, not a key or a button; also one that needs a
+    /// button held (`shoulderl+thumbly`).
+    pub fn is_axis(&self) -> bool {
+        std::iter::once(&self.input)
+            .chain(&self.modifiers)
+            .any(|key| is_axis(self.device, key))
+    }
 }
 
 /// Input device type.
@@ -131,21 +150,38 @@ pub enum Device {
     Joystick,
 }
 
-/// Defines how a key triggers an action.
-#[derive(Debug, Clone)]
-pub struct ActivationMode {
-    pub name: String,
-    pub on_press: ActivationBehavior,
-    pub hold_trigger_delay: Option<f64>,
-    /// Parsed from XML; relevant for auto-repeat (not implemented).
-    pub hold_repeat_delay: Option<f64>,
+impl Device {
+    pub const ALL: [Self; 4] = [Self::Keyboard, Self::Mouse, Self::Gamepad, Self::Joystick];
+
+    /// What the game's files call it, as an attribute and as an element.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Keyboard => "keyboard",
+            Self::Mouse => "mouse",
+            Self::Gamepad => "gamepad",
+            Self::Joystick => "joystick",
+        }
+    }
 }
 
-/// The behavior type of an activation mode.
+/// How a key has to be pressed for the game to react. Only what a simulated
+/// press must do differently is kept: whether the game acts on the press or
+/// the release makes no difference to it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ActivationBehavior {
-    Press,
-    Hold,
-    Release,
-    DoubleTap,
+pub struct ActivationMode {
+    /// How long the key must be down before the action happens; zero for at
+    /// once.
+    pub press_threshold: Duration,
+    /// How often the key must be pressed: 2 for a double tap.
+    pub taps: u32,
+}
+
+impl Default for ActivationMode {
+    /// A plain press.
+    fn default() -> Self {
+        Self {
+            press_threshold: Duration::ZERO,
+            taps: 1,
+        }
+    }
 }
