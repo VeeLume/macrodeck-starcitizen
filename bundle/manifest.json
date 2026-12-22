@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "icu.veelume.starcitizen",
   "name": "Star Citizen",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Press any Star Citizen keybinding, switch ship systems and show live game data.",
   "icon": "icon.svg",
   "entrypoints": {

@@ -1,7 +1,7 @@
 [package]
 name = "macrodeck-starcitizen"
 description = "Press any Star Citizen keybinding, switch ship systems and show live game data."
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 authors = ["Veelume"]
 license = "MIT"
