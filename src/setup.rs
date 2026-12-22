@@ -1,7 +1,8 @@
 //! The plugin's setup: turn on the game's telemetry, write a keybinding
-//! profile, and the plugin-wide face settings (default key style, label mode
-//! and background, and how a Toggle shows its state). A step with nothing
-//! left to do is skipped, and files are only written when the user picks it.
+//! profile, the plugin-wide face settings (default key style, label mode
+//! and background, and how a Toggle shows its state), and whether to look for
+//! updates. A step with nothing left to do is skipped, and files are only
+//! written when the user picks it.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -18,6 +19,7 @@ use crate::faces::{
 };
 use crate::loader;
 use crate::state::{Bindings, BindingsData, BindingsStatus, Installs};
+use crate::updates;
 
 const INSTALLATION: &str = "installation";
 const TELEMETRY: &str = "telemetry";
@@ -25,6 +27,7 @@ const TELEMETRY_ON: &str = "telemetry-on";
 const KEYS: &str = "keys";
 const KEYS_WRITTEN: &str = "keys-written";
 const FACES: &str = "faces";
+const UPDATES: &str = "updates";
 
 /// What to write now. Macro Deck stores every answer and fills it in the next
 /// time, so finishing the setup sets both back to [`KEEP`].
@@ -62,6 +65,7 @@ impl SetupFlow for Setup {
             TELEMETRY_ON => FlowResult::step(keys(cx)),
             KEYS if input.str(WRITE_KEYS) == Some(WRITE) => submit_keys(cx),
             KEYS | KEYS_WRITTEN => FlowResult::step(faces_step(cx)),
+            FACES => FlowResult::step(updates::setup_step(UPDATES)),
             _ => done(),
         }
     }

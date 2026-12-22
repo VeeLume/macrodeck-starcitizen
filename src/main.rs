@@ -15,6 +15,7 @@ mod systems;
 mod telemetry;
 #[cfg(test)]
 mod ui_text;
+mod updates;
 mod user_file;
 mod variables;
 
@@ -39,6 +40,7 @@ fn main() -> anyhow::Result<()> {
         HookEvent::SessionOpened { .. } | HookEvent::ConfigChanged => {
             faces::spawn_load_settings(cx);
             loader::spawn_hint(cx);
+            updates::spawn_load_settings(cx);
         }
         HookEvent::IconPacksReady { .. } => {
             faces::spawn_map_icons(cx);
@@ -57,6 +59,8 @@ fn main() -> anyhow::Result<()> {
         .add_variables(variables::ScVariables)
         .add_adapter(adapters::game_watch::GameWatch)
         .add_adapter(adapters::telemetry::TelemetryReader)
+        .add_adapter(updates::UpdateCheck)
+        .add_issues(updates::UpdateIssue)
         .setup_flow(
             SetupFlowProvider::new(setup::Setup::default)
                 .single_entry()
@@ -69,6 +73,7 @@ fn main() -> anyhow::Result<()> {
         .add_extension(Arc::new(telemetry::Telemetry::default()))
         .add_extension(Arc::new(session::Session::load(user_file("session.json"))))
         .add_extension(Arc::new(faces::Faces::default()))
+        .add_extension(Arc::new(updates::Updates::load(user_file("updates.json"))))
         .set_hooks(hooks);
 
     run_plugin(plugin)
