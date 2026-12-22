@@ -39,7 +39,9 @@ jobs:
         run: |
           $tag = $env:TAG.TrimStart('v')
           $manifest = (Get-Content bundle\manifest.json -Raw | ConvertFrom-Json).version
-          $cargo = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages[0].version
+          # By name: sc-core is in the same workspace and keeps its own version.
+          $packages = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages
+          $cargo = ($packages | Where-Object name -eq 'macrodeck-starcitizen').version
           if ($manifest -ne $tag -or $cargo -ne $tag) {
             throw "Tag $tag, manifest $manifest and Cargo.toml $cargo must be the same version."
           }
