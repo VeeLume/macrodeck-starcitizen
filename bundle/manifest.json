@@ -12,7 +12,8 @@
     }
   },
   "publisher": {
-    "name": "Veelume"
+    "name": "Veelume",
+    "url": "https://github.com/VeeLume"
   },
   "license": "MIT",
   "repository": "https://github.com/VeeLume/macrodeck-starcitizen",

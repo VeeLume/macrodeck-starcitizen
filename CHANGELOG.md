@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **The plugin tells you about a newer version of itself** and installs it at the press of a button,
+  once you confirm it in Macro Deck. It asks GitHub once a day. Turn that off in the last step of the
+  setup if you do not want it.
+
 ## 0.1.1
 
 ### Fixed

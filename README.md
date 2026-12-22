@@ -11,6 +11,7 @@ Press any Star Citizen keybinding from Macro Deck, switch ship systems and show 
 Needs Windows, [Macro Deck 3](https://macro-deck.app) and Star Citizen 5.0 or later for the live
 data. The plugin reads the game's files and its local telemetry, and it presses keys like a keyboard
 does. It writes to the game's folder only when you ask it to, and it does not touch your account.
+Once a day it asks GitHub for a newer version of itself, which you can turn off in its setup.
 
 ## Getting started
 
@@ -26,6 +27,7 @@ does. It writes to the game's folder only when you ask it to, and it does not to
      how to load it in the game. About 4 in 10 actions have no key by default, and a button for
      one of those does nothing.
    - *Button faces* sets the look of all buttons.
+   - *Updates* sets whether the plugin looks for a newer version of itself.
 3. **Make a button:** add the action **Execute binding** or **Toggle** to a button, pick what it
    does, and choose the same action as the button's icon provider to get its icon. For a Toggle,
    choose it as the state provider too.
@@ -120,6 +122,16 @@ Good to know:
   and speed not in quantum travel.
 - **Ground vehicles:** the game only sends the seat, so only `sc_ship` and `sc_vehicle_kind`
   (`ground`) work there.
+
+## Updates
+
+When a newer version is out, Macro Deck shows a notification once, and the plugin's page under
+Integrations says so until you have it. **Install** there downloads the new version from GitHub and
+checks it. Macro Deck then asks you to confirm it, as it does for every plugin from a file. Your
+buttons and settings stay.
+
+The plugin never installs anything without that confirmation. To stop it from asking GitHub, turn
+off *Look for updates* in the last step of its setup.
 
 ## When something does not work
 
