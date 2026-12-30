@@ -125,6 +125,25 @@ pub fn plain(text: &str) -> String {
     out.trim().to_string()
 }
 
+/// What to do next in the tracked contract. No objective means only that every
+/// step added so far is done: a finished contract is no longer tracked, and
+/// the next step can take minutes to come (LIVE 5.0).
+pub fn objective(text: Option<&str>) -> String {
+    let text = plain(text.unwrap_or_default());
+    // The game leaves its counter unfilled: `Waves Defeated: %ls`.
+    let filled = if text.contains("%ls") {
+        let words = text.replace("%ls", " ");
+        let words = words.split_whitespace().collect::<Vec<_>>().join(" ");
+        words.trim_end_matches([':', ' ']).to_string()
+    } else {
+        text
+    };
+    if filled.is_empty() {
+        return "Waiting for the next step".into();
+    }
+    filled
+}
+
 /// Whether the shields have been up since they were switched on: while they
 /// first charge they are low without anything being wrong.
 pub fn shields_were_up(before: bool, frame: Option<&Frame>) -> bool {
@@ -198,5 +217,23 @@ mod tests {
             "Remove Hostiles [BP]"
         );
         assert_eq!(plain("1 < 2"), "1 < 2");
+    }
+
+    #[test]
+    fn an_objective_has_no_placeholder_and_none_is_not_the_end() {
+        for (sent, shown) in [
+            (Some("Go to Campsite"), "Go to Campsite"),
+            (Some("Waves Defeated: %ls"), "Waves Defeated"),
+            (Some("Repair Pipe %ls"), "Repair Pipe"),
+            (Some("Repair %ls Pipes"), "Repair Pipes"),
+            (
+                Some("Deliver 0/492 SCU of Carbon"),
+                "Deliver 0/492 SCU of Carbon",
+            ),
+            (Some("%ls"), "Waiting for the next step"),
+            (None, "Waiting for the next step"),
+        ] {
+            assert_eq!(objective(sent), shown, "{sent:?}");
+        }
     }
 }

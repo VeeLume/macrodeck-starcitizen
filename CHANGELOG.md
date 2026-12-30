@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **A press that cannot reach the game now says so** instead of reporting success. It fails when
+  Star Citizen is not the active window, or runs as administrator while Macro Deck does not, and the
+  message says what to do. A Toggle then keeps the state it had.
+- **The contract objective no longer says Completed between two steps.** It says *Waiting for the next
+  step* until the game sends one.
+- **The contract objective no longer shows `%ls`**, which the game sends in place of some counters.
+
 ## 0.2.0
 
 ### Added

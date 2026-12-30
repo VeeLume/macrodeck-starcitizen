@@ -137,7 +137,8 @@ off *Look for updates* in the last step of its setup.
 
 | Problem | What to do |
 |---------|------------|
-| Presses do not reach the game | Star Citizen probably runs as administrator. Run Macro Deck as administrator too |
+| "Star Citizen is not the active window" | Keys go to the window you clicked last. Click into the game, then press the button on your deck. Testing an action in Macro Deck on the same PC always shows this, because Macro Deck is the active window then |
+| "Star Citizen runs as administrator" | Windows blocks keys to it from a normal program. Quit Macro Deck and start it as administrator too, or start the game without administrator rights |
 | A button does nothing | The action may have no key. The list shows `[no key]`; the setup or Generate binds gives it one |
 | No live data | Look at `sc_telemetry_problem`, and open the setup to turn telemetry on. Restart the game afterwards |
 | No installation found | Start the channel once from the RSI Launcher. The plugin notices it within a minute |

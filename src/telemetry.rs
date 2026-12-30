@@ -431,8 +431,8 @@ const ENTRIES: &[Entry] = &[
         |n| n.contract(|c| summary::plain(&c.title))),
     entry("contract-giver", "Contract giver", "Who gave the tracked contract", Text,
         |n| n.contract(|c| summary::plain(&c.giver))),
-    entry("contract-objective", "Contract objective", "What to do next; Completed once it is done", Text,
-        |n| n.contract(|c| c.objective.as_deref().map_or_else(|| "Completed".into(), summary::plain))),
+    entry("contract-objective", "Contract objective", "What to do next; the game sends one objective at a time", Text,
+        |n| n.contract(|c| summary::objective(c.objective.as_deref()))),
     entry("contract-progress", "Contract progress", "Objectives done, e.g. 2 of 5; the game adds some on the way", Text,
         |n| n.contract(|c| format!("{} of {}", c.objectives_completed, c.objectives_total))),
     // Where you are
@@ -852,7 +852,10 @@ mod tests {
         };
         assert_eq!(value("contract", &now), "Salvage [BP]".into());
         assert_eq!(value("contract-progress", &now), "1 of 3".into());
-        assert_eq!(value("contract-objective", &now), "Completed".into());
+        assert_eq!(
+            value("contract-objective", &now),
+            "Waiting for the next step".into()
+        );
 
         frame.actor.as_mut().unwrap().tracked_contract = None;
         let mut game = sc_dossier::telemetry::Game::default();

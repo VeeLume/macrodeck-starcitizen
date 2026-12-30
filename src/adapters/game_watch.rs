@@ -23,6 +23,8 @@ use crate::state::{Bindings, BindingsStatus, Game, InstallState, Installs};
 const TICK: Duration = Duration::from_secs(5);
 /// Every how many ticks the launcher's log and store are read.
 const INSTALL_TICKS: u32 = 6;
+/// The file name of the game itself.
+pub const GAME_EXE: &str = "StarCitizen.exe";
 
 pub struct GameWatch;
 
@@ -186,7 +188,7 @@ fn game_running() -> bool {
     );
     system.processes().values().any(|p| {
         let name = p.name();
-        (name.eq_ignore_ascii_case("StarCitizen.exe")
+        (name.eq_ignore_ascii_case(GAME_EXE)
             || name.eq_ignore_ascii_case("StarCitizen_Launcher.exe"))
             && !is_shader_cache_build(p.cmd())
     })

@@ -6,6 +6,7 @@ mod adapters;
 mod background;
 mod binding;
 mod faces;
+mod focus;
 mod loader;
 mod session;
 mod setup;

@@ -8,6 +8,7 @@ use sc_core::labels::{action_label, format_binding, map_label};
 use sc_core::model::{ActionMap, GameAction};
 use sc_core::{HIDDEN_ACTION_MAPS, LoadedBindings};
 
+use crate::focus;
 use crate::state::Bindings;
 
 /// Separates map and action in the stored value: `spaceship_general::v_eject`.
@@ -33,7 +34,7 @@ pub struct FireError {
 }
 
 impl FireError {
-    fn new(code: ActionError, message: impl Into<String>) -> Self {
+    pub fn new(code: ActionError, message: impl Into<String>) -> Self {
         Self {
             code,
             message: message.into(),
@@ -48,7 +49,8 @@ impl From<FireError> for ActionResult {
 }
 
 /// Press `phase` of the binding of the game action `value` names. Blocks for
-/// as long as the activation mode holds the key.
+/// as long as the activation mode holds the key. Fails when the key would not
+/// reach the game; a release always goes out, so that no key stays down.
 pub fn fire(cx: &Context, value: &str, phase: Phase) -> Result<(), FireError> {
     let Some(state) = cx.try_ext::<Bindings>().map(|b| b.snapshot()) else {
         return Err(FireError::new(
@@ -63,6 +65,12 @@ pub fn fire(cx: &Context, value: &str, phase: Phase) -> Result<(), FireError> {
         ));
     };
     let press = key_press(loaded, value)?;
+    if phase != Phase::Up
+        && let Some(obstacle) = focus::obstacle()
+    {
+        tracing::warn!(%press, ?obstacle, action = value, "not sent");
+        return Err(obstacle.into());
+    }
     send(&DefaultExecutor::new(), &press, phase).map_err(|e| {
         FireError::new(
             ActionError::ProviderError,
